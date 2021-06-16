@@ -1,0 +1,82 @@
+/*start basic Payment cart design */
+.panel-title {
+    display: inline;
+    font-weight: bold;
+}
+.display-table {
+    display: table;
+}
+.display-tr {
+    display: table-row;
+}
+.display-td {
+    display: table-cell;
+    vertical-align: middle;
+    width: 61%;
+}
+/*end basic Payment cart design */
+
+/*Start to match panaroma*/
+html, body {
+    font-family: 'Exo', sans-serif;
+}
+.page-content {
+    background-image: url("../../front-end/images/bg_pectogram.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+.page-top {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+}
+.page-top-l {
+    width: 75%;
+    padding: 3% 2% 0 2%;
+}
+.page-top-l-text {
+    padding: 0px 0px 0px 5%;
+    flex: 1;
+}
+.welcome-text {
+    clear: left;
+    color: #336699;
+    font-size: 5vw;
+    font-weight: 620;
+    line-height: 90%;
+}
+.hr-div {
+    width: 12%;
+    float: left;
+}
+.top-dash {
+    border: 1px solid #529519;
+}
+.page-top-r {
+    width: 25%;
+}
+.nav-div {
+    flex: 3;
+}
+.nav-page {
+    padding: 7% 7% 0 0;
+}
+.nav-item:nth-child(1) > div > .nav-link {
+    padding: .1rem 1rem;
+}
+.blue-color {
+    color: #336699;
+}
+.nav-link {
+    color: white;
+    padding: .1rem .3rem;
+    font-size: 16px;
+}
+.dropdown-menu {
+    min-width: 4rem;
+    border-radius: 8px;
+    margin: .8rem 0 0;
+}
