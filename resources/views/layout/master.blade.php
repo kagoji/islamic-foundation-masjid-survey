@@ -75,6 +75,7 @@
         }
 
     </style>
+    @yield('Css')
 </head>
 <!-- end: HEAD -->
 <!-- start: BODY -->
@@ -199,7 +200,7 @@
         Main.init();
         UIModals.init();
         FormElements.init();
-        TableData.init();
+       // TableData.init();
     });
     var APP_URL = '{!! url('/') !!}';
 
@@ -208,34 +209,6 @@
 <input type="hidden" class="site_url" value="{{url('/')}}">
 <input type="hidden" class="site_prefix" value="{{Request()->route()->getPrefix()}}">
 @yield('JScript')
-<script>
-    // Enable pusher logging - don't include this in production
-    Pusher.logToConsole = true;
-    var pusher = new Pusher( '<?php echo config('notification.PUSHER_APP_KEY');?>',{
-        cluster: 'ap2',
-        forceTLS: true
-    });
-    var channel = pusher.subscribe('<?php echo config('notification.PUSHER_APP_CHANNEL');?>');
-    console.log('<?php echo config('notification.PUSHER_APP_CHANNEL');?>');
-    channel.bind('<?php echo isset(\Auth::user()->id) && \Auth::user()->user_type ==
-    'partner' ? 'order-status:' .\Auth::user()->company_id : 'order-status';?>', function(data) {
-        // alert(JSON.stringify(data));
-        var notificationCount = $('.notificationCounter').attr('notificationCount');
-        var notificationCountTotal = parseInt(notificationCount) + 1;
-        $('.notificationCounter').attr('notificationCount', notificationCountTotal);
-        $('.notificationCounter').html(notificationCountTotal);
-        $('.notificationCountertext').html(' You have ' + notificationCountTotal + ' new notifications');
-        var html = '';
-        html+= '<li>' +
-            '<a href="javascript:void(0)">' +
-            '<span class="label label-primary" notify_id="'+ data.order_id +'"><i class="fa fa-user"></i></span>' +
-            '<span class="message">'+ data.message +'</span>' +
-            // '<span class="time"> 1 min</span>' +
-            '</a>' +
-            '</li>'
-        $('.notificationList ul').prepend(html);
-    });
-</script>
 </body>
 <!-- end: BODY -->
 </html>

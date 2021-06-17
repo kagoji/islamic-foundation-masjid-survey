@@ -17,17 +17,7 @@
             <!-- start: TOP NAVIGATION MENU -->
             <ul class="nav navbar-right">
                 <!-- start: NOTIFICATION DROPDOWN -->
-                <li class="dropdown notifications_list">
-                    <a data-toggle="dropdown" data-hover="dropdown" class="dropdown-toggle" data-close-others="true" href="#">
-                        <i class="clip-notification-2"></i>
-                        <span class="badge notificationCounter" notificationCount="0">0</span>
-                    </a>
-                    <ul class="dropdown-menu notifications">
-                        <li>
-                            <span class="dropdown-menu-title notificationCountertext"> </span>
-                        </li>
-                    </ul>
-                </li>
+
                 <li class="dropdown current-user">
                     <a data-toggle="dropdown" data-hover="dropdown" class="dropdown-toggle" data-close-others="true" href="#">
                         @if(\Auth::check())

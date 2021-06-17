@@ -18,13 +18,15 @@ class Authenticate extends Middleware
         if (! $request->expectsJson()) {
             Log::debug('Prefix '.$request->route()->getPrefix());
 
-            if(in_array($request->route()->getPrefix(),['/admin','/admin-staff','/survey-staff'])){
+            /*if(in_array($request->route()->getPrefix(),['/admin','/admin-staff','/survey-staff'])){
                 Log::debug('PrefixPath '.$request->route()->getPrefix().'/login');
-                return $request->route()->getPrefix().'/login';
+                return reredirect('/login');
             }else {
                 Log::debug('PrefixPath  '.$request->route()->getPrefix());
                 return '/';
-            }
+            }*/
+            return redirect('/login');
+
         }
     }
 }

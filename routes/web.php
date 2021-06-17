@@ -64,21 +64,24 @@ $groups = ['admin', 'admin-staff','survey-staff'];
         Route::get('/login', array('as' => 'signin', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
         Route::post('/login', array('as' => 'signin', 'task' => 'view', 'uses' => 'SystemAuthController@authPostLogin'));
 
-        #ForgetPassword
+
+      #ForgetPassword
         Route::get('auth/forget/password', array('as' => 'Forgot Password', 'task' => 'view', 'uses' => 'SystemAuthController@forgetPasswordAuthPage'));
         Route::post('auth/forget/password', array('as' => 'Forgot Password', 'task' => 'view', 'uses' => 'SystemAuthController@authForgotPasswordConfirm'));
         Route::get('auth/forget/password/{user_id}/verify', array('as' => 'Forgot Password Verify', 'task' => 'view', 'uses' => 'SystemAuthController@authSystemForgotPasswordVerification'));
         Route::post('auth/forget/password/{user_id}/verify', array('as' => 'New Password Submit', 'task' => 'view', 'uses' => 'SystemAuthController@authSystemNewPasswordPost'));
 
-        Route::group(['channel' => $groups, 'middleware' => ['auth', 'is_role', 'is_permission']], function () {
+        //Route::group(['channel' => $groups, 'middleware' => ['auth', 'is_role', 'is_permission']], function () {
 
             #logout
-            Route::get('auth/logout/{email}', array('as' => 'Logout', 'task' => 'view', 'uses' => 'SystemAuthController@authLogout'));
+           // Route::get('auth/logout/{email}', array('as' => 'Logout', 'task' => 'view', 'uses' => 'SystemAuthController@authLogout'));
+
+
 
             /*################
             # Profile
             ##################*/
-            Route::get('/my/profile', array('as' => 'Profile', 'task' => 'view', 'uses' => 'AdminController@Profile'));
+            /*Route::get('/my/profile', array('as' => 'Profile', 'task' => 'view', 'uses' => 'AdminController@Profile'));
             Route::post('/profile/update', array('as' => 'Profile Update', 'task' => 'edit', 'uses' => 'AdminController@ProfileUpdate'));
             Route::post('/profile/image/update', array('as' => 'Profile Image Update', 'task' => 'edit', 'uses' => 'AdminController@ProfileImageUpdate'));
             Route::post('/profile/change/password', array('as' => 'User Change Password', 'task' => 'edit', 'uses' => 'AdminController@UserChangePassword'));
@@ -94,9 +97,9 @@ $groups = ['admin', 'admin-staff','survey-staff'];
             Route::post('/order-status-update', array('as' => 'Service Order Status', 'task' => 'view', 'uses' => 'OrderController@updateOrderStatus'));
             Route::post('/order-item-status', array('as' => 'Service Order Item Status', 'task' => 'edit', 'uses' => 'OrderController@updateOrderItemStatus'));
             Route::get('/order-details-html/{order_id}', array('as' => 'Service Order Item Status', 'task' => 'view', 'uses' => 'OrderController@orderDetailsHtmlView'));
-            Route::get('/order-items/{order_id}', array('as' => 'Service Order Item list', 'task' => 'view', 'uses' => 'OrderController@orderChildList'));
+            Route::get('/order-items/{order_id}', array('as' => 'Service Order Item list', 'task' => 'view', 'uses' => 'OrderController@orderChildList'));*/
 
-        });
+       // });
 
 
 
@@ -107,7 +110,7 @@ $groups = ['admin', 'admin-staff','survey-staff'];
 # Admin Group
 ##################*/
 
-Route::group(['prefix' => 'admin'], function () {
+Route::group(['prefix' => 'admin','middleware' => ['auth']], function () {
 
 	##################
 	## Admin Middleware
@@ -116,6 +119,16 @@ Route::group(['prefix' => 'admin'], function () {
 	Route::group(['channel'=>'admin','middleware' => ['is_role','is_permission']], function () {
 		//Goes Admin Route
         Route::get('/dashboard', array('as' => 'Dashboard', 'task' => 'view', 'uses' => 'AdminController@index'));
+
+
+        #MasjidAdd
+        Route::get('/masjid/registration', array('as' => 'Masjid Registration', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidRegistrationPage'));
+        Route::post('/masjid/registration', array('as' => 'Masjid Registration', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidRegistrationSubmit'));
+        Route::get('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'Masjid Survey Questions', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidSurveyQuestionPage'));
+        Route::post('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'Masjid Survey Questions', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidSurveyQuestionSubmit'));
+
+
+
         #logout
         Route::get('auth/logout/{email}', array('as' => 'Logout', 'task' => 'view', 'uses' => 'SystemAuthController@authLogout'));
 		#UserManagement

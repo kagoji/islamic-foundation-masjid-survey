@@ -1,0 +1,203 @@
+<?php
+
+namespace App\Http\Controllers\Masjid;
+
+use App\Http\Controllers\Controller;
+use App\Model\District;
+use App\Model\MasjidProfile;
+use App\Model\MasjidSurveyQuestion;
+use App\Model\Upazila;
+use App\System;
+use App\Traits\HasRoleAndPermission;
+use Illuminate\Http\Request;
+use Stripe\Collection;
+
+class MasjidController extends Controller
+{
+    use HasRoleAndPermission;
+
+    /**
+     * Class constructor.
+     * get current route name for page title
+     *
+     * @param Request $request ;
+     */
+    public function __construct(Request $request)
+    {
+        $this->page_title = $request->route()->getName();
+        $description = \Request::route()->getAction();
+        $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
+        \App\System::AccessLogWrite();
+
+        // $getPrefix= Request()->route()->getPrefix();
+        //$prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
+    }
+
+    /**
+     * Masjid Registration Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function masjidRegistrationPage()
+    {
+        $data['page_title'] = $this->page_title;
+        return view('masjid.registration', $data);
+    }
+
+    /**
+     * Masjid Registration Submit
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+    public function masjidRegistrationSubmit(Request $request)
+    {
+        try {
+
+
+            $validator = \Validator::make($request->all(), [
+                'digits.*' => 'required|numeric|digits_between:0,9',
+                'digits' => 'array|size:9'
+            ]);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+            $getPrefix = Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+
+            $masjid_registration = implode('', $request->digits);
+
+            $check_registration = MasjidProfile::where('masjid_registration_no', 'LIKE', $masjid_registration)->first();
+
+            if (isset($check_registration->id) && (!empty($check_registration->profile_created_by) && $check_registration->profile_created_by != \Auth::user()->id)) {
+                throw new \Exception('Masjid has been already existed');
+
+            }elseif (isset($check_registration->id) && (empty($check_registration->profile_created_by) || $check_registration->profile_created_by == \Auth::user()->id)) {
+
+                $encrypt_masjid_id = System::EncryptData($check_registration->id);
+                return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id);
+
+            } else {
+
+                #DistrcitAndUpzila
+                $district = substr($masjid_registration, 0, 2);
+                $upazila = substr($masjid_registration, 2, 3);
+
+                $district_info = District::where('district_code', 'LIKE', $district)->first();
+                if (!isset($district_info->id))
+                    throw new \Exception('District Info Missing');
+
+                $upazila_info = Upazila::where('upazila_code', 'LIKE', $upazila)->first();
+                if (!isset($upazila_info->id))
+                    throw new \Exception('Upazila Info Missing');
+
+
+                $masjid_profile['masjid_registration_no'] = $masjid_registration;
+                $masjid_profile['masjid_district_id'] = $district_info->id;
+                $masjid_profile['masjid_upazila_id'] = $upazila_info->id;
+                $masjid_profile['masjid_district_name'] = $district_info->district_bn_name;
+                $masjid_profile['masjid_upazila_name'] = $upazila_info->upazila_bn_name;
+
+                $masjid_profile = MasjidProfile::firstOrCreate(
+                    [
+                        'masjid_registration_no' => $masjid_profile['masjid_registration_no']
+                    ],
+                    $masjid_profile
+                );
+
+                $encrypt_masjid_id = System::EncryptData($masjid_profile->id);
+                return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id);
+
+            }
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect(Request()->route()->getPrefix() . '/masjid/registration')->with('errormessage', $e->getMessage());
+        }
+    }
+
+    /**
+     * Masjid Survey Question Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function masjidSurveyQuestionPage($encrypt_masjid_id)
+    {
+        try {
+            $masjid_id = System::DecryptData($encrypt_masjid_id);
+
+            $getPrefix = Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+
+            #Checking
+            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
+            if(!isset($masjid_info->id))
+                throw new \Exception('Invalid Masjid Info');
+
+            if(\Auth::user()->user_type =='admin-staff')
+                throw new \Exception('You are not authorized');
+
+            if(isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && \Auth::user()->user_type =='survey-staff'  && $masjid_info->profile_created_by != \Auth::user()->id))
+                throw new \Exception('You are not entry this information');
+
+            $masjid_code = str_split($masjid_info->masjid_registration_no);
+
+            $survey_question_with_option = MasjidSurveyQuestion::where('masjid_survey_questions_status',1)
+                ->join('masjid_survey_question_options','masjid_survey_questions.id','=','masjid_survey_question_options.survey_questions_id')
+                ->select('masjid_survey_questions.*','masjid_survey_questions.id as question_id','masjid_survey_question_options.*','masjid_survey_question_options.id as question_option_id')
+                ->get();
+
+            $question_collection = collect($survey_question_with_option)->groupBy('survey_questions_type');
+            $masjid_profile_collection = collect($question_collection['masjid_profile'])->groupBy('survey_questions_id');
+
+            /*echo "<pre>";
+            //print_r($masjid_profile_collection);
+            echo "</pre>";*/
+
+
+
+
+
+            $data['prefix'] = $prefix;
+            $data['masjid_code'] = $masjid_code;
+            $data['encrypt_masjid_id'] = $encrypt_masjid_id;
+            $data['page_title'] = $this->page_title;
+            $data['question_collection'] = $question_collection;
+            $data['masjid_profile_collection'] = $masjid_profile_collection;
+            return view('masjid.question', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect(Request()->route()->getPrefix() . '/masjid/registration')->with('errormessage', $e->getMessage());
+        }
+    }
+
+    /**
+     * Masjid Survey Question Submit Submit
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+    public function masjidSurveyQuestionSubmit(Request $request,$encrypt_masjid_id)
+    {
+        try {
+
+            $getPrefix = Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $masjid_id = System::DecryptData($encrypt_masjid_id);
+
+
+            echo "<pre>";
+            print_r($request->all());
+            echo "</pre>";
+
+            //return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id);
+
+
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect(Request()->route()->getPrefix() . '/masjid/registration')->with('errormessage', $e->getMessage());
+        }
+    }
+}

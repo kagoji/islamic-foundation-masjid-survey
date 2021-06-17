@@ -716,6 +716,74 @@ class System extends Model
         return $time;
     }
 
+    /********************************************
+    ## GetBenglaDate
+     *********************************************/
+    public static function GetBenglaDate($timestamp){
+
+
+        $currentDate = date("j F Y", strtotime($timestamp));
+        $engDATE = array(1,2,3,4,5,6,7,8,9,0,'January','February','March','April','May','June','July','August','September','October','November','December','Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday');
+        $bangDATE = array('১','২','৩','৪','৫','৬','৭','৮','৯','০','জানুয়ারী','ফেব্রুয়ারী','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর','শনিবার','রবিবার','সোমবার','মঙ্গলবার','
+        বুধবার','বৃহস্পতিবার','শুক্রবার'
+        );
+
+
+        $convertedDATE = str_replace($engDATE, $bangDATE, $currentDate);
+
+        return $convertedDATE;
+
+    }
+
+
+    /********************************************
+    ## CurrectImageSize
+     *********************************************/
+    public static function CurrectImageSize($maxwidth,$maxheight,$current){
+
+        list($width, $height) = getimagesize($current);
+
+        return ( ($width == $maxwidth) && ($height == $maxheight) );
+    }
+
+
+
+
+    /********************************************
+    ## BanglaToEnglish
+     *********************************************/
+    public static function EnglishToBangla($number){
+
+        $bang = array('১','২','৩','৪','৫','৬','৭','৮','৯','০');
+        $eng = array(1,2,3,4,5,6,7,8,9,0);
+
+
+        $convertednumber = str_replace($eng,$bang, $number);
+
+        return $convertednumber;
+    }
+
+
+
+    /********************************************
+    ## BanglaPagination
+     *********************************************/
+    public static function BanglaPagination($currentpaginate){
+
+        $eng = array(1,2,3,4,5,6,7,8,9,0);
+        $bang = array('১','২','৩','৪','৫','৬','৭','৮','৯','০');
+
+        $firstconvertion = str_replace($eng, $bang, $currentpaginate);
+        $page = preg_match_all("/<a.*?href\s*=\s*['\"](.*?)['\"]/", $firstconvertion, $matches);
+
+        $replace = str_replace($bang,$eng,$matches[0]);
+
+        $final_repalce = str_replace($matches[0], $replace, $firstconvertion);
+
+        return $final_repalce;
+
+    }
+
 
 ####################### End #####################################
 }
