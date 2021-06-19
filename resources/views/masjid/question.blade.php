@@ -146,7 +146,8 @@
                             <div class="row">
                                 <form action="{{url($prefix.'/masjid/survey/questions/'.$encrypt_masjid_id)}}"
                                       method="POST">
-
+                                    <input type="hidden" name="masjid_id" value="{{isset($masjid_info->id)&& !empty($masjid_info->id)?$masjid_info->id:''}}">
+                                    <input type="hidden" name="masjid_question_type" value="masjid_profile">
                                     {{ csrf_field() }}
                                     <div class="col-md-8">
 
@@ -155,15 +156,29 @@
                                             @foreach($masjid_profile_collection as $node => $question_set)
                                                 <div class="form-group">
                                                     @foreach($question_set as $key => $question)
+                                                        {{--Question Related Information--}}
                                                         @if($key==0)
                                                             <label for="form-field-{{$key}}">{{\App\System::EnglishToBangla(($node+1))}}
                                                                 ) {{$question->survey_questions_title}}
-                                                                : </label>     @endif
+                                                                : </label>
+                                                            {{--<input type="hidden" name="survey_questions[]" value="{{isset($question->survey_questions_id)&&!empty($question->survey_questions_id)?$question->survey_questions_id:''}}">--}}
+                                                        @endif
+
+
+
+                                                        {{--<input type="hidden" name="option_value_type[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{isset($question->option_value_type)&&!empty($question->option_value_type)?$question->option_value_type:''}}">
+                                                        <input type="hidden" name="survey_question_option_type[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{isset($question->survey_questions_option_type)&&!empty($question->survey_questions_option_type)?$question->survey_questions_option_type:''}}">
+                                                        <input type="hidden" name="survey_question_is_others[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{isset($question->is_others
+)&&!empty($question->is_others)?$question->is_others:0}}">--}}
+
+
 
                                                         @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
+
                                                             <input type="text" id="form-field-3" class="form-control"
-                                                                   name="survey_questions_{{$question->survey_questions_id}}"
+                                                                   name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
                                                                    value="">
+
                                                         @else
                                                             @if(isset($question->option_value_type) && ($question->option_value_type=='plain')&& ($question->is_others!=1))
                                                                 <div class="form-group">
@@ -171,25 +186,25 @@
                                                                         {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
                                                                     </label>
                                                                     <input type="text" class="form-control"
-                                                                           name="survey_questions_{{$question->survey_questions_id}}"
+                                                                           name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
                                                                            value="">
                                                                 </div>
                                                             @elseif($question->is_others==1)
                                                                 <label class="radio-inline">
 
                                                                     <input type="radio" class="green"
-                                                                           name="survey_questions_{{$question->survey_questions_id}}"
-                                                                           value="">
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}">
                                                                     {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
                                                                 </label>
                                                                 <input type="text"
-                                                                       name="survey_questions_ans_{{$question->survey_questions_id}}"
+                                                                       name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
                                                                        value="">
                                                             @else
                                                                 <label class="radio-inline">
                                                                     <input type="radio" class="green"
-                                                                           name="survey_questions_{{$question->survey_questions_id}}"
-                                                                           value="">
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}">
                                                                     {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
                                                                 </label>
                                                             @endif
