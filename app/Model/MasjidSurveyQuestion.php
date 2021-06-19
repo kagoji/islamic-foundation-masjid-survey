@@ -35,6 +35,7 @@ class MasjidSurveyQuestion extends Model
             $all_question_answer =[];
 
             if(isset($masjid_question_collection) && count($masjid_question_collection)>0){
+                \DB::beginTransaction();
                 foreach($masjid_question_collection as $node => $question_set){
 
                     foreach($question_set as $key => $question){
@@ -50,6 +51,7 @@ class MasjidSurveyQuestion extends Model
 
                             $question_answer_data['answer_question_id']=isset($question->survey_questions_id)&&!empty($question->survey_questions_id)?$question->survey_questions_id:'';
                             $question_answer_data['answer_question_title']=isset($question->survey_questions_title)&&!empty($question->survey_questions_title)?$question->survey_questions_title:'';
+                            $question_answer_data['answer_questions_type']=isset($question->survey_questions_type)&&!empty($question->survey_questions_type)?$question->survey_questions_type:'';
                             $question_answer_data['answer_option_id']=isset($question->question_option_id)&&!empty($question->question_option_id)?$question->question_option_id:'';
                             $question_answer_data['answer_option_name']=isset($question->survey_questions_option)&&!empty($question->survey_questions_option)?$question->survey_questions_option:'';
                             $question_answer_data['survey_question_answer']=isset($all_survey_question_answer['survey_question_answer'][$question_answer_data['answer_question_id']][$question_answer_data['answer_option_id']])&&!empty($all_survey_question_answer['survey_question_answer'][$question_answer_data['answer_question_id']][$question_answer_data['answer_option_id']])?$all_survey_question_answer['survey_question_answer'][$question_answer_data['answer_question_id']][$question_answer_data['answer_option_id']]:'';
@@ -86,6 +88,7 @@ class MasjidSurveyQuestion extends Model
 
                                 $question_answer_data['answer_question_id']=isset($question->survey_questions_id)&&!empty($question->survey_questions_id)?$question->survey_questions_id:'';
                                 $question_answer_data['answer_question_title']=isset($question->survey_questions_title)&&!empty($question->survey_questions_title)?$question->survey_questions_title:'';
+                                $question_answer_data['answer_questions_type']=isset($question->survey_questions_type)&&!empty($question->survey_questions_type)?$question->survey_questions_type:'';
 
                                 $question_answer_data['answer_option_id']=isset($question->question_option_id)&&!empty($question->question_option_id)?$question->question_option_id:'';
                                 $question_answer_data['answer_option_name']=isset($question->survey_questions_option)&&!empty($question->survey_questions_option)?$question->survey_questions_option:'';
@@ -129,6 +132,7 @@ class MasjidSurveyQuestion extends Model
 
                                     $question_answer_data['answer_question_id']=isset($question->survey_questions_id)&&!empty($question->survey_questions_id)?$question->survey_questions_id:'';
                                     $question_answer_data['answer_question_title']=isset($question->survey_questions_title)&&!empty($question->survey_questions_title)?$question->survey_questions_title:'';
+                                    $question_answer_data['answer_questions_type']=isset($question->survey_questions_type)&&!empty($question->survey_questions_type)?$question->survey_questions_type:'';
                                     $question_answer_data['answer_option_id']=isset($question->question_option_id)&&!empty($question->question_option_id)?$question->question_option_id:'';
                                     $question_answer_data['answer_option_name']=isset($question->survey_questions_option)&&!empty($question->survey_questions_option)?$question->survey_questions_option:'';
 
@@ -170,12 +174,13 @@ class MasjidSurveyQuestion extends Model
 
                     }
                 }
-
+                \DB::commit();
             }
 
             return $all_question_answer;
 
         }catch (\Exception $e) {
+            \DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             return $message;

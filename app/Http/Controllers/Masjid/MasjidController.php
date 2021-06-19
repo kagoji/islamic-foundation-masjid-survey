@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Model\District;
 use App\Model\MasjidProfile;
 use App\Model\MasjidSurveyQuestion;
+use App\Model\MasjidSurveyQuestionAnswer;
 use App\Model\Upazila;
 use App\System;
 use App\Traits\HasRoleAndPermission;
@@ -71,7 +72,7 @@ class MasjidController extends Controller
             if (isset($check_registration->id) && (!empty($check_registration->profile_created_by) && $check_registration->profile_created_by != \Auth::user()->id)) {
                 throw new \Exception('Masjid has been already existed');
 
-            }elseif (isset($check_registration->id) && (empty($check_registration->profile_created_by) || $check_registration->profile_created_by == \Auth::user()->id)) {
+            } elseif (isset($check_registration->id) && (empty($check_registration->profile_created_by) || $check_registration->profile_created_by == \Auth::user()->id)) {
 
                 $encrypt_masjid_id = System::EncryptData($check_registration->id);
                 return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id);
@@ -130,30 +131,33 @@ class MasjidController extends Controller
 
             #Checking
             $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
-            if(!isset($masjid_info->id))
+            if (!isset($masjid_info->id))
                 throw new \Exception('Invalid Masjid Info');
 
-            if(\Auth::user()->user_type =='admin-staff')
+            if (\Auth::user()->user_type == 'admin-staff')
                 throw new \Exception('You are not authorized');
 
-            if(isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && \Auth::user()->user_type =='survey-staff'  && $masjid_info->profile_created_by != \Auth::user()->id))
+            if (isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && \Auth::user()->user_type == 'survey-staff' && $masjid_info->profile_created_by != \Auth::user()->id))
                 throw new \Exception('You are not entry this information');
 
             $masjid_code = str_split($masjid_info->masjid_registration_no);
 
-            $survey_question_with_option = MasjidSurveyQuestion::where('masjid_survey_questions_status',1)
-                ->join('masjid_survey_question_options','masjid_survey_questions.id','=','masjid_survey_question_options.survey_questions_id')
-                ->select('masjid_survey_questions.*','masjid_survey_questions.id as question_id','masjid_survey_question_options.*','masjid_survey_question_options.id as question_option_id')
+            $survey_question_with_option = MasjidSurveyQuestion::where('masjid_survey_questions_status', 1)
+                ->join('masjid_survey_question_options', 'masjid_survey_questions.id', '=', 'masjid_survey_question_options.survey_questions_id')
+                ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')
                 ->get();
 
             $question_collection = collect($survey_question_with_option)->groupBy('survey_questions_type');
             $masjid_profile_collection = collect($question_collection['masjid_profile'])->groupBy('survey_questions_id');
+            if(isset($question_collection['masjid_staff']))
+                $data['masjid_staff_collection'] = collect($question_collection['masjid_staff'])->groupBy('survey_questions_id');
+            if(isset($question_collection['masjid_committee']))
+                $data['masjid_committee_collection'] = collect($question_collection['masjid_committee'])->groupBy('survey_questions_id');
 
-            /*echo "<pre>";
-            print_r($masjid_profile_collection->toArray());
-            echo "</pre>";*/
-
-
+            #AllAbswered_question
+            $masjid_profile_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id',$masjid_info->id)->where('answer_questions_type','masjid_profile')->get()->toArray();
+            $masjid_staff_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id',$masjid_info->id)->where('answer_questions_type','masjid_staff')->get()->toArray();
+            $masjid_committee_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id',$masjid_info->id)->where('answer_questions_type','masjid_committee')->get()->toArray();
 
 
 
@@ -164,6 +168,10 @@ class MasjidController extends Controller
             $data['page_title'] = $this->page_title;
             $data['question_collection'] = $question_collection;
             $data['masjid_profile_collection'] = $masjid_profile_collection;
+            $data['masjid_profile_answer_list'] = $masjid_profile_answer_list;
+            $data['masjid_staff_answer_list'] = $masjid_staff_answer_list;
+            $data['masjid_committee_answer_list'] = $masjid_committee_answer_list;
+
             return view('masjid.question', $data);
 
         } catch (\Exception $e) {
@@ -178,77 +186,75 @@ class MasjidController extends Controller
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
 
-    public function masjidSurveyQuestionSubmit(Request $request,$encrypt_masjid_id)
+    public function masjidSurveyQuestionSubmit(Request $request, $encrypt_masjid_id)
     {
         try {
 
-            $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
-            $masjid_id = System::DecryptData($encrypt_masjid_id);
-
-
-            echo "<pre>";
-            echo "ALL REQEST";
-             print_r($request->all());
-            echo "</pre>";
 
             $masjid_id = System::DecryptData($encrypt_masjid_id);
-
             $getPrefix = Request()->route()->getPrefix();
             $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+
+
 
             #Checking
             $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
-            if(!isset($masjid_info->id))
+
+            if (!isset($masjid_info->id))
                 throw new \Exception('Invalid Masjid Info');
 
 
             #AllQuestion
-            $survey_question_with_option = MasjidSurveyQuestion::where('masjid_survey_questions_status',1)
-                ->join('masjid_survey_question_options','masjid_survey_questions.id','=','masjid_survey_question_options.survey_questions_id')
-                ->select('masjid_survey_questions.*','masjid_survey_questions.id as question_id','masjid_survey_question_options.*','masjid_survey_question_options.id as question_option_id')
+            $survey_question_with_option = MasjidSurveyQuestion::where('masjid_survey_questions_status', 1)
+                ->join('masjid_survey_question_options', 'masjid_survey_questions.id', '=', 'masjid_survey_question_options.survey_questions_id')
+                ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')
                 ->get();
 
             $question_collection = collect($survey_question_with_option)->groupBy('survey_questions_type');
 
             #Majid Profile Related Question
-            if($request->masjid_question_type=='masjid_profile'){
+            if ($request->masjid_question_type == 'masjid_profile') {
 
                 $masjid_profile_collection = collect($question_collection['masjid_profile'])->groupBy('survey_questions_id');
+                $get_all_data = MasjidSurveyQuestion::getMasjidQuestionAnswer($masjid_profile_collection,$request->all() , $masjid_info);
 
+                if (is_array($get_all_data)) {
+                    $majid_name = System::MultiArraySerach('মসজিদের নাম', 'answer_question_title', $get_all_data);
+                    $masjid_profile_name = isset($get_all_data[$majid_name]['survey_question_answer']) ? $get_all_data[$majid_name]['survey_question_answer'] : '';
 
-                $get_all_data = MasjidSurveyQuestion::getMasjidQuestionAnswer($masjid_profile_collection,$request->all(),$masjid_info);
-
-                $majid_name = System::MultiArraySerach('মসজিদের নাম','answer_question_title',$get_all_data);
-
-                $masjid_profile_name = isset($get_all_data[$majid_name]['survey_question_answer'])?$get_all_data[$majid_name]['survey_question_answer']:'';
-
-                #MasjidProfileUpdate
-                if(!empty($masjid_profile_name)&&(empty($masjid_info->profile_created_by) || empty($masjid_info->profile_creator_name))){
-                    $update_data['masjid_name']=$masjid_profile_name;
-                    $update_data['profile_created_by']=\Auth::user()->id;
-                    $update_data['profile_creator_name']=\Auth::user()->name;
-                    $update_majid_profile = MasjidProfile::where('id',$masjid_info->id)->update($update_data);
-                    System::EventLogWrite('Update Masjid Profile By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($update_data));
+                    #MasjidProfileUpdate
+                    if (!empty($masjid_profile_name) && (empty($masjid_info->profile_created_by) || empty($masjid_info->profile_creator_name))) {
+                        $update_data['masjid_name'] = $masjid_profile_name;
+                        $update_data['profile_created_by'] = \Auth::user()->id;
+                        $update_data['profile_creator_name'] = \Auth::user()->name;
+                        $update_majid_profile = MasjidProfile::where('id', $masjid_info->id)->update($update_data);
+                        System::EventLogWrite('Update Masjid Profile By:' . \Auth::user()->id . '|Role:' . \Auth::user()->user_type, json_encode($update_data));
+                    }
                 }
-
 
             }
 
+            #Majid Staff Related Question
+            if ($request->masjid_question_type == 'masjid_staff') {
+
+                $masjid_profile_collection = collect($question_collection['masjid_staff'])->groupBy('survey_questions_id');
+                $get_all_data = MasjidSurveyQuestion::getMasjidQuestionAnswer($masjid_profile_collection, $request->all(), $masjid_info);
+            }
+
+            #Majid Committee Related Question
+            if ($request->masjid_question_type == 'masjid_committee') {
+
+                $masjid_profile_collection = collect($question_collection['masjid_committee'])->groupBy('survey_questions_id');
+                $get_all_data = MasjidSurveyQuestion::getMasjidQuestionAnswer($masjid_profile_collection, $request->all(), $masjid_info);
+            }
 
 
-
-
-
-            return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id);
-
-
+            return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id)->with('message', 'Answer Saved Successfully.');
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            echo $message;
-            //return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/'.$encrypt_masjid_id)->with('errormessage', $e->getMessage());
+            return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/'.$encrypt_masjid_id)->with('errormessage', $e->getMessage());
         }
     }
 }

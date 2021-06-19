@@ -20,6 +20,7 @@ class CreateMasjidSurveyQuestionAnswerTable extends Migration
             $table->string('answer_masjid_reg_no');
             $table->bigInteger('answer_question_id');
             $table->string('answer_question_title');
+            $table->enum('answer_questions_type',['masjid_profile','masjid_staff','masjid_committee'])->default('masjid_profile');
             $table->bigInteger('answer_option_id');
             $table->string('answer_option_name');
             $table->string('survey_question_answer');
