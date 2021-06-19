@@ -9,13 +9,6 @@
     <!-- start: MAIN NAVIGATION MENU -->
     <ul class="main-navigation-menu">
         @include('layout.common-sidebar')
-
-        @if($ACL->hasRole('admin'))
-            @include('layout.admin-sidebar')
-        @endif
-        @if($ACL->hasRole('partner'))
-            @include('layout.partner-sidebar')
-        @endif
     </ul>
     <!-- end: MAIN NAVIGATION MENU -->
 </div>

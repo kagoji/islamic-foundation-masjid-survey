@@ -30,8 +30,6 @@ class MasjidController extends Controller
         $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
         \App\System::AccessLogWrite();
 
-        // $getPrefix= Request()->route()->getPrefix();
-        //$prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
     }
 
     /**
@@ -74,7 +72,7 @@ class MasjidController extends Controller
 
             } elseif (isset($check_registration->id) && (empty($check_registration->profile_created_by) || $check_registration->profile_created_by == \Auth::user()->id)) {
 
-                $encrypt_masjid_id = System::EncryptData($check_registration->id);
+                $encrypt_masjid_id = base64_encode($check_registration->id);
                 return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id);
 
             } else {
@@ -105,8 +103,8 @@ class MasjidController extends Controller
                     $masjid_profile
                 );
 
-                $encrypt_masjid_id = System::EncryptData($masjid_profile->id);
-                return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id);
+                $encrypt_masjid_id = base64_encode($masjid_profile->id);
+                return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/'.$encrypt_masjid_id);
 
             }
 
@@ -124,7 +122,7 @@ class MasjidController extends Controller
     public function masjidSurveyQuestionPage($encrypt_masjid_id)
     {
         try {
-            $masjid_id = System::DecryptData($encrypt_masjid_id);
+            $masjid_id = base64_decode($encrypt_masjid_id);
 
             $getPrefix = Request()->route()->getPrefix();
             $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
@@ -191,7 +189,7 @@ class MasjidController extends Controller
         try {
 
 
-            $masjid_id = System::DecryptData($encrypt_masjid_id);
+            $masjid_id = base64_decode($encrypt_masjid_id);
             $getPrefix = Request()->route()->getPrefix();
             $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
 
@@ -256,5 +254,69 @@ class MasjidController extends Controller
             System::ErrorLogWrite($message);
             return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/'.$encrypt_masjid_id)->with('errormessage', $e->getMessage());
         }
+    }
+
+    /**
+     * Masjid Survey Reports Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+    public function masjidSurveyReportPage(){
+        try{
+
+            if(isset($_REQUEST['search_question_id'])&& !empty($_REQUEST['search_question_id'])){
+                $all_question = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type','option')
+                    ->where('masjid_survey_questions.id',$_REQUEST['search_question_id'])
+                    ->join('masjid_survey_question_options','masjid_survey_questions.id','=','masjid_survey_question_options.survey_questions_id')
+                    ->where(function ($query){
+                        $query->where('masjid_survey_question_options.option_value_type','=','radio');
+                        $query->orWhere('masjid_survey_question_options.is_others',1);
+                    })
+                    ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')->get();
+
+                if(count($all_question)==0)
+                    redirect(Request()->route()->getPrefix() . '/masjid/survey-reports')->with('errormessage', 'No data available');
+
+            }else{
+                $all_question = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type','option')
+                    ->join('masjid_survey_question_options','masjid_survey_questions.id','=','masjid_survey_question_options.survey_questions_id')
+                    ->where(function ($query){
+                        $query->where('masjid_survey_question_options.option_value_type','=','radio');
+                        $query->orWhere('masjid_survey_question_options.is_others',1);
+                    })
+                    ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')->get();
+            }
+
+
+            #reportGenerate
+            $all_data = MasjidSurveyQuestionAnswer::getSurveyQuestionAnswerReport($all_question);
+
+
+            #OnlyQuestionList
+            $question_list = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type','option')
+                ->join('masjid_survey_question_options','masjid_survey_questions.id','=','masjid_survey_question_options.survey_questions_id')
+                ->where(function ($query){
+                    $query->where('masjid_survey_question_options.option_value_type','=','radio');
+                    $query->orWhere('masjid_survey_question_options.is_others',1);
+                })
+                ->groupBy('masjid_survey_questions.id')
+                ->select('masjid_survey_questions.*')->get();
+
+
+            $getPrefix = Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+
+            $data['prefix'] = $prefix;
+            $data['page_title'] = $this->page_title;
+            $data['summary_report']= $all_data;
+            $data['question_list']= $question_list;
+            return view('reports.detail-report',$data);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect(Request()->route()->getPrefix() . '/dashboard')->with('errormessage', $e->getMessage());
+        }
+
     }
 }

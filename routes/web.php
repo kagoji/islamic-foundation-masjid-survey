@@ -17,33 +17,13 @@ Route::get('/wwe', function () {
     //return view('welcome');
 
     // Read File
+    $dec= "y89auwRe/8G0Nx2f/V8uSw==";
+    $plain = "122112345";
+    $enc_text = base64_encode($plain);
+    $dec_text = base64_decode($enc_text);
 
-    #GetJsonData
-    $districts_data = file_get_contents(base_path('resources/json/bd-districts.json'));
-    $upazilas_data = file_get_contents(base_path('resources/json/bd-upazilas.json'));
-    $districts_list = json_decode($districts_data);
-    $upazilas_list = json_decode($upazilas_data);
+    echo "Plain: ".$plain."| Enc: ".$enc_text.' |Dec: '.$dec_text;
 
-   print_r($districts_data);
-
-    if(isset($districts_list->districts) && count($districts_list->districts)>0) {
-
-        echo "DDDD";
-
-        $now = date('Y-m-d H:i:s');
-        #DistrictLADD
-        foreach ($districts_list->districts as $districts) {
-
-            $district_add = new \App\Model\District();
-            $district_add->district_name = $districts->name;
-            $district_add->district_bn_name = $districts->bn_name;
-            $district_add->district_code = str_pad($districts->id, 2, '0', STR_PAD_LEFT);;
-            $district_add->save();
-        }
-
-        echo "END
-        ";
-    }
 
 
 
@@ -127,7 +107,8 @@ Route::group(['prefix' => 'admin','middleware' => ['auth']], function () {
         Route::get('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'Masjid Survey Questions', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidSurveyQuestionPage'));
         Route::post('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'Masjid Survey Questions', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidSurveyQuestionSubmit'));
 
-
+        #Report
+        Route::get('/masjid/survey-reports', array('as' => 'MasjidSurveyReports', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidSurveyReportPage'));
 
         #logout
         Route::get('auth/logout/{email}', array('as' => 'Logout', 'task' => 'view', 'uses' => 'SystemAuthController@authLogout'));
@@ -492,67 +473,3 @@ Route::group(['prefix' => 'accounts'], function () {
     });
 });
 
-
-Route::get('/cdb',function (){
-
-//echo date('Y-m-d H:i:s',strtotime("+7 day"));
-
-
-    #DoneAppWallet
-    /*$done_wallet_tran['done_wallet_name'] = 'DoneApp';
-    //$done_wallet_tran['done_net_deal_promotion_amount'] = isset($done_wallet->done_net_deal_promotion_amount) ? ($done_wallet->done_net_deal_promotion_amount + $this->transaction_data->payment_service_amount) : $this->transaction_data->payment_service_amount;
-    $done_wallet_tran['done_net_deal_promotion_amount'] = 33;
-
-    $done_wallet_tran_data = \App\DoneAppWallet::updateorCreate(
-        [
-            'done_wallet_name' => $done_wallet_tran['done_wallet_name'],
-        ],
-        $done_wallet_tran
-    );
-
-    var_dump($done_wallet_tran_data);*/
-
-
-    //$transaction_payment_data = \App\PaymentTransaction::find(1);
-    //dispatch((new PartnerDealPromotionPaymentUpdateJob($transaction_payment_data))->onQueue('order_update_queue'));
-    //\App\System::CustomLogWritter("jobs","job_promotion_update_log",'Promotion Update-> Deal ID: '.$transaction_payment_data->payment_service_order_id. '|User ID: ' . $transaction_payment_data->payment_user_id);
-
-//        $limit =5;
-//        $tasks = \App\ServiceOrderItem::whereNull('service_order_items.service_items_id')->where('service_order_items.orders_category_partner_id','!=',0)
-//                ->join('services_categories','service_order_items.orders_items_category_id','=','services_categories.id')
-//                ->leftJoin('categories_partners','service_order_items.orders_items_category_id','=','categories_partners.category_id')
-//                ->leftJoin('images as category_images', function($join)
-//                {
-//                    $join->on('service_order_items.orders_items_category_id', '=', 'category_images.imageable_id');
-//                    $join->where('category_images.imageable_type', '=', 'App\ServicesCategory');
-//                })
-//            ->select(DB::raw('count(orders_items_category_id) as category_count'),DB::raw('count( DISTINCT(categories_partners.partner_id)) as partner_count'),'services_categories.*','category_images.image_name as category_image')
-//            ->groupBy('orders_items_category_id')
-//            ->orderBy('category_count','desc')
-//            //->take($limit)->get();
-//            ->get();
-        //->toSql();
-
-//    var_dump($tasks->toArray());
-    //echo($tasks);
-
-    //echo bcrypt('password');
-
-
-   /* $credentials = [
-        'mobile_number'=>'+8801832070233',
-        'user_type'=>'customer',
-        //'user_type'=>'partner',
-        'password'=>'password',
-        'status'=> "active",
-    ];
-
-
-    #Authentication
-    if(\Auth::attempt($credentials)){
-        echo \Auth::user()->id;
-        echo '>>'.\Auth::user()->email.'>>>'.$credentials['password'];
-        $tokenResult = \App\PassportToken::tokenGenerate(\Auth::user()->id,$credentials['password']);
-        print_r(json_decode($tokenResult));
-    }else echo "not";*/
-});

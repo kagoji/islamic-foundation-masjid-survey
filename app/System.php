@@ -644,9 +644,9 @@ class System extends Model
      *********************************************/
 
     public static function EncryptData($plaintext){
-        $secretKey = 'v7syeT1Qjrk6mSGqTUsh';
+        $secretKey = 'myName070233Islamic2021';
         $cipher = 'AES-128-CBC';
-        $iv = "a9hQZvWnKJQxNzho";
+        $iv = "a1b2c3d4e5f6g7h8";
         $ciphertext = openssl_encrypt($plaintext, $cipher, $secretKey, $options=0, $iv);
 
         return $ciphertext;
@@ -659,9 +659,9 @@ class System extends Model
 
     public static function DecryptData($ciphertext){
 
-        $secretKey = 'v7syeT1Qjrk6mSGqTUsh';
+        $secretKey = 'myName070233Islamic2021';
         $cipher = 'AES-128-CBC';
-        $iv = "a9hQZvWnKJQxNzho";
+        $iv = "a1b2c3d4e5f6g7h8";
 
         $entities = array('%21', '%2A', '%27', '%28', '%29', '%3B', '%3A', '%40', '%26', '%3D', '%2B', '%24', '%2C', '%2F', '%3F', '%25', '%23', '%5B', '%5D');
         $replacements = array('!', '*', "'", "(", ")", ";", ":", "@", "&", "=", "+", "$", ",", "/", "?", "%", "#", "[", "]");
