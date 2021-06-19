@@ -84,6 +84,20 @@
                                                 <input type="email" placeholder="email@example.com" class="form-control" name="email">
                                             </div>
                                             <div class="form-group">
+                                                <label for="email2" class="control-label">
+                                                    Mobile
+                                                    <span class="symbol" aria-required="true"></span>
+                                                </label>
+                                                <input type="text" placeholder="017XXXXXXXX" class="form-control" name="mobile_number">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="email2" class="control-label">
+                                                    Address
+                                                    <span class="symbol" aria-required="true"></span>
+                                                </label>
+                                                <textarea class="form-control" name="user_address" cols="10" rows="3"></textarea>
+                                            </div>
+                                            <div class="form-group">
                                                 <label class="control-label">
                                                     Select role
                                                     <span class="symbol" aria-required="true"></span>
@@ -133,7 +147,7 @@
                                                 <label> User Profile Image </label>
                                                 <div class="fileupload fileupload-new" data-provides="fileupload">
                                                     <div class="fileupload-new thumbnail profile_img_size" >
-                                                        <img width="150px" height="150px" src="{{asset('images/default.jpg')}}" alt="">
+                                                        <img width="150px" height="150px" src="{{asset('assets/images/user/admin/profile.png')}}" alt="">
                                                     </div>
                                                     <div class="fileupload-preview fileupload-exists thumbnail profile_img_size"
                                                          style="line-height: 20px;">

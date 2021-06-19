@@ -85,34 +85,89 @@
                         </a>
                     </div>
                 </div>
-                <form class="" role="form" action="{{ url('/admin/masjid/registration') }}" method="POST">
-                    <div class="panel-body registration_number">
+                <div class="panel-body registration_number">
 
+
+                    {{ csrf_field() }}
+                    <table class="table table-hover table-bordered digit-group" data-group-name="digits"
+                           data-autosubmit="false" autocomplete="off">
+                        <thead>
+                        <tr>
+                            <th colspan="2">জেলা কোড</th>
+                            <th colspan="3">উপজেলা কোড</th>
+                            <th colspan="4">মসজিদের নম্বর</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            @if(isset($masjid_code)&& count($masjid_code)>0)
+                                @foreach($masjid_code as $digit => $code)
+                                    <td><input type="text" id="digit-{{($digit+1)}}" name="digits[]"
+                                               data-next="digit-2" value="{{\App\System::EnglishToBangla($code)}}"
+                                               data-next="digit-{{($digit+2)}}" data-previous="digit-{{$digit}}"/>
+                                    </td>
+                                @endforeach
+                            @endif
+
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+            <!-- END Categoreis -->
+        </div>
+        <div class="col-md-6">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <i class="fa fa-external-link-square"></i>
+                    মসজিদের ছবিঃ
+                    <div class="panel-tools">
+                        <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
+                        </a>
+                        <a class="btn btn-xs btn-link panel-close" href="#">
+                            <i class="fa fa-times"></i>
+                        </a>
+                    </div>
+                </div>
+                <form action="{{url($prefix.'/masjid/survey/image-upload/'.$encrypt_masjid_id)}}"
+                method="POST" enctype="multipart/form-data">
+                    <div class="panel-body ">
 
                         {{ csrf_field() }}
-                        <table class="table table-hover table-bordered digit-group" data-group-name="digits"
-                               data-autosubmit="false" autocomplete="off">
-                            <thead>
-                            <tr>
-                                <th colspan="2">জেলা কোড</th>
-                                <th colspan="3">উপজেলা কোড</th>
-                                <th colspan="4">মসজিদের নম্বর</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                @if(isset($masjid_code)&& count($masjid_code)>0)
-                                    @foreach($masjid_code as $digit => $code)
-                                        <td><input type="text" id="digit-{{($digit+1)}}" name="digits[]"
-                                                   data-next="digit-2" value="{{\App\System::EnglishToBangla($code)}}"
-                                                   data-next="digit-{{($digit+2)}}" data-previous="digit-{{$digit}}"/>
-                                        </td>
-                                    @endforeach
-                                @endif
+                        <div class="form-group">
+                            <div class="fileupload fileupload-new" data-provides="fileupload">
+                                <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                    @if(isset($masjid_info->masjid_image)&&$masjid_info->masjid_image != '')
+                                        <img src="{{asset($masjid_info->masjid_image)}}" alt="User Profile Photo">
+                                    @else
+                                        <img width="150px" height="100px"
+                                             src="{{asset('assets/images/user/official/profile.png')}}"
+                                             alt="User Profile Photo">
+                                    @endif
+                                </div>
+                                <div class="fileupload-preview fileupload-exists thumbnail"
+                                     style="max-width: 150px; max-height: 100px; line-height: 20px;"></div>
+                                <div>
+                                    <span class="btn btn-light-grey btn-file"><span
+                                                class="fileupload-new"><i
+                                                    class="fa fa-picture-o"></i> Select image</span><span
+                                                class="fileupload-exists"><i
+                                                    class="fa fa-picture-o"></i> Change</span>
+                                        <input type="file" name="masjid_image" value="">
+                                    </span>
+                                    <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                        <i class="fa fa-times"></i> Remove
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <button type="submit" class="btn fileupload-exists btn-primary btn-md">আপলোড</button>
+                            </div>
+                        </div>
 
-                            </tr>
-                            </tbody>
-                        </table>
                     </div>
                 </form>
             </div>
@@ -191,38 +246,38 @@
                                                                            value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
                                                                 </div>
 
-                                                                    @elseif($question->is_others==1)
+                                                            @elseif($question->is_others==1)
 
-                                                                        <label class="radio-inline">
+                                                                <label class="radio-inline">
 
-                                                                            <input type="radio" class="green"
-                                                                                   name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
-                                                                                   value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_profile_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
-                                                                            {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
-                                                                        </label>
-                                                                        <input type="text"
-                                                                               name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
-                                                                               value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
-                                                                    @else
-                                                                        <label class="radio-inline">
-                                                                            <input type="radio" class="green"
-                                                                                   name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
-                                                                                   value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_profile_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
-                                                                            {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
-                                                                        </label>
-                                                                    @endif
-
-                                                                    @endif
-                                                                    @endforeach
-                                                                </div>
-                                                                @endforeach
-
-                                                                <input type="submit" class="btn btn-success"
-                                                                       value="Save">
+                                                                    <input type="radio" class="green"
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_profile_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                </label>
+                                                                <input type="text"
+                                                                       name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                       value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                                            @else
+                                                                <label class="radio-inline">
+                                                                    <input type="radio" class="green"
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_profile_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                </label>
                                                             @endif
 
-
+                                                        @endif
+                                                    @endforeach
                                                 </div>
+                                            @endforeach
+
+                                            <input type="submit" class="btn btn-success"
+                                                   value="Save">
+                                        @endif
+
+
+                                    </div>
 
                                 </form>
                             </div>
@@ -277,35 +332,35 @@
                                                                            value="{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}">
                                                                 </div>
 
-                                                                    @elseif($question->is_others==1)
+                                                            @elseif($question->is_others==1)
 
-                                                                        <label class="radio-inline">
+                                                                <label class="radio-inline">
 
-                                                                            <input type="radio" class="green"
-                                                                                   name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
-                                                                                   value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_staff_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
-                                                                            {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
-                                                                        </label>
-                                                                        <input type="text"
-                                                                               name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
-                                                                               value="{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}">
-                                                                    @else
-                                                                        <label class="radio-inline">
-                                                                            <input type="radio" class="green"
-                                                                                   name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
-                                                                                   value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_staff_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
-                                                                            {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
-                                                                        </label>
-                                                                    @endif
-
-                                                                    @endif
-                                                                    @endforeach
-                                                                </div>
-                                                                @endforeach
-                                                                <input type="submit" class="btn btn-success"
-                                                                       value="Save">
+                                                                    <input type="radio" class="green"
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_staff_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                </label>
+                                                                <input type="text"
+                                                                       name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                       value="{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                                            @else
+                                                                <label class="radio-inline">
+                                                                    <input type="radio" class="green"
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_staff_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                </label>
                                                             @endif
+
+                                                        @endif
+                                                    @endforeach
                                                 </div>
+                                            @endforeach
+                                            <input type="submit" class="btn btn-success"
+                                                   value="Save">
+                                        @endif
+                                    </div>
 
                                 </form>
                             </div>
@@ -359,37 +414,37 @@
                                                                            value="{{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']:''}}">
                                                                 </div>
 
-                                                                    @elseif($question->is_others==1)
+                                                            @elseif($question->is_others==1)
 
-                                                                        <label class="radio-inline">
+                                                                <label class="radio-inline">
 
-                                                                            <input type="radio" class="green"
-                                                                                   name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
-                                                                                   value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_committee_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
-                                                                            {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
-                                                                        </label>
-                                                                        <input type="text"
-                                                                               name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
-                                                                               value="{{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']:''}}">
-                                                                    @else
-                                                                        <label class="radio-inline">
-                                                                            <input type="radio" class="green"
-                                                                                   name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
-                                                                                   value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_committee_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
-                                                                            {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
-                                                                        </label>
-                                                                    @endif
-
-                                                                    @endif
-                                                                    @endforeach
-                                                                </div>
-                                                                @endforeach
-                                                                <input type="submit" class="btn btn-success"
-                                                                       value="Save">
+                                                                    <input type="radio" class="green"
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_committee_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                </label>
+                                                                <input type="text"
+                                                                       name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                       value="{{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                                            @else
+                                                                <label class="radio-inline">
+                                                                    <input type="radio" class="green"
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_committee_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                </label>
                                                             @endif
 
-
+                                                        @endif
+                                                    @endforeach
                                                 </div>
+                                            @endforeach
+                                            <input type="submit" class="btn btn-success"
+                                                   value="Save">
+                                        @endif
+
+
+                                    </div>
 
                                 </form>
                             </div>

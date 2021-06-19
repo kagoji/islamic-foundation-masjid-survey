@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 
+use App\Model\MasjidProfile;
 use App\Role;
 use App\Traits\HasRoleAndPermission;
 use App\Image;
+use App\User;
 use Illuminate\Http\Request;
 
 use Validator;
@@ -29,10 +31,34 @@ class AdminController extends Controller
         \App\System::AccessLogWrite();
     }
 
-    public function index()
+    public function AdminAndStaffindex()
     {
+
+        $to_date = date('Y-m-d');
+        $from_date=date('Y-m-d',strtotime('-6 days', strtotime($to_date)));
+
+        $data['total_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->count();
+        $data['total_surveyor']= User::where('user_type','survey-staff')->where('status',1)->count();
+        $data['total_district']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->distinct('masjid_district_id')->count('masjid_district_id');
+        $data['total_upazila']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->distinct('masjid_upazila_id')->count('masjid_upazila_id');
+        $data['today_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+            ->whereDate('created_at','>=', date('Y-m-d',strtotime('-1 days', strtotime($to_date))))
+            ->whereDate('created_at','<=', $to_date)
+            ->count();
+
+        $data['weekly_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+            ->whereDate('created_at','>=', date('Y-m-d',strtotime('-6 days', strtotime($to_date))))
+            ->whereDate('created_at','<=', $to_date)
+            ->count();
+
+        $data['monthly_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+            ->whereDate('created_at','>=', date('Y-m-d',strtotime('-29 days', strtotime($to_date))))
+            ->whereDate('created_at','<=', $to_date)
+            ->count();
+
         $data['page_title'] = $this->page_title;
-        return view('admin.index', $data);
+
+        return view('dashboard.admin-dashboard', $data);
     }
     /**
      * Display profile information
@@ -126,8 +152,8 @@ class AdminController extends Controller
             $image = $request->file('image_url');
             $img_location=$image->getRealPath();
             $img_ext=$image->getClientOriginalExtension();
-           // $user_profile_image= \App\Admin::UserImageUpload($img_location, $email, $img_ext);
-            $user_profile_image = \App\AwsS3storage::uploadImageAwsS3($image,'profile');
+            $user_profile_image= \App\Admin::UserImageUpload($img_location, $email, $img_ext);
+            //$user_profile_image = \App\AwsS3storage::uploadImageAwsS3($image,'profile');
             $user_new_img = array(
                 'user_profile_image' => $user_profile_image,
             );
@@ -220,9 +246,9 @@ class AdminController extends Controller
         }
         $data['tab'] = $tab;
         $data['user_info'] = \App\User::all();
-        $data['block_users'] = \App\User::where('status','deactivate')->whereIN('user_type',['admin','accounts'])->get();
-        $data['active_users'] = \App\User::where('status','active')->whereIN('user_type',['admin','accounts'])->get();
-        $data['roles'] = \DB::table('roles')->whereIN('name',['admin','accounts'])->get();
+        $data['block_users'] = \App\User::where('status','deactivate')->get();
+        $data['active_users'] = \App\User::where('status','active')->get();
+        $data['roles'] = \DB::table('roles')->whereNotIn('name',['admin'])->get();
         $data['permissions'] = \DB::table('permissions')->get();
 
         return view('admin.user-management',$data);
@@ -242,6 +268,8 @@ class AdminController extends Controller
                 'email' => 'required|email|unique:users',
                 'roles' => 'required|array',
                 'permissions' => 'required|array',
+                'mobile_number' => 'required|digits:11',
+                'user_address' => 'required',
                 'password' => 'required',
                 'confirm_password' => 'required|same:password',
             ]);
@@ -273,6 +301,8 @@ class AdminController extends Controller
                         'email' => $request->input('email'),
                         'password' => bcrypt($request->input('password')),
                         'user_profile_image' => $user_profile_image,
+                        'mobile_number' => $request->input('mobile_number'),
+                        'user_address' => $request->input('user_address'),
                         'login_status' => 0,
                         'user_type' => Role::find($request->roles[0])->slug,
                         'status' => "active",
@@ -300,23 +330,23 @@ class AdminController extends Controller
                     \App\System::EventLogWrite('create,permission role of '.$user_insert_data->id,json_encode($roles));
 
 
-                    #InviationMail
+                    /*#InviationMail
                     $data['user'] = $user_insert_data;
                     $data['password'] = $request->input('password');
-                    dispatch(new AdminMailSendingJob($data));
+                    dispatch(new AdminMailSendingJob($data));*/
 
-                    return redirect('admin/user/management')->with('message',"User Account Created Successfully !");
+                    return redirect(Request()->route()->getPrefix().'/user/management')->with('message',"User Account Created Successfully !");
 
                 } catch(\Exception $e) {
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                     \App\System::ErrorLogWrite($message);
-                    return redirect('admin/user/management')->with('errormessage',"User Already Exist !");
+                    return redirect(Request()->route()->getPrefix().'/user/management')->with('errormessage',"User Already Exist !");
                 }
             } else {
-                return redirect('admin/user/management')->with('errormessage',"Role or permission missing");
+                return redirect(Request()->route()->getPrefix().'/user/management')->with('errormessage',"Role or permission missing");
             }
         } else {
-            return redirect('/dashboard')->with('errormessage',"You are not authorized user!");
+            return redirect(Request()->route()->getPrefix().'/dashboard')->with('errormessage',"You are not authorized user!");
         }
     }
 

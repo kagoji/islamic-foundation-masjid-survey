@@ -35,71 +35,81 @@
 
 
     <div class="campBody">
-        <div class="campTabBody">
-            <div class="container">
-                <div class="row m-35 pc-40">
-                    <div class="col-sm-6 col-xs-12 p-35 pc-40">
-                        <div class="tabbable">
-                            <div class="panel-body">
-                                <form method="get" action="{{url($prefix.'/masjid/survey-reports')}}">
+        <!-- Tab panes -->
+        <div class="tab-content surveyResultTabContent">
+            <div role="tabpanel" class="tab-pane generalTabContent active" id="General">
+                <div class="tabBodyWrap">
+                    <div class="surveyResultBody">
+                        <div class="container">
+                            <div class="row pc-40">
+                                <div class="col-xs-12 pc-40">
+                                    <h2 class="Title">Islamic Foundation</h1>
+                                    <h3 class="secTitle">Reports</h3>
+                                </div>
+                            </div>
+                            <div class="row m-35 pc-40">
+                                <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                     <div class="row">
-                                        <div class="col-md-8">
-                                            <div class="form-group has-feedback ">
-                                                <label for="search_from">
-                                                    <strong>Search by Campaign : </strong>
-                                                </label>
-                                                <div class="selectWrap">
-                                                    <select class="form-control search-select"
-                                                            name="search_question_id">
-                                                        <option {{(isset($_GET['search_question_id']) && ($_GET['search_question_id']==0)) ? 'selected' : ''}} value="0">
-                                                            ALL
-                                                        </option>
-
-                                                        @if(!empty($question_list) && count($question_list) > 0)
-                                                            @foreach($question_list as $key => $list)
-                                                                <option {{(isset($_GET['search_question_id']) && ($_GET['search_question_id'] == $list->id)) ? 'selected' : ''}} value="{{$list->id}}">{{$list->survey_questions_title}}</option>
-                                                            @endforeach
-                                                        @endif
-                                                    </select>
+                                        <div class="col-md-6 col-sm-12 col-xs-12">
+                                            <div class="singleBox bgGray br20 p20">
+                                                <h1 class="singleBoxTitle">{{isset($total_registered)? $total_registered : 0}}</h1>
+                                                <!-- <h5 class="singleBoxSubTitle">Response Rate</h5> -->
+                                                <h5 class="singleBoxSubTitle">Total Registered</h5>
+                                                <div class="icon">
+                                                    <img src="{{asset('assets/images/sustainability.png')}}" alt="icon"
+                                                         class="img-responsive">
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-4" style="margin-top:25px;">
-                                            <div class="form-group">
-                                                <input type="submit" class="btn btn-primary btn-squared btnSubmit"
-                                                       value="Search">
+                                        <div class="col-md-6 col-sm-12 col-xs-12">
+                                            <div class="singleBox bgGray br20 p20">
+                                                <h1 class="singleBoxTitle">{{isset($total_surveyor)? $total_surveyor : 0}}</h1>
+                                                <h5 class="singleBoxSubTitle">Number of Surveyor</h5>
+                                                <div class="icon">
+                                                    <img src="{{asset('assets/images/Paticipatation.png')}}" alt="icon"
+                                                         class="img-responsive">
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </form>
+                                </div>
+
                             </div>
+                            <div class="row m-35 pc-40">
+                                <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                                    <div class="singleBox bgGray br20 SurveyorCountBoxContent">
+                                        <div class="SurveyorCountBox">
+                                            <h3 class="SurveyorTitle text-center">{{isset($total_district)? $total_district : 0}}</h3>
+                                            <p class="SurveyorType text-center">Total District</p>
+                                        </div>
+                                        <div class="SurveyorCountBox">
+                                            <h3 class="SurveyorTitle text-center">{{isset($total_upazila)? $total_upazila : 0}}</h3>
+                                            <p class="SurveyorType text-center">Total Upazila</p>
+                                        </div>
+                                        <div class="SurveyorCountBox">
+                                            <h3 class="SurveyorTitle text-center">{{isset($today_registered)? $today_registered : 0}}</h3>
+                                            <p class="SurveyorType text-center">Today Total Registry</p>
+                                        </div>
+                                        <div class="SurveyorCountBox">
+                                            <h3 class="SurveyorTitle text-center">{{isset($weekly_registered)? $weekly_registered : 0}}</h3>
+                                            <p class="SurveyorType text-center">Weekly Total Registry</p>
+                                        </div>
+                                        <div class="SurveyorCountBox active">
+                                            <h3 class="SurveyorTitle text-center">{{isset($monthly_registered)? $monthly_registered : 0}}</h3>
+                                            <p class="SurveyorType text-center">Monthly Total Registry</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
-                    <div class="col-sm-6 col-xs-12 p-35 pc-40">
-                        <div class="panel-body campainTab">
-                            <div class="form-group">
-                                <label for="search_from">
-                                    <strong> &nbsp; </strong>
-                                </label>
-                                @if(!empty($_GET['search_campaign_id']))
-                                    <ul class="nav nav-tabs">
-                                        <li role="presentation" class="active">
-                                            <a href="{{url('question/campaign/participate/countdown')}}">
-                                                <span data-toggle="tooltip" title="Overall report of the survey.">General</span>
-                                            </a>
-                                        </li>
-                                        <li role="presentation"><a
-                                                    href="{{url('corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}">
-                                                <span data-toggle="tooltip" title="Several analytical reports.">Analytical</span>
-                                            </a></li>
-                                    </ul>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
+
                 </div>
             </div>
         </div>
+
+
     </div>
 
 @endsection

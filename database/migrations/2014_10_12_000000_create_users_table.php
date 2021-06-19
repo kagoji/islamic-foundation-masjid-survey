@@ -25,6 +25,7 @@ class CreateUsersTable extends Migration
             $table->string('password')->nullable();
             $table->string('mobile_number')->index()->nullable();
             $table->string('user_profile_image')->nullable();
+            $table->string('user_address')->nullable();
             $table->integer('login_status')->nullable();
             $table->string('status')->nullable();
             $table->rememberToken();

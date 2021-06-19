@@ -22,6 +22,7 @@ class CreateMasjidProfileTable extends Migration
             $table->string('masjid_upazila_id');
             $table->string('masjid_upazila_name');
             $table->string('masjid_name')->nullable();
+            $table->text('masjid_image')->nullable();
             $table->bigInteger('profile_created_by')->nullable();
             $table->string('profile_creator_name')->nullable();
             $table->integer('masjid_status')->default(1);

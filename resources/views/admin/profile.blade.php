@@ -132,7 +132,7 @@
                                         </thead>
                                         <tbody>
                                         <tr>
-                                            <td>name:</td>
+                                            <td>Name:</td>
                                             <td>
                                                 <a href="">
                                                     {{isset($user_info->name) ? strtolower($user_info->name) : ''}}
@@ -141,10 +141,18 @@
                                         </tr>
 
                                         <tr>
-                                            <td>email:</td>
+                                            <td>Email :</td>
                                             <td>
                                                 <a href="">
                                                     {{isset($user_info->email) ? $user_info->email : ''}}
+                                                </a></td>
+                                            <td><a href="#panel_edit_account" class="show-tab"><i class="fa fa-pencil edit-user-info"></i></a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Mobile :</td>
+                                            <td>
+                                                <a href="">
+                                                    {{isset($user_info->mobile_number) ? $user_info->mobile_number : ''}}
                                                 </a></td>
                                             <td><a href="#panel_edit_account" class="show-tab"><i class="fa fa-pencil edit-user-info"></i></a></td>
                                         </tr>
@@ -160,12 +168,17 @@
                                         </thead>
                                         <tbody>
                                         <tr>
-                                            <td>Position</td>
+                                            <td>Position :</td>
                                             <td>{{isset($user_info->user_type) ? ucfirst($user_info->user_type) : ''}}</td>
                                             <td><a href="" class="show-tab"></a></td>
                                         </tr>
                                         <tr>
-                                            <td>Last Logged In</td>
+                                            <td>Address :</td>
+                                            <td>{{isset($user_info->user_address) ? $user_info->user_address : ''}}</td>
+                                            <td><a href="" class="show-tab"></a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Last Logged In :</td>
                                             <td> {{ $last_login  }}</td>
                                             <td><a href="" class="show-tab"></a></td>
                                         </tr>

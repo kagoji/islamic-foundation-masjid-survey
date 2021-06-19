@@ -23,10 +23,47 @@
     </a>
 </li>
 
+<li class="{{isset($page_title) && ($page_title=='User Management') ? 'active' : ''}} ">
+    <a href="javascript:void(0)"><i class="clip-user-plus"></i>
+        <span class="title"> User Management </span><i class="icon-arrow"></i>
+        <span class="selected"></span>
+    </a>
+    <ul class="sub-menu">
+        <li>
+            <a href="{{url('admin/user/management?tab=create_user')}}">
+                <span class="title"> Create User </span>
+            </a>
+        </li>
+        <li>
+            <a href="{{url('admin/user/management?tab=blocked_user')}}">
+                <span class="title"> Blocked User </span>
+            </a>
+        </li>
+        <li>
+            <a href="{{url('admin/user/management?tab=active_user')}}">
+                <span class="title"> Active User </span>
+            </a>
+        </li>
+        <li>
+            <a href="{{url('admin/user/management?tab=assign_permission')}}">
+                <span class="title"> Assign Permission </span>
+            </a>
+        </li>
+
+    </ul>
+</li>
+
 
 <li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
     <a href="{{url($prefix.'/masjid/survey-reports')}}"><i class="clip-user-2"></i>
         <span class="title"> Survey Reports </span>
+        <span class="selected"></span>
+    </a>
+</li>
+
+<li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
+    <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-user-2"></i>
+        <span class="title"> All Masjid List </span>
         <span class="selected"></span>
     </a>
 </li>
