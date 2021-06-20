@@ -180,7 +180,10 @@
                                            value="{{isset($masjid_info->id)&& !empty($masjid_info->id)?$masjid_info->id:''}}">
                                     <input type="hidden" name="masjid_question_type" value="masjid_profile">
                                     {{ csrf_field() }}
-                                    <div class="col-md-8">
+                                    <div class="col-md-10">
+                                        @php
+                                            $q_counter=0;
+                                        @endphp
 
                                         @if(isset($masjid_profile_collection) && count($masjid_profile_collection)>0)
 
@@ -196,9 +199,13 @@
 
                                                         {{--Question Related Information--}}
                                                         @if($key==0)
-                                                            <label for="form-field-{{$key}}">{{\App\System::EnglishToBangla(($node+1))}}
+
+                                                            <label for="form-field-{{$key}}">{{\App\System::EnglishToBangla(($q_counter+1))}}
                                                                 ) {{$question->survey_questions_title}}
                                                                 : </label>
+                                                            @php
+                                                                $q_counter++;
+                                                            @endphp
 
                                                         @endif
 
@@ -260,7 +267,7 @@
                                            value="{{isset($masjid_info->id)&& !empty($masjid_info->id)?$masjid_info->id:''}}">
                                     <input type="hidden" name="masjid_question_type" value="masjid_staff">
                                     {{ csrf_field() }}
-                                    <div class="col-md-8">
+                                    <div class="col-md-6">
 
                                         @if(isset($masjid_staff_collection) && count($masjid_staff_collection)>0)
 
@@ -276,9 +283,12 @@
 
                                                         {{--Question Related Information--}}
                                                         @if($key==0)
-                                                            <label for="form-field-{{$key}}">{{\App\System::EnglishToBangla(($node+1))}}
+                                                            <label for="form-field-{{$key}}">{{\App\System::EnglishToBangla(($q_counter+1))}}
                                                                 ) {{$question->survey_questions_title}}
                                                                 : </label>
+                                                            @php
+                                                                $q_counter++;
+                                                            @endphp
 
                                                         @endif
 
@@ -339,10 +349,9 @@
                                            value="{{isset($masjid_info->id)&& !empty($masjid_info->id)?$masjid_info->id:''}}">
                                     <input type="hidden" name="masjid_question_type" value="masjid_committee">
                                     {{ csrf_field() }}
-                                    <div class="col-md-8">
+                                    <div class="col-md-10">
 
                                         @if(isset($masjid_committee_collection) && count($masjid_committee_collection)>0)
-
                                             @foreach($masjid_committee_collection as $node => $question_set)
                                                 <div class="form-group">
                                                     @foreach($question_set as $key => $question)
@@ -355,9 +364,12 @@
 
                                                         {{--Question Related Information--}}
                                                         @if($key==0)
-                                                            <label for="form-field-{{$key}}">{{\App\System::EnglishToBangla(($node+1))}}
+                                                            <label for="form-field-{{$key}}">{{\App\System::EnglishToBangla(($q_counter+1))}}
                                                                 ) {{$question->survey_questions_title}}
                                                                 : </label>
+                                                            @php
+                                                                $q_counter++;
+                                                            @endphp
 
                                                         @endif
 

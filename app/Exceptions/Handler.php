@@ -2,6 +2,7 @@
 
 namespace App\Exceptions;
 
+use App\System;
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 
@@ -46,6 +47,16 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        return parent::render($request, $exception);
+        if(!empty($exception->getMessage())){
+
+            $message = "Message : ".$exception->getMessage().", File : ".$exception->getFile().", Line : ".$exception->getLine();
+            System::ErrorLogWrite(json_encode($exception));
+        }
+
+        if(app()->environment() === 'production') {
+            return view('auth.404');
+        } else {
+            return parent::render($request, $exception);
+        }
     }
 }
