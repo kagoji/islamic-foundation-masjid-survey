@@ -12,12 +12,19 @@
                 <span class="selected"></span>
             </a>
         </li>
-        <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
-            <a href="{{url($prefix.'/my/profile')}}"><i class="clip-user-2"></i>
-                <span class="title"> My Profile </span>
+        <li class="{{isset($page_title) && ($page_title=='Masjid Registration') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/registration')}}"><i class="clip-data"></i>
+                <span class="title"> Masjid Registration </span>
                 <span class="selected"></span>
             </a>
         </li>
+        <li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-list-5"></i>
+                <span class="title"> All Masjid List </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+
         <li class="{{isset($page_title) && ($page_title=='User Management') ? 'active' : ''}} ">
             <a href="javascript:void(0)"><i class="clip-user-plus"></i>
                 <span class="title"> User Management </span><i class="icon-arrow"></i>
@@ -47,25 +54,21 @@
 
             </ul>
         </li>
-        <li class="{{isset($page_title) && ($page_title=='Masjid Registration') ? 'active' : ''}} ">
-            <a href="{{url($prefix.'/masjid/registration')}}"><i class="clip-data"></i>
-                <span class="title"> Masjid Registration </span>
-                <span class="selected"></span>
-            </a>
-        </li>
-        <li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
-            <a href="{{url($prefix.'/masjid/survey-reports')}}"><i class="clip-stats"></i>
-                <span class="title"> Survey Reports </span>
+        <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/my/profile')}}"><i class="clip-user-2"></i>
+                <span class="title"> My Profile </span>
                 <span class="selected"></span>
             </a>
         </li>
 
-        <li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
-            <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-list-5"></i>
-                <span class="title"> All Masjid List </span>
+        {{--<li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/survey-reports')}}"><i class="clip-stats"></i>
+                <span class="title"> Survey Reports </span>
                 <span class="selected"></span>
             </a>
-        </li>
+        </li>--}}
+
+
     @endif
 
 
@@ -76,12 +79,22 @@
                 <span class="selected"></span>
             </a>
         </li>
-        <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
-            <a href="{{url($prefix.'/my/profile')}}"><i class="clip-user-2"></i>
-                <span class="title"> My Profile </span>
+
+        {{--<li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/survey-reports')}}"><i class="clip-stats"></i>
+                <span class="title"> Survey Reports </span>
+                <span class="selected"></span>
+            </a>
+        </li>--}}
+
+
+        <li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-list-5"></i>
+                <span class="title"> All Masjid List </span>
                 <span class="selected"></span>
             </a>
         </li>
+
         <li class="{{isset($page_title) && ($page_title=='User Management') ? 'active' : ''}} ">
             <a href="javascript:void(0)"><i class="clip-user-plus"></i>
                 <span class="title"> User Management </span><i class="icon-arrow"></i>
@@ -111,16 +124,9 @@
 
             </ul>
         </li>
-        <li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
-            <a href="{{url($prefix.'/masjid/survey-reports')}}"><i class="clip-stats"></i>
-                <span class="title"> Survey Reports </span>
-                <span class="selected"></span>
-            </a>
-        </li>
-
-        <li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
-            <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-list-5"></i>
-                <span class="title"> All Masjid List </span>
+        <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/my/profile')}}"><i class="clip-user-2"></i>
+                <span class="title"> My Profile </span>
                 <span class="selected"></span>
             </a>
         </li>
@@ -134,12 +140,6 @@
                 <span class="selected"></span>
             </a>
         </li>
-        <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
-            <a href="{{url($prefix.'/my/profile')}}"><i class="clip-user-2"></i>
-                <span class="title"> My Profile </span>
-                <span class="selected"></span>
-            </a>
-        </li>
         <li class="{{isset($page_title) && ($page_title=='Masjid Registration') ? 'active' : ''}} ">
             <a href="{{url($prefix.'/masjid/registration')}}"><i class="clip-data"></i>
                 <span class="title"> Masjid Registration </span>
@@ -152,6 +152,13 @@
                 <span class="selected"></span>
             </a>
         </li>
+        <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/my/profile')}}"><i class="clip-user-2"></i>
+                <span class="title"> My Profile </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+
     @endif
 @endif
 

@@ -10,6 +10,7 @@ use App\Model\MasjidSurveyQuestionAnswer;
 use App\Model\Upazila;
 use App\System;
 use App\Traits\HasRoleAndPermission;
+use App\User;
 use Illuminate\Http\Request;
 use Stripe\Collection;
 use Validator;
@@ -313,6 +314,34 @@ class MasjidController extends Controller
             $data['page_title'] = $this->page_title;
             $data['summary_report'] = $all_data;
             $data['question_list'] = $question_list;
+
+
+            #StaticReporting
+            $to_date = date('Y-m-d');
+            $from_date=date('Y-m-d',strtotime('-6 days', strtotime($to_date)));
+
+            $data['total_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->count();
+            $data['total_surveyor']= User::where('user_type','survey-staff')->where('status','active')->count();
+            $data['total_district']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->distinct('masjid_district_id')->count('masjid_district_id');
+            $data['total_upazila']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->distinct('masjid_upazila_id')->count('masjid_upazila_id');
+            $data['today_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+                ->whereDate('created_at','>=', date('Y-m-d',strtotime('-1 days', strtotime($to_date))))
+                ->whereDate('created_at','<=', $to_date)
+                ->count();
+
+            $data['weekly_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+                ->whereDate('created_at','>=', date('Y-m-d',strtotime('-6 days', strtotime($to_date))))
+                ->whereDate('created_at','<=', $to_date)
+                ->count();
+
+            $data['monthly_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+                ->whereDate('created_at','>=', date('Y-m-d',strtotime('-29 days', strtotime($to_date))))
+                ->whereDate('created_at','<=', $to_date)
+                ->count();
+
+
+
+
             return view('reports.detail-report', $data);
 
         } catch (\Exception $e) {

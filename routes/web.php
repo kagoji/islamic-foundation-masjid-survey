@@ -62,7 +62,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
 
     Route::group(['channel' => 'admin', 'middleware' => ['is_role', 'is_permission']], function () {
         //Goes Admin Route
-        Route::get('/dashboard', array('as' => 'Dashboard', 'task' => 'view', 'uses' => 'AdminController@AdminAndStaffindex'));
+        Route::get('/dashboard', array('as' => 'Dashboard', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidSurveyReportPage'));
 
         /*################
         # Profile
@@ -121,7 +121,7 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
 
     Route::group(['channel' => 'admin-staff', 'middleware' => ['is_role', 'is_permission']], function () {
 
-        Route::get('/dashboard', array('as' => 'Dashboard', 'task' => 'view', 'uses' => 'AdminController@AdminAndStaffindex'));
+        Route::get('/dashboard', array('as' => 'Dashboard', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidSurveyReportPage'));
         /*################
         # Profile
         ##################*/

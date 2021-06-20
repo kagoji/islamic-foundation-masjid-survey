@@ -38,7 +38,7 @@ class AdminController extends Controller
         $from_date=date('Y-m-d',strtotime('-6 days', strtotime($to_date)));
 
         $data['total_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->count();
-        $data['total_surveyor']= User::where('user_type','survey-staff')->where('status',1)->count();
+        $data['total_surveyor']= User::where('user_type','survey-staff')->where('status','active')->count();
         $data['total_district']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->distinct('masjid_district_id')->count('masjid_district_id');
         $data['total_upazila']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->distinct('masjid_upazila_id')->count('masjid_upazila_id');
         $data['today_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
@@ -58,7 +58,11 @@ class AdminController extends Controller
 
         $data['page_title'] = $this->page_title;
 
-        return view('dashboard.admin-dashboard', $data);
+
+
+
+
+       return view('dashboard.admin-dashboard', $data);
     }
     public function surveyStaffIndex()
     {

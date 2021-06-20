@@ -37,11 +37,93 @@
     <div class="campBody">
         <div class="campTabBody">
             <div class="container">
+                <div class="row pc-40">
+                    <div class="col-xs-12 pc-40">
+                        <h2 class="Title">Islamic Foundation</h1>
+                            <h3 class="secTitle">Reports</h3>
+                    </div>
+                </div>
+                <div class="row m-35 pc-40">
+                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12 col-xs-12">
+                                <div class="singleBox bgGray br20 p20">
+                                    <h1 class="singleBoxTitle">{{isset($total_registered)? $total_registered : 0}}</h1>
+                                    <!-- <h5 class="singleBoxSubTitle">Response Rate</h5> -->
+                                    <h5 class="singleBoxSubTitle">Total Registered</h5>
+                                    <div class="icon">
+                                        <img src="{{asset('assets/images/sustainability.png')}}" alt="icon"
+                                             class="img-responsive">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12 col-xs-12">
+                                <div class="singleBox bgGray br20 p20">
+                                    <h1 class="singleBoxTitle">{{isset($total_surveyor)? $total_surveyor : 0}}</h1>
+                                    <h5 class="singleBoxSubTitle">Number of Surveyor</h5>
+                                    <div class="icon">
+                                        <img src="{{asset('assets/images/Paticipatation.png')}}" alt="icon"
+                                             class="img-responsive">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                        <div class="singleBox bgGray br20 SurveyorCountBoxContent">
+                            <div class="SurveyorCountBox">
+                                <h3 class="SurveyorTitle text-center">{{isset($total_district)? $total_district : 0}}</h3>
+                                <p class="SurveyorType text-center">Total District</p>
+                            </div>
+                            <div class="SurveyorCountBox">
+                                <h3 class="SurveyorTitle text-center">{{isset($total_upazila)? $total_upazila : 0}}</h3>
+                                <p class="SurveyorType text-center">Total Upazila</p>
+                            </div>
+                            <div class="SurveyorCountBox">
+                                <h3 class="SurveyorTitle text-center">{{isset($today_registered)? $today_registered : 0}}</h3>
+                                <p class="SurveyorType text-center">Today Total Registry</p>
+                            </div>
+                            <div class="SurveyorCountBox">
+                                <h3 class="SurveyorTitle text-center">{{isset($weekly_registered)? $weekly_registered : 0}}</h3>
+                                <p class="SurveyorType text-center">Weekly Total Registry</p>
+                            </div>
+                            <div class="SurveyorCountBox active">
+                                <h3 class="SurveyorTitle text-center">{{isset($monthly_registered)? $monthly_registered : 0}}</h3>
+                                <p class="SurveyorType text-center">Monthly Total Registry</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row m-35 pc-40">
+
+                </div>
+                <div class="row m-35 pc-40">
+                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                        <h3 class="secTitle">Survey Report: Masjid Registration Summary</h3>
+                    </div>
+                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                        <div class="graphTypeWrap">
+                            <h3 class="secTitle">Select Graph Type</h3>
+                            <div class="graphTabContent">
+                                <ul class="nav nav-tabs" role="tablist">
+                                    <li role="presentation" class="active"><a href="#Pie"
+                                                                              aria-controls="Pie" role="tab"
+                                                                              data-toggle="tab">Pie</a></li>
+                                    <li role="presentation"><a href="#Bar" aria-controls="Bar" role="tab"
+                                                               data-toggle="tab">Bar</a></li>
+                                    <li role="presentation"><a href="#Line" aria-controls="Line" role="tab"
+                                                               data-toggle="tab">Line</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="row m-35 pc-40">
                     <div class="col-sm-6 col-xs-12 p-35 pc-40">
                         <div class="tabbable">
                             <div class="panel-body">
-                                <form method="get" action="{{url($prefix.'/masjid/survey-reports')}}">
+                                <form method="get" action="{{url($prefix.'/dashboard')}}">
                                     <div class="row">
                                         <div class="col-md-8">
                                             <div class="form-group has-feedback ">
@@ -86,27 +168,7 @@
                 <div class="tabBodyWrap">
                     <div class="surveyResultBody">
                         <div class="container">
-                            <div class="row m-35 pc-40">
-                                <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
-                                    <h3 class="secTitle">Survey Report: Masjid Registration Summary</h3>
-                                </div>
-                                <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
-                                    <div class="graphTypeWrap">
-                                        <h3 class="secTitle">Select Graph Type</h3>
-                                        <div class="graphTabContent">
-                                            <ul class="nav nav-tabs" role="tablist">
-                                                <li role="presentation" class="active"><a href="#Pie"
-                                                                                          aria-controls="Pie" role="tab"
-                                                                                          data-toggle="tab">Pie</a></li>
-                                                <li role="presentation"><a href="#Bar" aria-controls="Bar" role="tab"
-                                                                           data-toggle="tab">Bar</a></li>
-                                                <li role="presentation"><a href="#Line" aria-controls="Line" role="tab"
-                                                                           data-toggle="tab">Line</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+
                         </div>
                     </div>
 
@@ -178,7 +240,7 @@
                                                                                 <tbody>
                                                                                 @foreach($report['survey_questions_option_list'] as $node => $list)
                                                                                     <tr>
-                                                                                        <td class="hidden-xs">1</td>
+                                                                                        <td class="hidden-xs">{{$node+1}}</td>
                                                                                         <td>{{isset($list['survey_questions_option'])? $list['survey_questions_option'] : ''}}</td>
                                                                                         <td>{{isset($list['question_option_count'])? $list['question_option_count'] : ''}}</td>
                                                                                         <td>
@@ -295,7 +357,7 @@
                                                                                 <tbody>
                                                                                 @foreach($report['survey_questions_option_list'] as $node => $list)
                                                                                     <tr>
-                                                                                        <td class="hidden-xs">1</td>
+                                                                                        <td class="hidden-xs">{{$node+1}}</td>
                                                                                         <td>{{isset($list['survey_questions_option'])? $list['survey_questions_option'] : ''}}</td>
                                                                                         <td>{{isset($list['question_option_count'])? $list['question_option_count'] : ''}}</td>
                                                                                         <td>
@@ -392,7 +454,7 @@
                                                                                 <tbody>
                                                                                 @foreach($report['survey_questions_option_list'] as $node => $list)
                                                                                     <tr>
-                                                                                        <td class="hidden-xs">1</td>
+                                                                                        <td class="hidden-xs">{{$node+1}}</td>
                                                                                         <td>{{isset($list['survey_questions_option'])? $list['survey_questions_option'] : ''}}</td>
                                                                                         <td>{{isset($list['question_option_count'])? $list['question_option_count'] : ''}}</td>
                                                                                         <td>
