@@ -119,7 +119,7 @@
                                     <div class="tab-content">
                                         <div role="tabpanel" class="tab-pane active" id="Pie">
                                             <div class="row mc-40">
-                                            @if(!empty($summary_report))
+                                            @if(!empty($summary_report) && count($summary_report)>0)
 
                                                 @foreach($summary_report as $key => $report)
 
