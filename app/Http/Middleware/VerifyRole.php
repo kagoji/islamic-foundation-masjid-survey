@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Exceptions\AccessDeniedException;
 use App\Traits\HasRoleAndPermission;
 use Closure;
+use Illuminate\Support\Facades\Log;
 
 class VerifyRole
 {
@@ -20,13 +21,17 @@ class VerifyRole
     {
 
         $role = $request->route()->getAction();
+        Log::debug('ROLE CHEKK '.json_encode($role));
+
 
         if(isset($role['channel']) && ($this->hasRole($role['channel'])))
         {
+            Log::debug('ROLE PASS '.json_encode($role['channel']));
             return $next($request);
 
         }
-        return redirect($request->route()->getPrefix().'/dashboard')->with('errormessage', "Sorry, You don't have role to access this page.");
+        Log::debug('ROLE FAILED ');
+        return redirect('/')->with('errormessage', "Sorry, You don't have role to access this page.");
 
 
     }

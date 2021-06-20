@@ -60,6 +60,48 @@ class AdminController extends Controller
 
         return view('dashboard.admin-dashboard', $data);
     }
+    public function surveyStaffIndex()
+    {
+        $to_date = date('Y-m-d');
+        $from_date=date('Y-m-d',strtotime('-6 days', strtotime($to_date)));
+
+        $data['total_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+                                    ->where('profile_created_by',\Auth::user()->id)->count();
+        $data['total_upazila']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->distinct('masjid_upazila_id')
+            ->where('profile_created_by',\Auth::user()->id)->count('masjid_upazila_id');
+        $data['today_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+            ->whereDate('created_at','>=', date('Y-m-d',strtotime('-1 days', strtotime($to_date))))
+            ->whereDate('created_at','<=', $to_date)
+            ->where('profile_created_by',\Auth::user()->id)
+            ->count();
+
+        $data['weekly_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+            ->whereDate('created_at','>=', date('Y-m-d',strtotime('-6 days', strtotime($to_date))))
+            ->whereDate('created_at','<=', $to_date)
+            ->where('profile_created_by',\Auth::user()->id)
+            ->count();
+
+        $data['monthly_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+            ->whereDate('created_at','>=', date('Y-m-d',strtotime('-29 days', strtotime($to_date))))
+            ->whereDate('created_at','<=', $to_date)
+            ->where('profile_created_by',\Auth::user()->id)
+            ->count();
+
+        $data['page_title'] = $this->page_title;
+
+        return view('dashboard.survey-dashboard', $data);
+    }
+    /**
+     * Display profile information
+     * pass page title
+     * Get User data by auth email
+     * Get User meta data by joining user
+     * Get Products by auth user.
+     *
+     * @return HTML view Response.
+     */
+
+
     /**
      * Display profile information
      * pass page title
@@ -246,9 +288,17 @@ class AdminController extends Controller
         }
         $data['tab'] = $tab;
         $data['user_info'] = \App\User::all();
-        $data['block_users'] = \App\User::where('status','deactivate')->get();
-        $data['active_users'] = \App\User::where('status','active')->get();
-        $data['roles'] = \DB::table('roles')->whereNotIn('name',['admin'])->get();
+        if(\Auth::user()->user_type=='admin'){
+
+            $data['block_users'] = \App\User::where('status','deactivate')->get();
+            $data['active_users'] = \App\User::where('status','active')->get();
+            $data['roles'] = \DB::table('roles')->whereNotIn('name',['admin'])->get();
+        }else{
+            $data['block_users'] = \App\User::where('status','deactivate')->whereNotIn('user_type',['admin','admin-staff'])->get();
+            $data['active_users'] = \App\User::where('status','active')->whereNotIn('user_type',['admin','admin-staff'])->get();
+            $data['roles'] = \DB::table('roles')->whereNotIn('name',['admin','admin-staff'])->get();
+        }
+
         $data['permissions'] = \DB::table('permissions')->get();
 
         return view('admin.user-management',$data);
@@ -262,7 +312,7 @@ class AdminController extends Controller
      */
     public function CreateUser(Request $request)
     {
-        if ($this->level() >=5) {
+        //if ($this->level() >=5) {
             $v = Validator::make($request->all(), [
                 'name' => 'required',
                 'email' => 'required|email|unique:users',
@@ -285,12 +335,11 @@ class AdminController extends Controller
                     $image = $request->file('image_url');
                     $img_location = $image->getRealPath();
                     $img_ext = $image->getClientOriginalExtension();
-                   // $user_profile_image = \App\Admin::UserImageUpload($img_location, $request->input('email'), $img_ext);
-                    $user_profile_image = \App\AwsS3storage::uploadImageAwsS3($image,'profile');
+                    $user_profile_image = \App\Admin::UserImageUpload($img_location, $request->input('email'), $img_ext);
+                    //$user_profile_image = \App\AwsS3storage::uploadImageAwsS3($image,'profile');
                 } else {
                     $user_profile_image='';
                 }
-                $user_type = ['1'=> 'admin', '2'=>'partner', '3'=>'customer'];
 
                 try {
 
@@ -345,9 +394,9 @@ class AdminController extends Controller
             } else {
                 return redirect(Request()->route()->getPrefix().'/user/management')->with('errormessage',"Role or permission missing");
             }
-        } else {
+        /*} else {
             return redirect(Request()->route()->getPrefix().'/dashboard')->with('errormessage',"You are not authorized user!");
-        }
+        }*/
     }
 
     /**

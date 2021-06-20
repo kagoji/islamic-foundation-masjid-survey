@@ -1,71 +1,160 @@
 @inject('ACL', 'App\Repositories\RolePermissionForBlade')
 @php
     $getPrefix= Request()->route()->getPrefix();
-    $prefix = !empty($getPrefix)? $getPrefix:\Auth::user()->user_type;
+    $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
 @endphp
 
-<li class="{{isset($page_title) && ($page_title=='Dashboard') ? 'active' : ''}} ">
-    <a href="{{url($prefix.'/dashboard')}}"><i class="clip-home-3"></i>
-        <span class="title"> Dashboard </span>
-        <span class="selected"></span>
-    </a>
-</li>
-<li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
-    <a href="{{url($prefix.'/my/profile')}}"><i class="clip-user-2"></i>
-        <span class="title"> My Profile </span>
-        <span class="selected"></span>
-    </a>
-</li>
-<li class="{{isset($page_title) && ($page_title=='Masjid Registration') ? 'active' : ''}} ">
-    <a href="{{url($prefix.'/masjid/registration')}}"><i class="clip-user-2"></i>
-        <span class="title"> Masjid Registration </span>
-        <span class="selected"></span>
-    </a>
-</li>
-
-<li class="{{isset($page_title) && ($page_title=='User Management') ? 'active' : ''}} ">
-    <a href="javascript:void(0)"><i class="clip-user-plus"></i>
-        <span class="title"> User Management </span><i class="icon-arrow"></i>
-        <span class="selected"></span>
-    </a>
-    <ul class="sub-menu">
-        <li>
-            <a href="{{url('admin/user/management?tab=create_user')}}">
-                <span class="title"> Create User </span>
+@if(\Auth::check())
+    @if(\Auth::user()->user_type=='admin')
+        <li class="{{isset($page_title) && ($page_title=='Dashboard') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/dashboard')}}"><i class="clip-home-3"></i>
+                <span class="title"> Dashboard </span>
+                <span class="selected"></span>
             </a>
         </li>
-        <li>
-            <a href="{{url('admin/user/management?tab=blocked_user')}}">
-                <span class="title"> Blocked User </span>
+        <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/my/profile')}}"><i class="clip-user-2"></i>
+                <span class="title"> My Profile </span>
+                <span class="selected"></span>
             </a>
         </li>
-        <li>
-            <a href="{{url('admin/user/management?tab=active_user')}}">
-                <span class="title"> Active User </span>
+        <li class="{{isset($page_title) && ($page_title=='User Management') ? 'active' : ''}} ">
+            <a href="javascript:void(0)"><i class="clip-user-plus"></i>
+                <span class="title"> User Management </span><i class="icon-arrow"></i>
+                <span class="selected"></span>
+            </a>
+            <ul class="sub-menu">
+                <li>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=create_user')}}">
+                        <span class="title"> Create User </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=blocked_user')}}">
+                        <span class="title"> Blocked User </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=active_user')}}">
+                        <span class="title"> Active User </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=assign_permission')}}">
+                        <span class="title"> Assign Permission </span>
+                    </a>
+                </li>
+
+            </ul>
+        </li>
+        <li class="{{isset($page_title) && ($page_title=='Masjid Registration') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/registration')}}"><i class="clip-data"></i>
+                <span class="title"> Masjid Registration </span>
+                <span class="selected"></span>
             </a>
         </li>
-        <li>
-            <a href="{{url('admin/user/management?tab=assign_permission')}}">
-                <span class="title"> Assign Permission </span>
+        <li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/survey-reports')}}"><i class="clip-stats"></i>
+                <span class="title"> Survey Reports </span>
+                <span class="selected"></span>
             </a>
         </li>
 
-    </ul>
-</li>
+        <li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-list-5"></i>
+                <span class="title"> All Masjid List </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+    @endif
 
 
-<li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
-    <a href="{{url($prefix.'/masjid/survey-reports')}}"><i class="clip-user-2"></i>
-        <span class="title"> Survey Reports </span>
-        <span class="selected"></span>
-    </a>
-</li>
+    @if(\Auth::user()->user_type=='admin-staff')
+        <li class="{{isset($page_title) && ($page_title=='Dashboard') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/dashboard')}}"><i class="clip-home-3"></i>
+                <span class="title"> Dashboard </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/my/profile')}}"><i class="clip-user-2"></i>
+                <span class="title"> My Profile </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        <li class="{{isset($page_title) && ($page_title=='User Management') ? 'active' : ''}} ">
+            <a href="javascript:void(0)"><i class="clip-user-plus"></i>
+                <span class="title"> User Management </span><i class="icon-arrow"></i>
+                <span class="selected"></span>
+            </a>
+            <ul class="sub-menu">
+                <li>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=create_user')}}">
+                        <span class="title"> Create User </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=blocked_user')}}">
+                        <span class="title"> Blocked User </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=active_user')}}">
+                        <span class="title"> Active User </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=assign_permission')}}">
+                        <span class="title"> Assign Permission </span>
+                    </a>
+                </li>
 
-<li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
-    <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-user-2"></i>
-        <span class="title"> All Masjid List </span>
-        <span class="selected"></span>
-    </a>
-</li>
+            </ul>
+        </li>
+        <li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/survey-reports')}}"><i class="clip-stats"></i>
+                <span class="title"> Survey Reports </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+
+        <li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-list-5"></i>
+                <span class="title"> All Masjid List </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+    @endif
+
+
+    @if(\Auth::user()->user_type=='survey-staff')
+        <li class="{{isset($page_title) && ($page_title=='Dashboard') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/dashboard')}}"><i class="clip-home-3"></i>
+                <span class="title"> Dashboard </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/my/profile')}}"><i class="clip-user-2"></i>
+                <span class="title"> My Profile </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        <li class="{{isset($page_title) && ($page_title=='Masjid Registration') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/registration')}}"><i class="clip-data"></i>
+                <span class="title"> Masjid Registration </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        <li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-list-5"></i>
+                <span class="title"> All Masjid List </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+    @endif
+@endif
+
+
 
 

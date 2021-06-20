@@ -58,43 +58,51 @@
                         </tr>
                         </thead>
                         <tbody>
-                            @if(isset($all_masjid_list) && count($all_masjid_list)>0)
-                                <?php $page = isset($_GET['page']) ? ($_GET['page'] - 1) : 0;?>
-                                @foreach($all_masjid_list as $key => $masjid)
-                                    <tr>
-                                        <td>{{ ($key+1+($perPage*$page)) }}</td>
-                                        <td>{{ isset($masjid->masjid_registration_no)?$masjid->masjid_registration_no:'' }}</td>
-                                        <td>{{ isset($masjid->masjid_name)?$masjid->masjid_name:'' }}</td>
-                                        <td>{{ isset($masjid->masjid_district_name)?$masjid->masjid_district_name:'' }}</td>
-                                        <td>{{ isset($masjid->masjid_upazila_name)?$masjid->masjid_upazila_name:'' }}</td>
-                                        <td>{{ isset($masjid->profile_creator_name)?$masjid->profile_creator_name:'' }}</td>
-                                        <td>
-                                            <div class="btn-group">
-                                                <button type="button" class="btn btn-purple">
-                                                    <i class="fa fa-wrench"></i>
-                                                    Setting
-                                                </button>
-                                                <button data-toggle="dropdown" class="btn btn-purple dropdown-toggle">
-                                                    <span class="caret"></span>
-                                                </button>
-                                                <ul class="dropdown-menu" role="menu">
-                                                    @if(\Auth::check() && \Auth::user()->user_type=='admin')
-                                                        <li><a href="{{url('/admin/masjid/survey/questions',base64_encode($masjid->id))}}" target="_blank"><i class="fa fa-pencil "></i> Edit</a></li>
-                                                        <li><a data-masjid-id="{{$masjid->id}}" class="masjid_delete"><i class="fa  fa-trash-o" ></i> Delete</a></li>
+                        @if(isset($all_masjid_list) && count($all_masjid_list)>0)
+                            <?php $page = isset($_GET['page']) ? ($_GET['page'] - 1) : 0;?>
+                            @foreach($all_masjid_list as $key => $masjid)
+                                <tr>
+                                    <td>{{ ($key+1+($perPage*$page)) }}</td>
+                                    <td>{{ isset($masjid->masjid_registration_no)?$masjid->masjid_registration_no:'' }}</td>
+                                    <td>{{ isset($masjid->masjid_name)?$masjid->masjid_name:'' }}</td>
+                                    <td>{{ isset($masjid->masjid_district_name)?$masjid->masjid_district_name:'' }}</td>
+                                    <td>{{ isset($masjid->masjid_upazila_name)?$masjid->masjid_upazila_name:'' }}</td>
+                                    <td>{{ isset($masjid->profile_creator_name)?$masjid->profile_creator_name:'' }}</td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-purple">
+                                                <i class="fa fa-wrench"></i>
+                                                Setting
+                                            </button>
+                                            <button data-toggle="dropdown" class="btn btn-purple dropdown-toggle">
+                                                <span class="caret"></span>
+                                            </button>
+                                            <ul class="dropdown-menu" role="menu">
+                                                @if(\Auth::check() && (\Auth::user()->user_type=='admin' || (isset($masjid->profile_created_by)&&($masjid->profile_created_by==\Auth::user()->id))))
+                                                    <li>
+                                                        <a href="{{url($prefix.'/masjid/survey/questions',base64_encode($masjid->id))}}"
+                                                           target="_blank"><i class="fa fa-pencil "></i> Edit</a></li>
+                                                    @if(\Auth::check() && (\Auth::user()->user_type=='admin'))
+                                                        <li><a data-masjid-id="{{$masjid->id}}" class="masjid_delete"><i
+                                                                        class="fa  fa-trash-o"></i> Delete</a></li>
                                                         <li class="divider"></li>
                                                     @endif
-                                                    <li> <a href="{{url($prefix.'/masjid/details/information/'.base64_encode($masjid->id))}}" target="_blank"> <i class="clip-file-check"></i> View Details</a></li>
-                                                </ul>
-                                            </div>
+                                                @endif
+                                                <li>
+                                                    <a href="{{url($prefix.'/masjid/details/information/'.base64_encode($masjid->id))}}"
+                                                       target="_blank"> <i class="clip-file-check"></i> View Details</a>
+                                                </li>
+                                            </ul>
+                                        </div>
 
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            @else
-                                <tr>
-                                    <td colspan="7">No data available</td>
+                                    </td>
                                 </tr>
-                            @endif
+                            @endforeach
+                        @else
+                            <tr>
+                                <td colspan="7">No data available</td>
+                            </tr>
+                        @endif
 
                         </tbody>
                     </table>
@@ -106,7 +114,8 @@
         </div>
     </div>
 
-    <div id="myModal" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div id="myModal" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
         <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
             <h3 id="myModalLabel">Modal header</h3>
@@ -126,7 +135,7 @@
             var site_url = $('.site_url').val();
             var site_prefix = $('.site_prefix').val();
 
-            // news delete
+// news delete
             $('.masjid_delete').on('click', function (e) {
                 e.preventDefault();
                 var id = $(this).data('masjid-id');
@@ -137,24 +146,24 @@
                         success: {
                             label: "No",
                             className: "btn-success btn-squared",
-                            callback: function() {
+                            callback: function () {
                                 $('.bootbox').modal('hide');
                             }
                         },
                         danger: {
                             label: "Delete!",
                             className: "btn-danger btn-squared",
-                            callback: function() {
+                            callback: function () {
                                 $.ajax({
                                     type: 'GET',
-                                    url: site_url+site_prefix+'/masjid/delete/'+id,
-                                }).done(function(response){
+                                    url: site_url + site_prefix + '/masjid/delete/' + id,
+                                }).done(function (response) {
                                     bootbox.alert(response,
-                                        function(){
+                                        function () {
                                             location.reload(true);
                                         }
                                     );
-                                }).fail(function(response){
+                                }).fail(function (response) {
                                     bootbox.alert(response);
                                 })
                             }

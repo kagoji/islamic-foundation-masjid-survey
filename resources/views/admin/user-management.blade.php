@@ -39,28 +39,29 @@
                             Create User
                         </a>
                     </li>
-                    <li class="{{($tab=='blocked_user') ? 'active' : ''}}">
-                        <a data-toggle="tab" href="#blocked_user">
-                            Blocked Users
-                        </a>
-                    </li>
                     <li class="{{$tab=='active_user' ? 'active':''}}">
                         <a data-toggle="tab" href="#active_user">
                             Active User
                         </a>
                     </li>
-                    <li class="{{$tab=='assign_permission' ? 'active':''}}">
+                    <li class="{{($tab=='blocked_user') ? 'active' : ''}}">
+                        <a data-toggle="tab" href="#blocked_user">
+                            Blocked Users
+                        </a>
+                    </li>
+
+                    {{--<li class="{{$tab=='assign_permission' ? 'active':''}}">
                         <a data-toggle="tab" href="#assign_permission">
                             Assign Permission
                         </a>
-                    </li>
+                    </li>--}}
                 </ul>
                 <div class="tab-content">
                     <!-- PANEL FOR CREATE USER -->
                     <div id="create_user" class="tab-pane {{$tab=='create_user' ? 'active':''}}">
                         <div class="row">
                             <div class="col-md-12">
-                                <form id="user-form"  action="{{url('admin/user/create')}}" method="post"
+                                <form id="user-form"  action="{{url(Request()->route()->getPrefix().'/user/create')}}" method="post"
                                        enctype="multipart/form-data" class="user-form">
                                     <div class="row">
                                         <div class="col-md-12">
@@ -301,7 +302,7 @@
                     </div>
 
                     <!-- PANEL FOR CREATE USER -->
-                    <div id="assign_permission" class="tab-pane {{$tab=='assign_permission' ? 'active':''}}">
+                    {{--<div id="assign_permission" class="tab-pane {{$tab=='assign_permission' ? 'active':''}}">
                         <div class="row">
                             <div class="col-md-12">
                                 <form id="permissions-form"  action="{{url('/admin/assign/permissions')}}" method="post" class="user-form">
@@ -318,7 +319,7 @@
                                                     <span class="symbol" aria-required="true"></span>
                                                 </label>
                                                 <select class="form-control search-select assign_user" name="assign_user">
-                                                    {{--<option value="" selected="selected"> Please select user</option>--}}
+                                                    --}}{{--<option value="" selected="selected"> Please select user</option>--}}{{--
                                                     <option value=""> Please select user</option>
                                                     @if (!empty($active_users) && count($active_users)>0)
                                                         @foreach ($active_users as $key => $active_users_list)
@@ -386,7 +387,7 @@
                                 </form>
                             </div>
                         </div>
-                    </div>
+                    </div>--}}
                     <!-- END PANEL FOR CREATE USER -->
                 </div>
             </div>
@@ -398,6 +399,7 @@
 <script>
     $(function () {
         var site_url = $('.site_url').val();
+        var site_prefix = $('.site_prefix').val();
         $('#user-form').validate({
             rules: {
                 name: {
@@ -465,7 +467,7 @@
                             callback: function() {
                                 $.ajax({
                                     type: 'GET',
-                                    url: site_url+'/admin/change/user/status/'+id+'/'+value,
+                                    url: site_url+site_prefix+'/change/user/status/'+id+'/'+value,
                                 }).done(function(response){
                                     bootbox.alert(response,
                                         function(){
@@ -498,7 +500,7 @@
                             callback: function() {
                                 $.ajax({
                                     type: 'GET',
-                                    url: site_url+'/admin/change/user/status/'+id+'/'+value,
+                                    url: site_url+site_prefix+'/change/user/status/'+id+'/'+value,
                                 }).done(function(response){
                                     bootbox.alert(response,
                                         function(){

@@ -19,13 +19,14 @@ class Authenticate extends Middleware
             Log::debug('Prefix '.$request->route()->getPrefix());
 
             /*if(in_array($request->route()->getPrefix(),['/admin','/admin-staff','/survey-staff'])){
-                Log::debug('PrefixPath '.$request->route()->getPrefix().'/login');
-                return reredirect('/login');
+                Log::debug('PrefixPath '.url('/'));
+                return redirect('/');
             }else {
-                Log::debug('PrefixPath  '.$request->route()->getPrefix());
-                return '/';
+                Log::debug('PrefixPath  '.url('/login'));
+                return redirect('/');
             }*/
-            return redirect('/login');
+
+            return route('signin-page');
 
         }
     }

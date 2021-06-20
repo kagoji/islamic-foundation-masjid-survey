@@ -34,7 +34,7 @@ $groups = ['admin', 'admin-staff', 'survey-staff'];
 
 
 #Login
-Route::get('/', array('as' => 'signin', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
+Route::get('/', array('as' => 'signin-page', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::get('/login', array('as' => 'signin', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::post('/login', array('as' => 'signin', 'task' => 'view', 'uses' => 'SystemAuthController@authPostLogin'));
 
@@ -120,6 +120,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
 
         #logout
         Route::get('auth/logout/{email}', array('as' => 'Logout', 'task' => 'view', 'uses' => 'SystemAuthController@authLogout'));
+
         #UserManagement
         Route::get('/user/management', array('as' => 'User Management', 'task' => 'view', 'uses' => 'AdminController@UserManagement'));
         #CreateUser
@@ -136,6 +137,87 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
     });
 
 });
+
+Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () {
+
+    #############################
+    ## Admin-staff Middleware
+    #############################
+
+    Route::group(['channel' => 'admin-staff', 'middleware' => ['is_role', 'is_permission']], function () {
+
+        Route::get('/dashboard', array('as' => 'Dashboard', 'task' => 'view', 'uses' => 'AdminController@AdminAndStaffindex'));
+        /*################
+        # Profile
+        ##################*/
+        Route::get('/my/profile', array('as' => 'Profile', 'task' => 'view', 'uses' => 'AdminController@Profile'));
+        Route::post('/profile/update', array('as' => 'Profile Update', 'task' => 'edit', 'uses' => 'AdminController@ProfileUpdate'));
+        Route::post('/profile/image/update', array('as' => 'Profile Image Update', 'task' => 'edit', 'uses' => 'AdminController@ProfileImageUpdate'));
+        Route::post('/profile/change/password', array('as' => 'User Change Password', 'task' => 'edit', 'uses' => 'AdminController@UserChangePassword'));
+
+        #logout
+        Route::get('auth/logout/{email}', array('as' => 'Logout', 'task' => 'view', 'uses' => 'SystemAuthController@authLogout'));
+
+        #MajidList
+        Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidRegistrationList'));
+
+        #Masjid Detail
+        Route::get('/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidInformationDetails'));
+
+
+        #Report
+        Route::get('/masjid/survey-reports', array('as' => 'MasjidSurveyReports', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidSurveyReportPage'));
+
+        #UserManagement
+        Route::get('/user/management', array('as' => 'User Management', 'task' => 'view', 'uses' => 'AdminController@UserManagement'));
+        #CreateUser
+        Route::post('/user/create', array('as' => 'Create User', 'task' => 'create', 'uses' => 'AdminController@CreateUser'));
+        #ChangeUserStatus
+        Route::get('/change/user/status/{user_id}/{status}', array('as' => 'Change User Status', 'task' => 'edit', 'uses' => 'AdminController@changeUserStatus'));
+        #UpdatePermission
+        Route::post('/assign/permissions', array('as' => 'Assign Permissions to Role', 'task' => 'edit', 'uses' => 'PermissionController@assignPermissionsToRole'));
+
+        #UserManagement
+        Route::get('/user/profile/remove/{user_id}', array('as' => 'User Profile Remove', 'task' => 'delete', 'uses' => 'AdminController@userProfileRemovefromPanel'));
+
+    });
+});
+
+//Route::group(['prefix' => 'survey-staff', 'middleware' => ['auth']], function () {
+
+    #############################
+    ## Survey-staff Middleware
+    #############################
+
+    Route::group(['prefix' => 'survey-staff','channel' => 'survey-staff', 'middleware' => ['auth','is_role', 'is_permission']], function () {
+
+        Route::get('/dashboard', array('as' => 'Dashboard', 'task' => 'view', 'uses' => 'AdminController@surveyStaffIndex'));
+        /*################
+        # Profile
+        ##################*/
+        Route::get('/my/profile', array('as' => 'Profile', 'task' => 'view', 'uses' => 'AdminController@Profile'));
+        Route::post('/profile/update', array('as' => 'Profile Update', 'task' => 'edit', 'uses' => 'AdminController@ProfileUpdate'));
+        Route::post('/profile/image/update', array('as' => 'Profile Image Update', 'task' => 'edit', 'uses' => 'AdminController@ProfileImageUpdate'));
+        Route::post('/profile/change/password', array('as' => 'User Change Password', 'task' => 'edit', 'uses' => 'AdminController@UserChangePassword'));
+
+        #logout
+        Route::get('auth/logout/{email}', array('as' => 'Logout', 'task' => 'view', 'uses' => 'SystemAuthController@authLogout'));
+
+        #MasjidAdd
+        Route::get('/masjid/registration', array('as' => 'Masjid Registration', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidRegistrationPage'));
+        Route::post('/masjid/registration', array('as' => 'Masjid Registration', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidRegistrationSubmit'));
+        Route::get('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'Masjid Survey Questions', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidSurveyQuestionPage'));
+        Route::post('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'Masjid Survey Questions', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidSurveyQuestionSubmit'));
+        Route::post('/masjid/survey/image-upload/{encrypt_masjid_id}', array('as' => 'Masjid Survey Image', 'task' => 'create', 'uses' => 'Masjid\MasjidController@majidProfileImageUpload'));
+
+        #MajidList
+        Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidRegistrationList'));
+
+        #Masjid Detail
+        Route::get('/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidInformationDetails'));
+
+    });
+//});
 
 
 #####################

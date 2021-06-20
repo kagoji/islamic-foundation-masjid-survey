@@ -38,7 +38,10 @@ class MasjidController extends Controller
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
     public function masjidRegistrationPage()
-    {
+    {   $getPrefix= Request()->route()->getPrefix();
+        $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
+
+        $data['prefix'] = $prefix;
         $data['page_title'] = $this->page_title;
         return view('masjid.registration', $data);
     }
@@ -333,7 +336,14 @@ class MasjidController extends Controller
             $getPrefix = Request()->route()->getPrefix();
             $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
 
-            $all_masjid_list = MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status', 1)->orderBy('updated_at', 'DESC')->paginate(10);
+
+            if(\Auth::user()->user_type=='survey-staff'){
+                $all_masjid_list = MasjidProfile::where('profile_created_by',\Auth::user()->id)->where('masjid_status', 1)->orderBy('updated_at', 'DESC')->paginate(10);
+            }else{
+                $all_masjid_list = MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status', 1)->orderBy('updated_at', 'DESC')->paginate(10);
+            }
+
+
             $all_masjid_list->setPath(url($prefix . '/masjid/registration/list'));
             $pagination = $all_masjid_list->render();
             $data['perPage'] = $all_masjid_list->perPage();
@@ -366,7 +376,7 @@ class MasjidController extends Controller
 
         $v = Validator::make($request->all(), [
 
-            'masjid_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:3072',
+            'masjid_image' => 'required|image|mimes:jpeg,png,jpg|max:3072',
         ]);
         if ($v->fails()) {
             return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id)->withErrors($v)->withInput();
@@ -381,12 +391,16 @@ class MasjidController extends Controller
             $img_ext = $image->getClientOriginalExtension();
             $masjid_image = MasjidProfile::uploadMasjidImage($img_location, $img_ext);
 
-            $update_data['masjid_image'] = $masjid_image;
-            MasjidProfile::where('id', base64_decode($encrypt_masjid_id))->update($update_data);
-            System::EventLogWrite('Update Masjid Image By:' . \Auth::user()->id . '|Role:' . \Auth::user()->user_type, json_encode($update_data));
+            if($masjid_image){
+                $update_data['masjid_image'] = $masjid_image;
+                MasjidProfile::where('id', base64_decode($encrypt_masjid_id))->update($update_data);
+                System::EventLogWrite('Update Masjid Image By:' . \Auth::user()->id . '|Role:' . \Auth::user()->user_type, json_encode($update_data));
+                return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id)->with('message', "Masjid Image updated successfully");
 
+            }else{
+                return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id)->with('errormessage', 'Image upload failed');
+            }
 
-            return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id)->with('message', "Masjid Image updated successfully");
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
@@ -440,9 +454,6 @@ class MasjidController extends Controller
             $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
             if (!isset($masjid_info->id))
                 throw new \Exception('Invalid Masjid Info');
-
-            if (\Auth::user()->user_type == 'admin-staff')
-                throw new \Exception('You are not authorized');
 
             if (isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && \Auth::user()->user_type == 'survey-staff' && $masjid_info->profile_created_by != \Auth::user()->id))
                 throw new \Exception('You are not entry this information');

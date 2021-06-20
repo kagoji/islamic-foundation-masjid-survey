@@ -85,7 +85,7 @@
                         </a>
                     </div>
                 </div>
-                <form class="" role="form" action="{{ url('/admin/masjid/registration') }}" method="POST">
+                <form class="" role="form" action="{{ url($prefix.'/masjid/registration') }}" method="POST">
                     <div class="panel-body registration_number">
                         {{ csrf_field() }}
                         <table class="table table-hover table-bordered digit-group" data-group-name="digits"

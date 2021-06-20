@@ -52,12 +52,12 @@ class SystemAuthController extends Controller
                 }else {
                     //Log::debug('"AuthPage Prefix Not match '.Request()->route()->getPrefix().'== /'.\Auth::user()->user_type);
                     \Auth::logout();
-                    return redirect('/login')->with('errormessage', 'Authorization gateway eror!.');
+                    return redirect('/')->with('errormessage', 'Authorization gateway eror!.');
                 }
             } else {
                 //Log::debug('AuthPage Empty User type');
                 \Auth::logout();
-                return redirect('/login')->with('errormessage', 'Whoops, looks like something went wrong!.');
+                return redirect('/')->with('errormessage', 'Whoops, looks like something went wrong!.');
             }
 
         } else {
