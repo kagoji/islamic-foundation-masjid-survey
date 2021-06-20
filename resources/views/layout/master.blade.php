@@ -58,7 +58,7 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/jquery-editable.css') }}"/>
     <link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.12/summernote.css" rel="stylesheet">
 {{--    <link type="text/css" rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">--}}
-    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/fav-icon.png') }}"/>
     <style type="text/css">
         .bootbox {
             left: auto !important;

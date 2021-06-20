@@ -32,6 +32,7 @@
     <![endif]-->
     <!-- end: MAIN CSS -->
     <!-- start: CSS REQUIRED FOR THIS PAGE ONLY -->
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/fav-icon.png')}}"/>
     <!-- end: CSS REQUIRED FOR THIS PAGE ONLY -->
 </head>
 <!-- end: HEAD -->
@@ -39,7 +40,7 @@
 <body class="login example1">
 <div class="main-login col-md-4 col-md-offset-4 col-sm-6 col-sm-offset-3">
     <div class="logo" style="color: #fff">
-        Islamic  <i class="clip-lamp"></i> Foundation
+        Islamic  <img class="clip-lamp" src="{{ asset('assets/images/fav-icon.png')}}"> Foundation
     </div>
     <!-- start: LOGIN BOX -->
 

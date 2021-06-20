@@ -1,6 +1,9 @@
 @extends('auth.layout.login-master')
 @section('login-content')
     <div class="box-login btn-squared">
+        <img src="{{asset('/assets/images/Main.png')}}" height="100px">
+    </div>
+    <div class="box-login btn-squared">
         <h3>Sign in to your account</h3>
         <p>
             Please enter your email and password to log in.

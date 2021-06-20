@@ -79,7 +79,7 @@ class System extends Model
         #TextLog
         $message = $client_ip.'|'.$user_id.'|'.$page_title.'|'.$page_url.'|'.$client['userAgent'].'|'.$client['platform'];
         \App\System::CustomLogWritter("access_log","access_log",$message);
-        
+
 
 
         return true;
