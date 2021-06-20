@@ -79,9 +79,7 @@ class System extends Model
         #TextLog
         $message = $client_ip.'|'.$user_id.'|'.$page_title.'|'.$page_url.'|'.$client['userAgent'].'|'.$client['platform'];
         \App\System::CustomLogWritter("access_log","access_log",$message);
-
-        #DBLog
-        \DB::connection('mysql2_logger')->table('access_log')->insert($access_data);
+        
 
 
         return true;
@@ -122,8 +120,7 @@ class System extends Model
 
         \App\System::CustomLogWritter("eventlog","event_log",$message);
 
-        #DBLog
-        \DB::connection('mysql2_logger')->table('event_log')->insert($event_insert);
+
 
         return true;
 
@@ -162,8 +159,7 @@ class System extends Model
 
         \App\System::CustomLogWritter("errorlog","error_log",$message);
 
-        #DBLog
-        \DB::connection('mysql2_logger')->table('error_log')->insert($error_insert);
+
 
         return true;
 
@@ -201,8 +197,6 @@ class System extends Model
             $message = $client_ip.'|'.$user_id.'|'.$auth_type.'|'.$client['browser'].'|'.$client['platform'];
             \App\System::CustomLogWritter("authlog","auth_log",$message);
 
-            #DBLog
-            \DB::connection('mysql2_logger')->table('auth_log')->insert($auth_insert);
         }
 
         return true;
@@ -248,8 +242,7 @@ class System extends Model
 
         \App\System::CustomLogWritter("apilog","api_log",$message);
 
-        #DBLog
-        \DB::connection('mysql2_logger')->table('api_log')->insert($api_data);
+
         return true;
 
     }
