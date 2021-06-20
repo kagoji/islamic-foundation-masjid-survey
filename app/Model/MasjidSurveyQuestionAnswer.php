@@ -37,7 +37,7 @@ class MasjidSurveyQuestionAnswer extends Model
                         $temp_data['survey_questions_option'] = $question['survey_questions_option'];
                         $temp_data['question_option_id'] = $question['question_option_id'];
                         $temp_data['question_option_count'] = MasjidSurveyQuestionAnswer::where('answer_option_id', $question['question_option_id'])->count();
-                        $temp_data['question_option_percent']= round((($temp_data['question_option_count'] / $question_title_option['survey_questions_total_answered'])*100), 2);
+                        $temp_data['question_option_percent']= ($temp_data['question_option_count']!=0)?round((($temp_data['question_option_count'] / $question_title_option['survey_questions_total_answered'])*100), 2):0;
                         $option_data[] = $temp_data;
 
                     }
