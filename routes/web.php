@@ -12,16 +12,30 @@
 */
 
 
+use App\Exports\MasjidExport;
+use App\Model\MasjidProfile;
+use Maatwebsite\Excel\Facades\Excel;
+
+
 Route::get('/wwe', function () {
     //return view('welcome');
 
     // Read File
-    $dec = "y89auwRe/8G0Nx2f/V8uSw==";
+    /*$dec = "y89auwRe/8G0Nx2f/V8uSw==";
     $plain = "122112345";
     $enc_text = base64_encode($plain);
     $dec_text = base64_decode($enc_text);
 
-    echo "Plain: " . $plain . "| Enc: " . $enc_text . ' |Dec: ' . $dec_text;
+    echo "Plain: " . $plain . "| Enc: " . $enc_text . ' |Dec: ' . $dec_text;*/
+    //$all_masjid_list = MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status', 1)->orderBy('updated_at', 'DESC')->get();
+
+    //return Excel::download(App\Exports\MasjidExport($all_masjid_list))->download('masjid.xlsx');
+
+    //return Excel::download(new MasjidExport($all_masjid_list), 'inboundHistory.xlsx');
+
+    echo urlencode("Your My Sports 14 days On-demand pack successfully activated. Visit:  http://mysports.com.bd/ or dial 22222 to enjoy.");
+
+
 
 
 });
@@ -81,7 +95,10 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::post('/masjid/survey/image-upload/{encrypt_masjid_id}', array('as' => 'Masjid Survey Image', 'task' => 'create', 'uses' => 'Masjid\MasjidController@majidProfileImageUpload'));
 
         #MajidList
-        Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidRegistrationList'));
+        Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@adminMasjidRegistrationList'));
+
+        #AjaxUpazilaList
+        Route::get('/get-upazila/district-{district_id}', array('as' => 'Get Upazila List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getUpazilaListByDistrict'));
 
         #masjid Delete
         Route::get('/masjid/delete/{masjid_id}', array('as' => 'Masjid Survey Delete', 'task' => 'delete', 'uses' => 'Masjid\MasjidController@majidInformationRemove'));
@@ -109,6 +126,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::get('/user/profile/remove/{user_id}', array('as' => 'User Profile Remove', 'task' => 'delete', 'uses' => 'AdminController@userProfileRemovefromPanel'));
 
 
+        #DownLoadExcel
+        Route::get('/masjid-reports/list/excel-download', array('as' => 'Excel Masjid Report', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidRegistrationListExcelExport'));
+
+
+
     });
 
 });
@@ -134,7 +156,7 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
         Route::get('auth/logout/{email}', array('as' => 'Logout', 'task' => 'view', 'uses' => 'SystemAuthController@authLogout'));
 
         #MajidList
-        Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidRegistrationList'));
+        Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@adminMasjidRegistrationList'));
 
         #Masjid Detail
         Route::get('/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidInformationDetails'));
@@ -186,7 +208,7 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
         Route::post('/masjid/survey/image-upload/{encrypt_masjid_id}', array('as' => 'Masjid Survey Image', 'task' => 'create', 'uses' => 'Masjid\MasjidController@majidProfileImageUpload'));
 
         #MajidList
-        Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidRegistrationList'));
+        Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@surveyorMasjidRegistrationList'));
 
         #Masjid Detail
         Route::get('/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidInformationDetails'));

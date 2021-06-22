@@ -95,15 +95,6 @@ class AdminController extends Controller
 
         return view('dashboard.survey-dashboard', $data);
     }
-    /**
-     * Display profile information
-     * pass page title
-     * Get User data by auth email
-     * Get User meta data by joining user
-     * Get Products by auth user.
-     *
-     * @return HTML view Response.
-     */
 
 
     /**

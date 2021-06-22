@@ -351,13 +351,12 @@ class MasjidController extends Controller
         }
 
     }
+ /**
+ * Admin Masjid Registration List
+ * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+ */
 
-    /**
-     * Masjid Registration List
-     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
-     */
-
-    public function masjidRegistrationList()
+    public function adminMasjidRegistrationList()
     {
         try {
 
@@ -365,13 +364,90 @@ class MasjidController extends Controller
             $getPrefix = Request()->route()->getPrefix();
             $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
 
+            #AllSurveyorList
+            $data['all_surveyor']= User::where('user_type','survey-staff')->where('status','active')->get();
+            #Districts
+            $data['all_districts']= District::all();
 
-            if(\Auth::user()->user_type=='survey-staff'){
-                $all_masjid_list = MasjidProfile::where('profile_created_by',\Auth::user()->id)->where('masjid_status', 1)->orderBy('updated_at', 'DESC')->paginate(10);
-            }else{
-                $all_masjid_list = MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status', 1)->orderBy('updated_at', 'DESC')->paginate(10);
+            #UpazilaList
+            if (isset($_REQUEST['district']) && !empty($_REQUEST['district'])) {
+                $data['all_upazilas']= Upazila::where('district_id',$_REQUEST['district'])->get();
             }
 
+            if (isset($_REQUEST['surveyor']) || isset($_REQUEST['district']) || isset($_REQUEST['upazila'])) {
+
+                $all_masjid_list = MasjidProfile::where(function ($query) {
+
+                    if (isset($_REQUEST['surveyor']) && !empty($_REQUEST['surveyor']) && $_REQUEST['surveyor'] != 'all') {
+                        $query->where(function ($q) {
+                            $q->where('profile_created_by', $_REQUEST['surveyor']);
+                        });
+                    }
+                    if (isset($_REQUEST['district']) && !empty($_REQUEST['district'])) {
+
+                        $query->where(function ($q) {
+                            $q->where('masjid_district_id', $_REQUEST['district']);
+                        });
+                    }
+
+                    if (isset($_REQUEST['upazila']) && !empty($_REQUEST['upazila']) ) {
+                        $query->where(function ($q) {
+                            $q->where('masjid_upazila_id', $_REQUEST['upazila']);
+                        });
+                    }
+                })
+                ->whereNotNull('profile_created_by')->where('masjid_status', 1)
+                ->orderBy('updated_at', 'DESC')
+                ->paginate(10);
+
+                //dd($all_masjid_list);
+
+                $upazila = isset($_REQUEST['upazila']) ? $_REQUEST['upazila'] : 0;
+                $district = isset($_REQUEST['district']) ? $_REQUEST['district'] : 0;
+                $surveyor = isset($_REQUEST['surveyor']) ? $_REQUEST['surveyor'] : 'all';
+
+                $all_masjid_list->setPath(url($prefix . '/masjid/registration/list'));
+                $pagination = $all_masjid_list->appends(['surveyor' => $surveyor, 'district' => $district, 'upazila' => $upazila])->render();
+
+            }else{
+                $all_masjid_list = MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status', 1)->orderBy('updated_at', 'DESC')->paginate(10);
+                $all_masjid_list->setPath(url($prefix . '/masjid/registration/list'));
+                $pagination = $all_masjid_list->render();
+            }
+
+
+            $data['perPage'] = $all_masjid_list->perPage();
+            $data['pagination'] = $pagination;
+            $data['all_masjid_list'] = $all_masjid_list;
+            $data['page_title'] = $this->page_title;
+
+            $data['prefix'] = $prefix;
+            $data['page_title'] = $this->page_title;
+
+            return view('masjid.admin-list', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+           // return redirect(Request()->route()->getPrefix() . '/dashboard')->with('errormessage', $e->getMessage());
+        }
+
+    }
+
+    /**
+     * Surveyor Masjid Registration List
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+    public function surveyorMasjidRegistrationList()
+    {
+        try {
+
+
+            $getPrefix = Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+
+            $all_masjid_list = MasjidProfile::where('profile_created_by',\Auth::user()->id)->where('masjid_status', 1)->orderBy('updated_at', 'DESC')->paginate(10);
 
             $all_masjid_list->setPath(url($prefix . '/masjid/registration/list'));
             $pagination = $all_masjid_list->render();
@@ -524,6 +600,34 @@ class MasjidController extends Controller
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             return redirect(Request()->route()->getPrefix() . '/masjid/registration/list')->with('errormessage', $e->getMessage());
+        }
+    }
+
+    /**
+     * Get Upazila ListByDistrict
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request $district_id
+     * @return
+     */
+    public function getUpazilaListByDistrict($district_id)
+    {
+
+        try {
+            $list_option = "<option value='0'>Select Upazila</option>";
+            $upazila_list = Upazila::where('district_id',$district_id)->get();
+
+            if(count($upazila_list)>0){
+                foreach ($upazila_list as $key =>$upazila)
+                    $list_option .= "<option value='$upazila->id'>$upazila->upazila_bn_name</option>";
+            }
+
+            return $list_option;
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return $list_option;
         }
     }
 }

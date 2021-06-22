@@ -47,7 +47,7 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-
+        return parent::render($request, $exception);
         if(!empty($exception->getMessage())){
 
             $message = "Message : ".$exception->getMessage().", File : ".$exception->getFile().", Line : ".$exception->getLine();

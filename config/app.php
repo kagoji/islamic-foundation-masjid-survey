@@ -188,6 +188,7 @@ return [
         NotificationChannels\ExpoPushNotifications\ExpoPushNotificationsServiceProvider::class,
         //SocialLogin
         Laravel\Socialite\SocialiteServiceProvider::class,
+        Maatwebsite\Excel\ExcelServiceProvider::class,
     ],
 
     /*
@@ -241,6 +242,7 @@ return [
         'Image' => Intervention\Image\ImageManagerStatic::class,
         'PDF' => Barryvdh\DomPDF\Facade::class,
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
+        'Excel' => Maatwebsite\Excel\Facades\Excel::class,
 
     ],
 
