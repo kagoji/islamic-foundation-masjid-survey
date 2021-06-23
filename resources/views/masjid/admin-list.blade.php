@@ -112,23 +112,16 @@
                     </div>
 
                 </form>
-                @if(isset($all_masjid_list)&& count($all_masjid_list))
+                @if(isset($all_masjid_list)&& count($all_masjid_list)>0)
                     @php
                         $response_data = \Request::getQueryString();
                     @endphp
                     <div class="col-md-2" style="margin-top:22px;">
                         <a href="{{url($prefix.'/masjid-reports/list/excel-download?'.$response_data)}}"
-                           class="btn btn-green tooltips pull-right" data-toggle1="tooltip" title=""
-                           style="margin-left:10px;" data-original-title="Excel Download"><i
-                                    class="clip-file-excel" aria-hidden="true"></i></a>
-                        {{--<a href="{{url('/sales/manage-reports/zone-summary/pdf?'.$response_data)}}"
-                           class="btn btn-green tooltips pull-right" data-toggle1="tooltip" title=""
-                           style="margin-left:10px;" data-original-title="Sales Zone Summary PDF Download"><i
-                                    class="fa fa-file-pdf-o" aria-hidden="true"></i></a>
-                        <a target="_blank" href="{{url('/sales/manage-reports/zone-summary/print?'.$response_data)}}"
-                           class="btn btn-green tooltips pull-right" data-toggle1="tooltip" title=""
-                           style="margin-left:10px;" data-original-title="Sales Zone Summary Print"><i
-                                    class="fa fa-print" aria-hidden="true"></i></a>--}}
+                           class="btn btn-green tooltips" data-toggle1="tooltip" title=""
+                           style="margin-left:10px;" data-original-title="Excel Download"><i class="clip-file-excel"
+                                                                                             aria-hidden="true"></i>
+                        </a>
                     </div>
                 @endif
             </div>
@@ -151,68 +144,70 @@
                     </div>
                 </div>
                 <div class="panel-body">
+                    <span class="alert alert-info pull-right"
+                          style="padding: 5px;"><b>Total :{{isset($totalRecord)?$totalRecord:0}}</b></span>
                     <table class="table table-hover table-bordered" style="font-size: 12px !important;">
-                            <thead class="thead-dark">
-                            <tr>
-                                <th class="hidden-xs">Sl</th>
-                                <th class="hidden-xs">Reg No.</th>
-                                <th class="hidden-xs">Name</th>
-                                <th class="hidden-xs">District</th>
-                                <th class="hidden-xs">Upazila</th>
-                                <th class="hidden-xs">ReporterName</th>
-                                <th class="hidden-xs">Action</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @if(isset($all_masjid_list) && count($all_masjid_list)>0)
-                                <?php $page = isset($_GET['page']) ? ($_GET['page'] - 1) : 0;?>
-                                @foreach($all_masjid_list as $key => $masjid)
-                                    <tr>
-                                        <td>{{ ($key+1+($perPage*$page)) }}</td>
-                                        <td>{{ isset($masjid->masjid_registration_no)?$masjid->masjid_registration_no:'' }}</td>
-                                        <td>{{ isset($masjid->masjid_name)?$masjid->masjid_name:'' }}</td>
-                                        <td>{{ isset($masjid->masjid_district_name)?$masjid->masjid_district_name:'' }}</td>
-                                        <td>{{ isset($masjid->masjid_upazila_name)?$masjid->masjid_upazila_name:'' }}</td>
-                                        <td>{{ isset($masjid->profile_creator_name)?$masjid->profile_creator_name:'' }}</td>
-                                        <td>
-                                            <div class="btn-group">
-                                                <button type="button" class="btn btn-purple">
-                                                    <i class="fa fa-wrench"></i>
-                                                    Setting
-                                                </button>
-                                                <button data-toggle="dropdown" class="btn btn-purple dropdown-toggle">
-                                                    <span class="caret"></span>
-                                                </button>
-                                                <ul class="dropdown-menu" role="menu">
-                                                    @if(\Auth::check() && (\Auth::user()->user_type=='admin' || (isset($masjid->profile_created_by)&&($masjid->profile_created_by==\Auth::user()->id))))
-                                                        <li>
-                                                            <a href="{{url($prefix.'/masjid/survey/questions',base64_encode($masjid->id))}}"
-                                                               target="_blank"><i class="fa fa-pencil "></i> Edit</a></li>
-                                                        @if(\Auth::check() && (\Auth::user()->user_type=='admin'))
-                                                            <li><a data-masjid-id="{{$masjid->id}}" class="masjid_delete"><i
-                                                                            class="fa  fa-trash-o"></i> Delete</a></li>
-                                                            <li class="divider"></li>
-                                                        @endif
-                                                    @endif
-                                                    <li>
-                                                        <a href="{{url($prefix.'/masjid/details/information/'.base64_encode($masjid->id))}}"
-                                                           target="_blank"> <i class="clip-file-check"></i> View Details</a>
-                                                    </li>
-                                                </ul>
-                                            </div>
-
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            @else
+                        <thead class="thead-dark">
+                        <tr>
+                            <th class="hidden-xs">Sl</th>
+                            <th class="hidden-xs">Reg No.</th>
+                            <th class="hidden-xs">Name</th>
+                            <th class="hidden-xs">District</th>
+                            <th class="hidden-xs">Upazila</th>
+                            <th class="hidden-xs">ReporterName</th>
+                            <th class="hidden-xs">Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @if(isset($all_masjid_list) && count($all_masjid_list)>0)
+                            <?php $page = isset($_GET['page']) ? ($_GET['page'] - 1) : 0;?>
+                            @foreach($all_masjid_list as $key => $masjid)
                                 <tr>
-                                    <td colspan="7">No data available</td>
-                                </tr>
-                            @endif
+                                    <td>{{ ($key+1+($perPage*$page)) }}</td>
+                                    <td>{{ isset($masjid->masjid_registration_no)?$masjid->masjid_registration_no:'' }}</td>
+                                    <td>{{ isset($masjid->masjid_name)?$masjid->masjid_name:'' }}</td>
+                                    <td>{{ isset($masjid->masjid_district_name)?$masjid->masjid_district_name:'' }}</td>
+                                    <td>{{ isset($masjid->masjid_upazila_name)?$masjid->masjid_upazila_name:'' }}</td>
+                                    <td>{{ isset($masjid->profile_creator_name)?$masjid->profile_creator_name:'' }}</td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-purple">
+                                                <i class="fa fa-wrench"></i>
+                                                Setting
+                                            </button>
+                                            <button data-toggle="dropdown" class="btn btn-purple dropdown-toggle">
+                                                <span class="caret"></span>
+                                            </button>
+                                            <ul class="dropdown-menu" role="menu">
+                                                @if(\Auth::check() && (\Auth::user()->user_type=='admin' || (isset($masjid->profile_created_by)&&($masjid->profile_created_by==\Auth::user()->id))))
+                                                    <li>
+                                                        <a href="{{url($prefix.'/masjid/survey/questions',base64_encode($masjid->id))}}"
+                                                           target="_blank"><i class="fa fa-pencil "></i> Edit</a></li>
+                                                    @if(\Auth::check() && (\Auth::user()->user_type=='admin'))
+                                                        <li><a data-masjid-id="{{$masjid->id}}" class="masjid_delete"><i
+                                                                        class="fa  fa-trash-o"></i> Delete</a></li>
+                                                        <li class="divider"></li>
+                                                    @endif
+                                                @endif
+                                                <li>
+                                                    <a href="{{url($prefix.'/masjid/details/information/'.base64_encode($masjid->id))}}"
+                                                       target="_blank"> <i class="clip-file-check"></i> View Details</a>
+                                                </li>
+                                            </ul>
+                                        </div>
 
-                            </tbody>
-                        </table>
-                        {!! isset($pagination)&&!empty($pagination)?$pagination:'' !!}
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @else
+                            <tr>
+                                <td colspan="7">No data available</td>
+                            </tr>
+                        @endif
+
+                        </tbody>
+                    </table>
+                    {!! isset($pagination)&&!empty($pagination)?$pagination:'' !!}
                 </div>
             </div>
 
@@ -269,7 +264,7 @@
                 e.preventDefault();
                 var optionSelected = $(this).find("option:selected");
                 var district_id = optionSelected.val();
-                if(district_id != "0"){
+                if (district_id != "0") {
                     $.ajax({
                         type: 'GET',
                         url: site_url + site_prefix + '/get-upazila/district-' + district_id,

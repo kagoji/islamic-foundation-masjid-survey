@@ -278,9 +278,6 @@ class MasjidController extends Controller
                     })
                     ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')->get();
 
-                if (count($all_question) == 0)
-                    redirect(Request()->route()->getPrefix() . '/masjid/survey-reports')->with('errormessage', 'No data available');
-
             } else {
                 $all_question = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type', 'option')
                     ->join('masjid_survey_question_options', 'masjid_survey_questions.id', '=', 'masjid_survey_question_options.survey_questions_id')
@@ -400,8 +397,6 @@ class MasjidController extends Controller
                 ->orderBy('updated_at', 'DESC')
                 ->paginate(10);
 
-                //dd($all_masjid_list);
-
                 $upazila = isset($_REQUEST['upazila']) ? $_REQUEST['upazila'] : 0;
                 $district = isset($_REQUEST['district']) ? $_REQUEST['district'] : 0;
                 $surveyor = isset($_REQUEST['surveyor']) ? $_REQUEST['surveyor'] : 'all';
@@ -417,6 +412,7 @@ class MasjidController extends Controller
 
 
             $data['perPage'] = $all_masjid_list->perPage();
+            $data['totalRecord'] = $all_masjid_list->total();
             $data['pagination'] = $pagination;
             $data['all_masjid_list'] = $all_masjid_list;
             $data['page_title'] = $this->page_title;
@@ -429,7 +425,7 @@ class MasjidController extends Controller
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-           // return redirect(Request()->route()->getPrefix() . '/dashboard')->with('errormessage', $e->getMessage());
+           return redirect(Request()->route()->getPrefix() . '/dashboard')->with('errormessage', $e->getMessage());
         }
 
     }

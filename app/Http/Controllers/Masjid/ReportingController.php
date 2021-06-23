@@ -2,9 +2,15 @@
 
 namespace App\Http\Controllers\Masjid;
 
+use App\Exports\MasjidQuestionAnswerExport;
 use App\Http\Controllers\Controller;
 use App\Model\MasjidProfile;
+use App\Model\MasjidSurveyQuestion;
+use App\Model\MasjidSurveyQuestionAnswer;
+use App\System;
 use App\Traits\HasRoleAndPermission;
+use App\User;
+use PDF;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\MasjidExport;
@@ -32,12 +38,153 @@ class ReportingController extends Controller
      * @return
      */
     public function masjidRegistrationListExcelExport()
-    {   $getPrefix= Request()->route()->getPrefix();
-        $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
+    {
+        try{
 
-        $all_masjid_list = MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status', 1)->orderBy('updated_at', 'DESC')->get();
-        $filename = 'masjid-list-'.time();
-        return Excel::download(new MasjidExport($all_masjid_list), $filename.'.xlsx');
+            $getPrefix= Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
 
+            if (isset($_REQUEST['surveyor']) || isset($_REQUEST['district']) || isset($_REQUEST['upazila'])) {
+
+                $all_masjid_list = MasjidProfile::where(function ($query) {
+
+                    if (isset($_REQUEST['surveyor']) && !empty($_REQUEST['surveyor']) && $_REQUEST['surveyor'] != 'all') {
+                        $query->where(function ($q) {
+                            $q->where('profile_created_by', $_REQUEST['surveyor']);
+                        });
+                    }
+                    if (isset($_REQUEST['district']) && !empty($_REQUEST['district'])) {
+
+                        $query->where(function ($q) {
+                            $q->where('masjid_district_id', $_REQUEST['district']);
+                        });
+                    }
+
+                    if (isset($_REQUEST['upazila']) && !empty($_REQUEST['upazila']) ) {
+                        $query->where(function ($q) {
+                            $q->where('masjid_upazila_id', $_REQUEST['upazila']);
+                        });
+                    }
+                })
+                    ->whereNotNull('profile_created_by')->where('masjid_status', 1)
+                    ->orderBy('updated_at', 'DESC')
+                    ->get();
+
+            }else{
+                $all_masjid_list = MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status', 1)->orderBy('updated_at', 'DESC')->get();
+            }
+
+            $filename = 'masjid-list-'.time();
+            return Excel::download(new MasjidExport($all_masjid_list), $filename.'.xlsx');
+
+        }catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect(Request()->route()->getPrefix() . '/dashboard')->with('errormessage', $e->getMessage());
+        }
+    }
+
+    /**
+     * Masjid Question Report Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+    public function masjidQuestionReportPage()
+    {
+        try {
+
+            $getPrefix= Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
+
+            if (isset($_REQUEST['search_question_id']) && !empty($_REQUEST['search_question_id'])) {
+
+                $question_info = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type', 'plaintext')
+                    ->where('masjid_survey_questions.id', $_REQUEST['search_question_id'])->where('masjid_survey_questions_status',1)->first();
+
+                if(!isset($question_info->id))
+                    throw new \Exception('Invalid Question');
+
+                $all_masjid_list = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_question_id',$_REQUEST['search_question_id'])
+                    ->join('masjid_profiles','masjid_survey_question_answers.answer_masjid_profile_id','=','masjid_profiles.id')
+                    ->select('masjid_profiles.*','masjid_survey_question_answers.*')
+                    ->paginate(10);
+
+
+                $question_id = isset($_REQUEST['search_question_id']) && !empty($_REQUEST['search_question_id']) ? $_REQUEST['search_question_id'] : 0;
+
+                $all_masjid_list->setPath(url($prefix . '/masjid/question/survey-reports'));
+                $pagination = $all_masjid_list->appends(['search_question_id' => $question_id])->render();
+
+                $data['perPage'] = $all_masjid_list->perPage();
+                $data['totalRecord'] = $all_masjid_list->total();
+                $data['pagination'] = $pagination;
+                $data['all_masjid_list'] = $all_masjid_list;
+
+            }
+
+            #OnlyQuestionList
+            $question_list = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type', 'plaintext')
+                ->join('masjid_survey_question_options', 'masjid_survey_questions.id', '=', 'masjid_survey_question_options.survey_questions_id')
+                ->where(function ($query) {
+                    $query->where('masjid_survey_question_options.survey_questions_option', '=', 'plaintext');
+                })
+                ->groupBy('masjid_survey_questions.id')
+                ->select('masjid_survey_questions.*')->get();
+
+
+            $getPrefix = Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+
+            $data['prefix'] = $prefix;
+            $data['page_title'] = $this->page_title;
+            $data['question_list'] = $question_list;
+
+            return view('reports.question-report', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect(Request()->route()->getPrefix() . '/masjid/question/survey-reports')->with('errormessage', $e->getMessage());
+        }
+
+    }
+
+    /**
+     * Masjid Question Answer Excel Download
+     * @return
+     */
+    public function masjidQuestionAnswerExcelExport()
+    {
+        try{
+
+            $getPrefix= Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
+
+
+            if (isset($_REQUEST['search_question_id']) && !empty($_REQUEST['search_question_id'])) {
+
+                $question_info = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type', 'plaintext')
+                    ->where('masjid_survey_questions.id', $_REQUEST['search_question_id'])->where('masjid_survey_questions_status',1)->first();
+
+                if(!isset($question_info->id))
+                    throw new \Exception('Invalid Question');
+
+                $all_masjid_list = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_question_id',$_REQUEST['search_question_id'])
+                    ->join('masjid_profiles','masjid_survey_question_answers.answer_masjid_profile_id','=','masjid_profiles.id')
+                    ->select('masjid_profiles.*','masjid_survey_question_answers.*')
+                    ->get(10);
+
+                $data['all_masjid_list'] = $all_masjid_list;
+
+                $filename = 'masjid-question-answer-'.time();
+                return Excel::download(new MasjidQuestionAnswerExport($all_masjid_list), $filename.'.xlsx');
+
+            }else return redirect(Request()->route()->getPrefix() . '/masjid/question/survey-reports')->with('errormessage', 'No data available');
+
+        }catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect(Request()->route()->getPrefix() . '/masjid/question/survey-reports')->with('errormessage', $e->getMessage());
+        }
     }
 }

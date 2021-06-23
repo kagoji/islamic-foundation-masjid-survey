@@ -61,12 +61,12 @@
             </a>
         </li>
 
-        {{--<li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
-            <a href="{{url($prefix.'/masjid/survey-reports')}}"><i class="clip-stats"></i>
-                <span class="title"> Survey Reports </span>
+        <li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/question/survey-reports')}}"><i class="clip-stats"></i>
+                <span class="title"> Survey Question Reports </span>
                 <span class="selected"></span>
             </a>
-        </li>--}}
+        </li>
 
 
     @endif
@@ -80,17 +80,19 @@
             </a>
         </li>
 
-        {{--<li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
-            <a href="{{url($prefix.'/masjid/survey-reports')}}"><i class="clip-stats"></i>
-                <span class="title"> Survey Reports </span>
-                <span class="selected"></span>
-            </a>
-        </li>--}}
+
 
 
         <li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
             <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-list-5"></i>
                 <span class="title"> All Masjid List </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+
+        <li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/question/survey-reports')}}"><i class="clip-stats"></i>
+                <span class="title"> Survey Question Reports </span>
                 <span class="selected"></span>
             </a>
         </li>

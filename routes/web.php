@@ -108,7 +108,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
 
 
         #Report
-        Route::get('/masjid/survey-reports', array('as' => 'MasjidSurveyReports', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidSurveyReportPage'));
+        Route::get('/masjid/question/survey-reports', array('as' => 'MasjidQuestionSurveyReports', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidQuestionReportPage'));
 
         #logout
         Route::get('auth/logout/{email}', array('as' => 'Logout', 'task' => 'view', 'uses' => 'SystemAuthController@authLogout'));
@@ -128,6 +128,9 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
 
         #DownLoadExcel
         Route::get('/masjid-reports/list/excel-download', array('as' => 'Excel Masjid Report', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidRegistrationListExcelExport'));
+
+        #QuestionAnswerExcelReport
+        Route::get('/masjid-question-answer-reports/list/excel-download', array('as' => 'Excel Masjid Question Answer Report', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidQuestionAnswerExcelExport'));
 
 
 
@@ -176,6 +179,13 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
 
         #UserManagement
         Route::get('/user/profile/remove/{user_id}', array('as' => 'User Profile Remove', 'task' => 'delete', 'uses' => 'AdminController@userProfileRemovefromPanel'));
+
+        #DownLoadExcel
+        Route::get('/masjid-reports/list/excel-download', array('as' => 'Excel Masjid Report', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidRegistrationListExcelExport'));
+
+        #QuestionAnswerExcelReport
+        Route::get('/masjid-question-answer-reports/list/excel-download', array('as' => 'Excel Masjid Question Answer Report', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidQuestionAnswerExcelExport'));
+
 
     });
 });
