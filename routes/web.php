@@ -14,6 +14,7 @@
 
 use App\Exports\MasjidExport;
 use App\Model\MasjidProfile;
+use App\Model\MasjidSurveyQuestionAnswer;
 use Maatwebsite\Excel\Facades\Excel;
 
 
@@ -33,7 +34,19 @@ Route::get('/wwe', function () {
 
     //return Excel::download(new MasjidExport($all_masjid_list), 'inboundHistory.xlsx');
 
-    echo urlencode("Your My Sports 14 days On-demand pack successfully activated. Visit:  http://mysports.com.bd/ or dial 22222 to enjoy.");
+    //echo urlencode("Your My Sports 14 days On-demand pack successfully activated. Visit:  http://mysports.com.bd/ or dial 22222 to enjoy."); $all_masjid_list = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_question_id',$_REQUEST['search_question_id'])
+    //$all_masjid_list = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_questions_type','masjid_staff')->get()->toArray();
+
+    $all_masjid_list = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_questions_type','masjid_staff')
+                    ->join('masjid_profiles','masjid_survey_question_answers.answer_masjid_profile_id','=','masjid_profiles.id')
+                    ->select('masjid_profiles.*','masjid_survey_question_answers.*')
+                    ->get()->toArray();
+
+    echo "<pre>";
+    print_r($all_masjid_list);
+    echo "</pre>";
+
+
 
 
 
