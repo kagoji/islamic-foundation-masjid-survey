@@ -148,6 +148,7 @@ class MasjidController extends Controller
             $survey_question_with_option = MasjidSurveyQuestion::where('masjid_survey_questions_status', 1)
                 ->join('masjid_survey_question_options', 'masjid_survey_questions.id', '=', 'masjid_survey_question_options.survey_questions_id')
                 ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')
+                ->orderBy('masjid_survey_questions.survey_questions_position','ASC')
                 ->get();
 
             $question_collection = collect($survey_question_with_option)->groupBy('survey_questions_type');
@@ -157,10 +158,24 @@ class MasjidController extends Controller
             if (isset($question_collection['masjid_committee']))
                 $data['masjid_committee_collection'] = collect($question_collection['masjid_committee'])->groupBy('survey_questions_id');
 
+            #17-08-2021
+            if (isset($question_collection['masjid_imam']))
+                $data['masjid_imam_collection'] = collect($question_collection['masjid_imam'])->groupBy('survey_questions_id');
+            if (isset($question_collection['masjid_muazzin']))
+                $data['masjid_muazzin_collection'] = collect($question_collection['masjid_muazzin'])->groupBy('survey_questions_id');
+            if (isset($question_collection['masjid_khatib']))
+                $data['masjid_khatib_collection'] = collect($question_collection['masjid_khatib'])->groupBy('survey_questions_id');
+            #17-08-2021
+
+
+
             #AllAbswered_question
             $masjid_profile_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_profile')->get()->toArray();
             $masjid_staff_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_staff')->get()->toArray();
             $masjid_committee_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_committee')->get()->toArray();
+            $masjid_khatib_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_khatib')->get()->toArray();
+            $masjid_imam_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_imam')->get()->toArray();
+            $masjid_muazzin_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_muazzin')->get()->toArray();
 
 
             $data['prefix'] = $prefix;
@@ -173,6 +188,9 @@ class MasjidController extends Controller
             $data['masjid_profile_answer_list'] = $masjid_profile_answer_list;
             $data['masjid_staff_answer_list'] = $masjid_staff_answer_list;
             $data['masjid_committee_answer_list'] = $masjid_committee_answer_list;
+            $data['masjid_khatib_answer_list'] = $masjid_khatib_answer_list;
+            $data['masjid_imam_answer_list'] = $masjid_imam_answer_list;
+            $data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
 
             return view('masjid.question', $data);
 
@@ -248,6 +266,29 @@ class MasjidController extends Controller
                 $masjid_profile_collection = collect($question_collection['masjid_committee'])->groupBy('survey_questions_id');
                 $get_all_data = MasjidSurveyQuestion::getMasjidQuestionAnswer($masjid_profile_collection, $request->all(), $masjid_info);
             }
+
+            #18-08-2021
+            #Majid Khatib Related Question
+            if ($request->masjid_question_type == 'masjid_khatib') {
+
+                $masjid_khatib_collection = collect($question_collection['masjid_khatib'])->groupBy('survey_questions_id');
+                $get_all_data = MasjidSurveyQuestion::getMasjidQuestionAnswer($masjid_khatib_collection, $request->all(), $masjid_info);
+            }
+
+            #Majid Imam Related Question
+            if ($request->masjid_question_type == 'masjid_imam') {
+
+                $masjid_profile_collection = collect($question_collection['masjid_imam'])->groupBy('survey_questions_id');
+                $get_all_data = MasjidSurveyQuestion::getMasjidQuestionAnswer($masjid_profile_collection, $request->all(), $masjid_info);
+            }
+
+            #Majid Muazzin Related Question
+            if ($request->masjid_question_type == 'masjid_muazzin') {
+
+                $masjid_profile_collection = collect($question_collection['masjid_muazzin'])->groupBy('survey_questions_id');
+                $get_all_data = MasjidSurveyQuestion::getMasjidQuestionAnswer($masjid_profile_collection, $request->all(), $masjid_info);
+            }
+            #18-08-2021
 
 
             return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id)->with('message', 'Answer Saved Successfully.');
@@ -573,10 +614,20 @@ class MasjidController extends Controller
             if (isset($question_collection['masjid_committee']))
                 $data['masjid_committee_collection'] = collect($question_collection['masjid_committee'])->groupBy('survey_questions_id');
 
+            if (isset($question_collection['masjid_imam']))
+                $data['masjid_imam_collection'] = collect($question_collection['masjid_imam'])->groupBy('survey_questions_id');
+            if (isset($question_collection['masjid_muazzin']))
+                $data['masjid_muazzin_collection'] = collect($question_collection['masjid_muazzin'])->groupBy('survey_questions_id');
+            if (isset($question_collection['masjid_khatib']))
+                $data['masjid_khatib_collection'] = collect($question_collection['masjid_khatib'])->groupBy('survey_questions_id');
+
             #AllAbswered_question
             $masjid_profile_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_profile')->get()->toArray();
             $masjid_staff_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_staff')->get()->toArray();
             $masjid_committee_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_committee')->get()->toArray();
+            $masjid_khatib_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_khatib')->get()->toArray();
+            $masjid_imam_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_imam')->get()->toArray();
+            $masjid_muazzin_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_muazzin')->get()->toArray();
 
 
             $data['prefix'] = $prefix;
@@ -589,6 +640,9 @@ class MasjidController extends Controller
             $data['masjid_profile_answer_list'] = $masjid_profile_answer_list;
             $data['masjid_staff_answer_list'] = $masjid_staff_answer_list;
             $data['masjid_committee_answer_list'] = $masjid_committee_answer_list;
+            $data['masjid_khatib_answer_list'] = $masjid_khatib_answer_list;
+            $data['masjid_imam_answer_list'] = $masjid_imam_answer_list;
+            $data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
 
             return view('masjid.details', $data);
 
