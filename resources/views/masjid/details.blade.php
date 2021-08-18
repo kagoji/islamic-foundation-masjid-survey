@@ -173,8 +173,7 @@
                         <li class=""><a data-toggle="tab" href="#masjid_khatib">মসজিদের খতিব সম্পর্কিত তথ্য</a></li>
                         <li class=""><a data-toggle="tab" href="#masjid_imam">মসজিদের ইমাম সম্পর্কিত তথ্য</a></li>
                         <li class=""><a data-toggle="tab" href="#masjid_muazzin">মসজিদের মুয়াজ্জিন সম্পর্কিত তথ্য</a></li>
-                        <li class=""><a data-toggle="tab" href="#masjid_commmittee">মসজিদ পরিচালনা কমিটি সম্পর্কিত
-                                তথ্য</a></li>
+                        <li class=""><a data-toggle="tab" href="#masjid_commmittee">মসজিদ পরিচালনা কমিটি সম্পর্কিত তথ্য</a></li>
                     </ul>
                     <div class="tab-content" style="margin-bottom: 10px;">
                         <div id="majid_basic" class="tab-pane fade in active">

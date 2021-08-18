@@ -146,6 +146,19 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::get('/masjid-question-answer-reports/list/excel-download', array('as' => 'Excel Masjid Question Answer Report', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidQuestionAnswerExcelExport'));
 
 
+        Route::get('/question/option/details/{answer_question_id}/{answer_option_id}', array('as' => 'Question Option Details', 'task' => 'delete', 'uses' => 'Masjid\ReportingController@questionOptionDetails'));
+
+        Route::get('/question/option/details/pdf/{answer_question_id}/{answer_option_id}', array('as' => 'Question Option Details PDF', 'task' => 'delete', 'uses' => 'Masjid\ReportingController@questionOptionDetailsPDF'));
+
+        Route::get('/single/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Single Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetails'));
+
+        Route::get('/single/masjid/search/details', array('as' => 'Single Masjid Search Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidSearchDetails'));
+
+        Route::get('/single/masjid/staff/details', array('as' => 'Single Masjid Staff Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidStaffDetails'));
+
+
+
+
 
     });
 
