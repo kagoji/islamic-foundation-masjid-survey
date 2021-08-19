@@ -174,6 +174,7 @@
                         <li class=""><a data-toggle="tab" href="#masjid_imam">মসজিদের ইমাম সম্পর্কিত তথ্য</a></li>
                         <li class=""><a data-toggle="tab" href="#masjid_muazzin">মসজিদের মুয়াজ্জিন সম্পর্কিত তথ্য</a></li>
                         <li class=""><a data-toggle="tab" href="#masjid_commmittee">মসজিদ পরিচালনা কমিটি সম্পর্কিত তথ্য</a></li>
+                        <li class=""><a data-toggle="tab" href="#masjid_info_provider">তথ্য প্রদানকারী</a></li>
                     </ul>
                     <div class="tab-content" style="margin-bottom: 10px;">
                         <div id="majid_basic" class="tab-pane fade in active">
@@ -673,6 +674,27 @@
 
                             </div>
                         </div>
+
+                        <div id="masjid_info_provider" class="tab-pane fade">
+                            <div class="row">
+
+                                <div class="col-md-10">
+
+                                    <div class="form-group">
+                                        <label for="form-field">তথ্য প্রদানকারীর নাম : </label>
+                                        <input type="text" id="form-field-3" class="form-control" name="masjid_info_provider_name" value="{{isset($masjid_info->masjid_info_provider_name)? $masjid_info->masjid_info_provider_name :''}}">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="form-field">তথ্য প্রদানকারীর ঠিকানা : </label>
+                                        <textarea name="masjid_info_provider_address" class="form-control" cols="10" rows="7">{{isset($masjid_info->masjid_info_provider_address)? $masjid_info->masjid_info_provider_address :''}}</textarea>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>

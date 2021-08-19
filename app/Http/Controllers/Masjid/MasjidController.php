@@ -752,4 +752,46 @@ class MasjidController extends Controller
             return $list_option;
         }
     }
+
+
+    /**
+     * masjidProviderInfoSubmit
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+    public function masjidProviderInfoSubmit(Request $request, $encrypt_masjid_id)
+    {
+        try {
+
+            $validator = Validator::make($request->all(), [
+                'masjid_info_provider_name' => 'required',
+                'masjid_info_provider_address' => 'required'
+            ]);
+
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+
+            $masjid_id = base64_decode($encrypt_masjid_id);
+            $getPrefix = Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+
+            $check_registration = MasjidProfile::where('id', $masjid_id)->first();
+
+            $masjid_profile['masjid_info_provider_name'] = $request->input('masjid_info_provider_name');
+            $masjid_profile['masjid_info_provider_address'] = $request->input('masjid_info_provider_address');
+
+            $profile_update = MasjidProfile::where('id', $masjid_id)->update($masjid_profile);
+
+            return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id);
+
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect(Request()->route()->getPrefix() . '/masjid/registration')->with('errormessage', $e->getMessage());
+        }
+    }
+
 }

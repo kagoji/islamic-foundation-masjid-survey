@@ -541,4 +541,294 @@ class ReportingController extends Controller
 
 
 
+    /**
+     * singleMasjidImamDetails
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function singleMasjidImamDetails()
+    {
+        try {
+            $user_nid =isset($_GET['user_nid']) ? $_GET['user_nid'] : '';
+            $user_mobile =isset($_GET['user_mobile']) ? $_GET['user_mobile'] : '';
+
+            $getPrefix = Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+
+            if(( !empty($user_nid) || !empty($user_mobile) )){
+
+                #Checking
+
+                $masjid_info_details = MasjidSurveyQuestionAnswer::where('answer_question_title', 'ইমাম সাহেবের পরিচিতি নাম্বার (NID)')->where('survey_question_answer', $user_nid)->where('answer_questions_type', 'masjid_imam')->first();
+
+                if(empty($masjid_info_details)){
+                    $masjid_info_details = MasjidSurveyQuestionAnswer::where('answer_question_title', 'ইমাম সাহেবের মোবাইল ফোন নম্বর')->where('survey_question_answer', $user_mobile)->where('answer_questions_type', 'masjid_imam')->first();
+                }
+
+                if(empty($masjid_info_details)){
+                    return redirect(Request()->route()->getPrefix() . '/single/masjid/imam/details')->with('errormessage', "Invalid Imam Info");
+                }
+
+                $masjid_registration_no =isset($masjid_info_details->answer_masjid_reg_no) ? $masjid_info_details->answer_masjid_reg_no : 0;
+
+                $masjid_info = MasjidProfile::where('masjid_registration_no', $masjid_registration_no)->where('masjid_status', 1)->first();
+                if (!isset($masjid_info->id))
+                    // throw new \Exception('Invalid Masjid Info');
+                    return redirect(Request()->route()->getPrefix() . '/single/masjid/imam/details')->with('errormessage', "Invalid Masjid Info");
+
+
+                /*if (isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && \Auth::user()->user_type == 'survey-staff' && $masjid_info->profile_created_by != \Auth::user()->id))
+                    throw new \Exception('You are not entry this information');*/
+
+                $masjid_code = str_split($masjid_info->masjid_registration_no);
+
+                $survey_question_with_option = MasjidSurveyQuestion::where('masjid_survey_questions_status', 1)
+                    ->join('masjid_survey_question_options', 'masjid_survey_questions.id', '=', 'masjid_survey_question_options.survey_questions_id')
+                    ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')
+                    ->get();
+
+                $question_collection = collect($survey_question_with_option)->groupBy('survey_questions_type');
+                $masjid_profile_collection = collect($question_collection['masjid_profile'])->groupBy('survey_questions_id');
+                if (isset($question_collection['masjid_staff']))
+                    $data['masjid_staff_collection'] = collect($question_collection['masjid_staff'])->groupBy('survey_questions_id');
+                if (isset($question_collection['masjid_committee']))
+                    $data['masjid_committee_collection'] = collect($question_collection['masjid_committee'])->groupBy('survey_questions_id');
+
+                if (isset($question_collection['masjid_imam']))
+                    $data['masjid_imam_collection'] = collect($question_collection['masjid_imam'])->groupBy('survey_questions_id');
+                if (isset($question_collection['masjid_muazzin']))
+                    $data['masjid_muazzin_collection'] = collect($question_collection['masjid_muazzin'])->groupBy('survey_questions_id');
+                if (isset($question_collection['masjid_khatib']))
+                    $data['masjid_khatib_collection'] = collect($question_collection['masjid_khatib'])->groupBy('survey_questions_id');
+
+                #AllAbswered_question
+                $masjid_profile_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_profile')->get()->toArray();
+                $masjid_staff_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_staff')->get()->toArray();
+                $masjid_committee_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_committee')->get()->toArray();
+                $masjid_khatib_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_khatib')->get()->toArray();
+                $masjid_imam_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_imam')->get()->toArray();
+                $masjid_muazzin_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_muazzin')->get()->toArray();
+
+
+                $data['masjid_info'] = $masjid_info;
+                $data['masjid_code'] = $masjid_code;
+                $data['masjid_registration_no'] = $masjid_registration_no;
+                $data['question_collection'] = $question_collection;
+                $data['masjid_profile_collection'] = $masjid_profile_collection;
+                $data['masjid_profile_answer_list'] = $masjid_profile_answer_list;
+                $data['masjid_staff_answer_list'] = $masjid_staff_answer_list;
+                $data['masjid_committee_answer_list'] = $masjid_committee_answer_list;
+                $data['masjid_khatib_answer_list'] = $masjid_khatib_answer_list;
+                $data['masjid_imam_answer_list'] = $masjid_imam_answer_list;
+                $data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
+            }
+
+            $data['prefix'] = $prefix;
+            $data['page_title'] = $this->page_title;
+
+
+            return view('reports.masjid-imam-details', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            // return redirect(Request()->route()->getPrefix() . '/single/masjid/staff/details')->with('errormessage', $e->getMessage());
+            return redirect(Request()->route()->getPrefix() . '/single/masjid/staff/details')->with('errormessage', "Something went wrong!");
+        }
+    }
+
+
+    /**
+     * singleMasjidKhatibDetails
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function singleMasjidKhatibDetails()
+    {
+        try {
+            $staff_type =isset($_GET['staff_type']) ? $_GET['staff_type'] : '';
+            $user_nid =isset($_GET['user_nid']) ? $_GET['user_nid'] : '';
+            $user_mobile =isset($_GET['user_mobile']) ? $_GET['user_mobile'] : '';
+
+            $getPrefix = Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+
+            if(( !empty($user_nid) || !empty($user_mobile) )){
+
+                #Checking
+
+                $masjid_info_details = MasjidSurveyQuestionAnswer::where('answer_question_title', 'খতিব সাহেবের পরিচিতি নাম্বার (NID)')->where('survey_question_answer', $user_nid)->where('answer_questions_type', 'masjid_khatib')->first();
+
+                if(empty($masjid_info_details)){
+                    $masjid_info_details = MasjidSurveyQuestionAnswer::where('answer_question_title', 'খতিব সাহেবের মোবাইল ফোন নম্বর')->where('survey_question_answer', $user_mobile)->where('answer_questions_type', 'masjid_khatib')->first();
+                }
+
+                if(empty($masjid_info_details)){
+                    return redirect(Request()->route()->getPrefix() . '/single/masjid/khatib/details')->with('errormessage', "Invalid khatib Info");
+                }
+
+                $masjid_registration_no =isset($masjid_info_details->answer_masjid_reg_no) ? $masjid_info_details->answer_masjid_reg_no : 0;
+
+                $masjid_info = MasjidProfile::where('masjid_registration_no', $masjid_registration_no)->where('masjid_status', 1)->first();
+                if (!isset($masjid_info->id))
+                    // throw new \Exception('Invalid Masjid Info');
+                    return redirect(Request()->route()->getPrefix() . '/single/masjid/khatib/details')->with('errormessage', "Invalid Masjid Info");
+
+
+                /*if (isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && \Auth::user()->user_type == 'survey-staff' && $masjid_info->profile_created_by != \Auth::user()->id))
+                    throw new \Exception('You are not entry this information');*/
+
+                $masjid_code = str_split($masjid_info->masjid_registration_no);
+
+                $survey_question_with_option = MasjidSurveyQuestion::where('masjid_survey_questions_status', 1)
+                    ->join('masjid_survey_question_options', 'masjid_survey_questions.id', '=', 'masjid_survey_question_options.survey_questions_id')
+                    ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')
+                    ->get();
+// ->where('answer_question_title', 'মসজিদের ঠিকানা')
+                $question_collection = collect($survey_question_with_option)->groupBy('survey_questions_type');
+                $masjid_profile_collection = collect($question_collection['masjid_profile'])->groupBy('survey_questions_id');
+                if (isset($question_collection['masjid_staff']))
+                    $data['masjid_staff_collection'] = collect($question_collection['masjid_staff'])->groupBy('survey_questions_id');
+                if (isset($question_collection['masjid_committee']))
+                    $data['masjid_committee_collection'] = collect($question_collection['masjid_committee'])->groupBy('survey_questions_id');
+
+                if (isset($question_collection['masjid_imam']))
+                    $data['masjid_imam_collection'] = collect($question_collection['masjid_imam'])->groupBy('survey_questions_id');
+                if (isset($question_collection['masjid_muazzin']))
+                    $data['masjid_muazzin_collection'] = collect($question_collection['masjid_muazzin'])->groupBy('survey_questions_id');
+                if (isset($question_collection['masjid_khatib']))
+                    $data['masjid_khatib_collection'] = collect($question_collection['masjid_khatib'])->groupBy('survey_questions_id');
+
+                #AllAbswered_question
+                $masjid_profile_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_profile')->where('answer_question_title', 'মসজিদের ঠিকানা')->get()->toArray();
+                $masjid_staff_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_staff')->get()->toArray();
+                $masjid_committee_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_committee')->get()->toArray();
+                $masjid_khatib_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_khatib')->get()->toArray();
+                $masjid_imam_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_imam')->get()->toArray();
+                $masjid_muazzin_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_muazzin')->get()->toArray();
+
+
+                $data['masjid_info'] = $masjid_info;
+                $data['masjid_code'] = $masjid_code;
+                $data['masjid_registration_no'] = $masjid_registration_no;
+                $data['question_collection'] = $question_collection;
+                $data['masjid_profile_collection'] = $masjid_profile_collection;
+                $data['masjid_profile_answer_list'] = $masjid_profile_answer_list;
+                $data['masjid_staff_answer_list'] = $masjid_staff_answer_list;
+                $data['masjid_committee_answer_list'] = $masjid_committee_answer_list;
+                $data['masjid_khatib_answer_list'] = $masjid_khatib_answer_list;
+                $data['masjid_imam_answer_list'] = $masjid_imam_answer_list;
+                $data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
+            }
+
+            $data['prefix'] = $prefix;
+            $data['page_title'] = $this->page_title;
+
+
+            return view('reports.masjid-khatib-details', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            // return redirect(Request()->route()->getPrefix() . '/single/masjid/khatib/details')->with('errormessage', $e->getMessage());
+            return redirect(Request()->route()->getPrefix() . '/single/masjid/khatib/details')->with('errormessage', "Something went wrong!");
+        }
+    }
+
+
+    /**
+     * singleMasjidMuazzinDetails
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function singleMasjidMuazzinDetails()
+    {
+        try {
+            $staff_type =isset($_GET['staff_type']) ? $_GET['staff_type'] : '';
+            $user_nid =isset($_GET['user_nid']) ? $_GET['user_nid'] : '';
+            $user_mobile =isset($_GET['user_mobile']) ? $_GET['user_mobile'] : '';
+
+            $getPrefix = Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+
+            if(!empty($staff_type) && ( !empty($user_nid) || !empty($user_mobile) )){
+
+                #Checking
+                if($staff_type == 'masjid_khatib'){
+                    $masjid_info_details = MasjidSurveyQuestionAnswer::where('answer_question_title', 'খতিব সাহেবের পরিচিতি নাম্বার (NID)')->where('survey_question_answer', $user_nid)->where('answer_questions_type', 'masjid_khatib')->first();
+                }else if($staff_type == 'masjid_imam'){
+                    $masjid_info_details = MasjidSurveyQuestionAnswer::where('answer_question_title', 'ইমাম সাহেবের পরিচিতি নাম্বার (NID)')->where('survey_question_answer', $user_nid)->where('answer_questions_type', 'masjid_imam')->first();
+
+                }else if($staff_type == 'masjid_muazzin'){
+                    $masjid_info_details = MasjidSurveyQuestionAnswer::where('answer_question_title', 'মুয়াজ্জিন সাহেবের পরিচিতি নাম্বার (NID)')
+                    ->where('survey_question_answer', $user_nid)
+                    ->where('answer_questions_type', 'masjid_muazzin')->first();
+                }
+
+                $masjid_registration_no =isset($masjid_info_details->answer_masjid_reg_no) ? $masjid_info_details->answer_masjid_reg_no : 0;
+
+                $masjid_info = MasjidProfile::where('masjid_registration_no', $masjid_registration_no)->where('masjid_status', 1)->first();
+                if (!isset($masjid_info->id))
+                    // throw new \Exception('Invalid Masjid Info');
+                    return redirect(Request()->route()->getPrefix() . '/single/masjid/staff/details')->with('errormessage', "Invalid Masjid Info");
+
+
+                if (isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && \Auth::user()->user_type == 'survey-staff' && $masjid_info->profile_created_by != \Auth::user()->id))
+                    throw new \Exception('You are not entry this information');
+
+                $masjid_code = str_split($masjid_info->masjid_registration_no);
+
+                $survey_question_with_option = MasjidSurveyQuestion::where('masjid_survey_questions_status', 1)
+                    ->join('masjid_survey_question_options', 'masjid_survey_questions.id', '=', 'masjid_survey_question_options.survey_questions_id')
+                    ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')
+                    ->get();
+
+                $question_collection = collect($survey_question_with_option)->groupBy('survey_questions_type');
+                $masjid_profile_collection = collect($question_collection['masjid_profile'])->groupBy('survey_questions_id');
+                if (isset($question_collection['masjid_staff']))
+                    $data['masjid_staff_collection'] = collect($question_collection['masjid_staff'])->groupBy('survey_questions_id');
+                if (isset($question_collection['masjid_committee']))
+                    $data['masjid_committee_collection'] = collect($question_collection['masjid_committee'])->groupBy('survey_questions_id');
+
+                if (isset($question_collection['masjid_imam']))
+                    $data['masjid_imam_collection'] = collect($question_collection['masjid_imam'])->groupBy('survey_questions_id');
+                if (isset($question_collection['masjid_muazzin']))
+                    $data['masjid_muazzin_collection'] = collect($question_collection['masjid_muazzin'])->groupBy('survey_questions_id');
+                if (isset($question_collection['masjid_khatib']))
+                    $data['masjid_khatib_collection'] = collect($question_collection['masjid_khatib'])->groupBy('survey_questions_id');
+
+                #AllAbswered_question
+                $masjid_profile_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_profile')->get()->toArray();
+                $masjid_staff_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_staff')->get()->toArray();
+                $masjid_committee_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_committee')->get()->toArray();
+                $masjid_khatib_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_khatib')->get()->toArray();
+                $masjid_imam_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_imam')->get()->toArray();
+                $masjid_muazzin_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_muazzin')->get()->toArray();
+
+
+                $data['masjid_info'] = $masjid_info;
+                $data['masjid_code'] = $masjid_code;
+                $data['masjid_registration_no'] = $masjid_registration_no;
+                $data['question_collection'] = $question_collection;
+                $data['masjid_profile_collection'] = $masjid_profile_collection;
+                $data['masjid_profile_answer_list'] = $masjid_profile_answer_list;
+                $data['masjid_staff_answer_list'] = $masjid_staff_answer_list;
+                $data['masjid_committee_answer_list'] = $masjid_committee_answer_list;
+                $data['masjid_khatib_answer_list'] = $masjid_khatib_answer_list;
+                $data['masjid_imam_answer_list'] = $masjid_imam_answer_list;
+                $data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
+            }
+
+            $data['prefix'] = $prefix;
+            $data['page_title'] = $this->page_title;
+
+
+            return view('reports.masjid-muazzin-details', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            // return redirect(Request()->route()->getPrefix() . '/single/masjid/muazzin/details')->with('errormessage', $e->getMessage());
+            return redirect(Request()->route()->getPrefix() . '/single/masjid/muazzin/details')->with('errormessage', "Something went wrong!");
+        }
+    }
+
+
 }
