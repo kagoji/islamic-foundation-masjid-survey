@@ -57,11 +57,15 @@ class CommonInfoSeeder extends Seeder
 
                     //print_r($districts);
 
+                    $counter = \App\Model\District::where('division_id',$districts->division_id)->count();
+
                     $district_add = new \App\Model\District();
                     $district_add->division_id = $districts->division_id;
                     $district_add->district_name = $districts->name;
                     $district_add->district_bn_name = $districts->bn_name;
-                    $district_add->district_code = str_pad($districts->id, 2, '0', STR_PAD_LEFT);
+                    $district_add->district_lat = $districts->lat;
+                    $district_add->district_lon = $districts->lon;
+                    $district_add->district_code = str_pad(($counter+1), 2, '0', STR_PAD_LEFT);
                     $district_add->save();
                 }
 
@@ -73,11 +77,14 @@ class CommonInfoSeeder extends Seeder
 
                 #UpazilasADD
                 foreach ($upazilas_list as $upazilas) {
+
+                    $counter = \App\Model\Upazila::where('district_id',$upazilas->district_id)->count();
+
                     $upazilas_add = new \App\Model\Upazila();
                     $upazilas_add->district_id = $upazilas->district_id;
                     $upazilas_add->upazila_name = $upazilas->name;
                     $upazilas_add->upazila_bn_name = $upazilas->bn_name;
-                    $upazilas_add->upazila_code = str_pad($upazilas->id, 2, '0', STR_PAD_LEFT);
+                    $upazilas_add->upazila_code = str_pad(($counter+1), 2, '0', STR_PAD_LEFT);
                     $upazilas_add->save();
                 }
 
@@ -89,11 +96,14 @@ class CommonInfoSeeder extends Seeder
 
                 #UnionsADD
                 foreach ($unions_list as $unions) {
+
+                    $counter = \App\Model\Union::where('upazilla_id',$unions->upazilla_id)->count();
+
                     $unions_add = new \App\Model\Union();
                     $unions_add->upazilla_id = $unions->upazilla_id;
                     $unions_add->union_name = $unions->name;
                     $unions_add->unions_bn_name = $unions->bn_name;
-                    $unions_add->unions_code = str_pad($unions->id, 2, '0', STR_PAD_LEFT);
+                    $unions_add->unions_code = str_pad(($counter+1), 2, '0', STR_PAD_LEFT);
                     $unions_add->save();
                 }
 
