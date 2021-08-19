@@ -92,11 +92,13 @@
                     <table class="table table-hover table-bordered digit-group" data-group-name="digits"
                            data-autosubmit="false" autocomplete="off">
                         <thead>
-                        <tr>
-                            <th colspan="2">জেলা কোড</th>
-                            <th colspan="3">উপজেলা কোড</th>
-                            <th colspan="4">মসজিদের নম্বর</th>
-                        </tr>
+                            <tr>
+                                <th colspan="2">বিভাগ কোড</th>
+                                <th colspan="2">জেলা কোড</th>
+                                <th colspan="2">উপজেলা কোড</th>
+                                <th colspan="2">ইউনিয়ন কোড</th>
+                                <th colspan="4">মসজিদের নম্বর</th>
+                            </tr>
                         </thead>
                         <tbody>
                         <tr>

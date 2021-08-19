@@ -27,7 +27,8 @@ class MasjidProfile extends Model
                 mkdir('images/masjid/', 0777, true);
             }
             $path2 = 'images/masjid/' . $filename;
-            Image::make($img_location)->resize(150, 150)->save($path2);
+            //Image::make($img_location)->resize(150, 150)->save($path2);
+            Image::make($img_location)->save($path2);
             return $path2;
         } catch(\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
