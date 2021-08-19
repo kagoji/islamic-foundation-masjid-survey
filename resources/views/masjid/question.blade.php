@@ -175,7 +175,7 @@
         </div>
     </div>
     <div class="row ">
-        <div class="col-md-10">
+        <div class="col-md-12">
             <div class="panel panel-default">
                 <div class="panel-heading">
                     <i class="fa fa-external-link-square"></i>
@@ -192,9 +192,11 @@
                     <ul id="myTab" class="nav nav-tabs tab-green">
                         <li class="active"><a data-toggle="tab" href="#majid_basic"> <i class="green clip-puzzle-2"></i>
                                 মসজিদ সম্পর্কিত তথ্য </a></li>
-                        <li class=""><a data-toggle="tab" href="#masjid_staff">মসজিদের স্টাফ সম্পর্কিত তথ্য</a></li>
-                        <li class=""><a data-toggle="tab" href="#masjid_commmittee">মসজিদ পরিচালনা কমিটি সম্পর্কিত
-                                তথ্য</a></li>
+                        <li class=""><a data-toggle="tab" href="#masjid_staff">মসজিদের জনবল সম্পর্কিত তথ্য</a></li>
+                        <li class=""><a data-toggle="tab" href="#masjid_khatib">মসজিদের খতিব সম্পর্কিত তথ্য</a></li>
+                        <li class=""><a data-toggle="tab" href="#masjid_imam">মসজিদের ইমাম সম্পর্কিত তথ্য</a></li>
+                        <li class=""><a data-toggle="tab" href="#masjid_muazzin">মসজিদের মুয়াজ্জিন সম্পর্কিত তথ্য</a></li>
+                        <li class=""><a data-toggle="tab" href="#masjid_commmittee">মসজিদ পরিচালনা কমিটি সম্পর্কিত তথ্য</a></li>
                     </ul>
                     <div class="tab-content" style="margin-bottom: 10px;">
                         <div id="majid_basic" class="tab-pane fade in active">
@@ -205,9 +207,9 @@
                                            value="{{isset($masjid_info->id)&& !empty($masjid_info->id)?$masjid_info->id:''}}">
                                     <input type="hidden" name="masjid_question_type" value="masjid_profile">
                                     {{ csrf_field() }}
-                                    <div class="col-md-10">
+                                    <div class="col-md-12">
                                         @php
-                                            $q_counter=0;
+                                            $q_counter=1;
                                         @endphp
 
                                         @if(isset($masjid_profile_collection) && count($masjid_profile_collection)>0)
@@ -244,12 +246,17 @@
                                                         @else
                                                             @if(isset($question->option_value_type) && ($question->option_value_type=='plain')&& ($question->is_others!=1))
                                                                 <div class="form-group">
-                                                                    <label>
-                                                                        {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
-                                                                    </label>
-                                                                    <input type="text" class="form-control"
-                                                                           name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
-                                                                           value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                                                <!-- <div class="form-group col-md-12"></div> -->
+                                                                    <!-- <div class="col-md-3"> -->
+
+                                                                        <label>
+                                                                            {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                        </label>
+
+                                                                        <input type="text" class="form-control"
+                                                                               name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                               value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                                                    <!-- </div> -->
                                                                 </div>
 
                                                             @elseif($question->is_others==1)
@@ -296,7 +303,7 @@
                                            value="{{isset($masjid_info->id)&& !empty($masjid_info->id)?$masjid_info->id:''}}">
                                     <input type="hidden" name="masjid_question_type" value="masjid_staff">
                                     {{ csrf_field() }}
-                                    <div class="col-md-6">
+                                    <div class="col-md-10">
 
                                         @if(isset($masjid_staff_collection) && count($masjid_staff_collection)>0)
 
@@ -375,6 +382,271 @@
                                 </form>
                             </div>
                         </div>
+                        <!-- #18-08-2021 -->
+                        <div id="masjid_khatib" class="tab-pane fade">
+                            <div class="row">
+                                <form action="{{url($prefix.'/masjid/survey/questions/'.$encrypt_masjid_id)}}"
+                                      method="POST">
+                                    <input type="hidden" name="masjid_id"
+                                           value="{{isset($masjid_info->id)&& !empty($masjid_info->id)?$masjid_info->id:''}}">
+                                    <input type="hidden" name="masjid_question_type" value="masjid_khatib">
+                                    {{ csrf_field() }}
+                                    <div class="col-md-10">
+
+                                        @if(isset($masjid_khatib_collection) && count($masjid_khatib_collection)>0)
+
+                                            @foreach($masjid_khatib_collection as $node => $question_set)
+                                                <div class="form-group">
+                                                    @foreach($question_set as $key => $question)
+
+                                                        @php
+                                                            $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_khatib_answer_list);
+
+                                                        @endphp
+
+
+                                                        {{--Question Related Information--}}
+                                                        @if($key==0)
+                                                            <label for="form-field-{{$key}}">{{\App\System::EnglishToBangla(($q_counter+1))}}
+                                                                ) {{$question->survey_questions_title}}
+                                                                : </label>
+                                                            @php
+                                                                $q_counter++;
+                                                            @endphp
+
+
+                                                        @endif
+
+
+                                                        @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
+
+                                                            <input type="text" id="form-field-3" class="form-control"
+                                                                   name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                   value="{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+
+
+                                                        @else
+                                                            @if(isset($question->option_value_type) && ($question->option_value_type=='plain')&& ($question->is_others!=1))
+                                                                <div class="form-group">
+                                                                    <label>
+                                                                        {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                    </label>
+                                                                    <input type="text" class="form-control"
+                                                                           name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                           value="{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                                                </div>
+
+                                                            @elseif($question->is_others==1)
+
+                                                                <label class="radio-inline">
+
+                                                                    <input type="radio" class="green"
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_khatib_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                </label>
+                                                                <input type="text"
+                                                                       name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                       value="{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                                            @else
+                                                                <label class="radio-inline">
+                                                                    <input type="radio" class="green"
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_khatib_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                </label>
+                                                            @endif
+
+                                                        @endif
+                                                    @endforeach
+                                                </div>
+                                            @endforeach
+                                            <input type="submit" class="btn btn-success"
+                                                   value="Save">
+                                        @endif
+
+
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                        <div id="masjid_imam" class="tab-pane fade">
+                            <div class="row">
+                                <form action="{{url($prefix.'/masjid/survey/questions/'.$encrypt_masjid_id)}}"
+                                      method="POST">
+                                    <input type="hidden" name="masjid_id"
+                                           value="{{isset($masjid_info->id)&& !empty($masjid_info->id)?$masjid_info->id:''}}">
+                                    <input type="hidden" name="masjid_question_type" value="masjid_imam">
+                                    {{ csrf_field() }}
+                                    <div class="col-md-10">
+
+                                        @if(isset($masjid_imam_collection) && count($masjid_imam_collection)>0)
+
+                                            @foreach($masjid_imam_collection as $node => $question_set)
+                                                <div class="form-group">
+                                                    @foreach($question_set as $key => $question)
+
+                                                        @php
+                                                            $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_imam_answer_list);
+
+                                                        @endphp
+
+
+                                                        {{--Question Related Information--}}
+                                                        @if($key==0)
+                                                            <label for="form-field-{{$key}}">{{\App\System::EnglishToBangla(($q_counter+1))}}
+                                                                ) {{$question->survey_questions_title}}
+                                                                : </label>
+                                                            @php
+                                                                $q_counter++;
+                                                            @endphp
+
+                                                        @endif
+
+
+                                                        @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
+
+
+                                                            <input type="text" id="form-field-3" class="form-control"
+                                                                   name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                   value="{{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+
+
+
+                                                        @else
+                                                            @if(isset($question->option_value_type) && ($question->option_value_type=='plain')&& ($question->is_others!=1))
+                                                                <div class="form-group">
+                                                                    <label>
+                                                                        {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                    </label>
+                                                                    <input type="text" class="form-control"
+                                                                           name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                           value="{{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                                                </div>
+
+                                                            @elseif($question->is_others==1)
+
+                                                                <label class="radio-inline">
+
+                                                                    <input type="radio" class="green"
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_imam_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                </label>
+                                                                <input type="text"
+                                                                       name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                       value="{{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                                            @else
+                                                                <label class="radio-inline">
+                                                                    <input type="radio" class="green"
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_imam_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                </label>
+                                                            @endif
+
+                                                        @endif
+                                                    @endforeach
+                                                </div>
+                                            @endforeach
+                                            <input type="submit" class="btn btn-success"
+                                                   value="Save">
+                                        @endif
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                        <div id="masjid_muazzin" class="tab-pane fade">
+                            <div class="row">
+                                <form action="{{url($prefix.'/masjid/survey/questions/'.$encrypt_masjid_id)}}"
+                                      method="POST">
+                                    <input type="hidden" name="masjid_id"
+                                           value="{{isset($masjid_info->id)&& !empty($masjid_info->id)?$masjid_info->id:''}}">
+                                    <input type="hidden" name="masjid_question_type" value="masjid_muazzin">
+                                    {{ csrf_field() }}
+                                    <div class="col-md-10">
+
+                                        @if(isset($masjid_muazzin_collection) && count($masjid_muazzin_collection)>0)
+
+                                            @foreach($masjid_muazzin_collection as $node => $question_set)
+                                                <div class="form-group">
+                                                    @foreach($question_set as $key => $question)
+
+                                                        @php
+                                                            $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_muazzin_answer_list);
+
+                                                        @endphp
+
+
+                                                        {{--Question Related Information--}}
+                                                        @if($key==0)
+                                                            <label for="form-field-{{$key}}">{{\App\System::EnglishToBangla(($q_counter+1))}}
+                                                                ) {{$question->survey_questions_title}}
+                                                                : </label>
+                                                            @php
+                                                                $q_counter++;
+                                                            @endphp
+
+
+                                                        @endif
+
+
+                                                        @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
+
+                                                            <input type="text" id="form-field-3" class="form-control"
+                                                                   name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                   value="{{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+
+
+                                                        @else
+                                                            @if(isset($question->option_value_type) && ($question->option_value_type=='plain')&& ($question->is_others!=1))
+                                                                <div class="form-group">
+                                                                    <label>
+                                                                        {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                    </label>
+                                                                    <input type="text" class="form-control"
+                                                                           name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                           value="{{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                                                </div>
+
+                                                            @elseif($question->is_others==1)
+
+                                                                <label class="radio-inline">
+
+                                                                    <input type="radio" class="green"
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_muazzin_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                </label>
+                                                                <input type="text"
+                                                                       name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                       value="{{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                                            @else
+                                                                <label class="radio-inline">
+                                                                    <input type="radio" class="green"
+                                                                           name="survey_question_answer_with_option_{{$question->survey_questions_id}}"
+                                                                           value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_muazzin_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                                </label>
+                                                            @endif
+
+                                                        @endif
+                                                    @endforeach
+                                                </div>
+                                            @endforeach
+                                            <input type="submit" class="btn btn-success"
+                                                   value="Save">
+                                        @endif
+
+
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                        <!-- #18-08-2021 -->
                         <div id="masjid_commmittee" class="tab-pane fade">
                             <div class="row">
                                 <form action="{{url($prefix.'/masjid/survey/questions/'.$encrypt_masjid_id)}}"
@@ -383,7 +655,7 @@
                                            value="{{isset($masjid_info->id)&& !empty($masjid_info->id)?$masjid_info->id:''}}">
                                     <input type="hidden" name="masjid_question_type" value="masjid_committee">
                                     {{ csrf_field() }}
-                                    <div class="col-md-10">
+                                    <div class="col-md-12">
 
                                         @if(isset($masjid_committee_collection) && count($masjid_committee_collection)>0)
 

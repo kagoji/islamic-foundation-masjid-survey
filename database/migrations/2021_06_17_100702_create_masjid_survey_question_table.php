@@ -18,7 +18,7 @@ class CreateMasjidSurveyQuestionTable extends Migration
             $table->bigIncrements('id');
             $table->string('survey_questions_title');
             $table->enum('survey_questions_option_type',['plaintext','option']);
-            $table->enum('survey_questions_type',['masjid_profile','masjid_staff','masjid_committee']);
+            $table->enum('survey_questions_type',['masjid_profile','masjid_staff','masjid_committee','masjid_imam','masjid_muazzin','masjid_khatib']);
             $table->integer('masjid_survey_questions_status')->default(1);
             $table->softDeletes();
             $table->timestamp('created_at')->default(DB::raw('CURRENT_TIMESTAMP'));
