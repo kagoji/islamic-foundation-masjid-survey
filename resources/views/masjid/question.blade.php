@@ -93,8 +93,10 @@
                            data-autosubmit="false" autocomplete="off">
                         <thead>
                         <tr>
+                            <th colspan="2">বিভাগ কোড</th>
                             <th colspan="2">জেলা কোড</th>
-                            <th colspan="3">উপজেলা কোড</th>
+                            <th colspan="2">উপজেলা কোড</th>
+                            <th colspan="2">ইউনিয়ন কোড</th>
                             <th colspan="4">মসজিদের নম্বর</th>
                         </tr>
                         </thead>
@@ -130,46 +132,25 @@
                         </a>
                     </div>
                 </div>
-                <form action="{{url($prefix.'/masjid/survey/image-upload/'.$encrypt_masjid_id)}}"
-                method="POST" enctype="multipart/form-data">
+
                     <div class="panel-body ">
 
-                        {{ csrf_field() }}
                         <div class="form-group">
                             <div class="fileupload fileupload-new" data-provides="fileupload">
-                                <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                <div class="fileupload-new thumbnail" style="width: 250px; height: 90px;">
                                     @if(isset($masjid_info->masjid_image)&&$masjid_info->masjid_image != '')
                                         <img src="{{asset($masjid_info->masjid_image)}}" alt="User Profile Photo">
                                     @else
-                                        <img width="150px" height="100px"
-                                             src="{{asset('assets/images/user/official/profile.png')}}"
-                                             alt="User Profile Photo">
+                                        <img width="250px" height="90px"
+                                            src="{{asset('assets/images/masjid-defulat.jpg')}}"
+                                            alt="Masjid Image" >
                                     @endif
                                 </div>
-                                <div class="fileupload-preview fileupload-exists thumbnail"
-                                     style="max-width: 150px; max-height: 100px; line-height: 20px;"></div>
-                                <div>
-                                    <span class="btn btn-light-grey btn-file"><span
-                                                class="fileupload-new"><i
-                                                    class="fa fa-picture-o"></i> Select image</span><span
-                                                class="fileupload-exists"><i
-                                                    class="fa fa-picture-o"></i> Change</span>
-                                        <input type="file" name="masjid_image" value="">
-                                    </span>
-                                    <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
-                                        <i class="fa fa-times"></i> Remove
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <div class="col-sm-12">
-                                <button type="submit" class="btn fileupload-exists btn-primary btn-md">আপলোড</button>
                             </div>
                         </div>
 
                     </div>
-                </form>
+
             </div>
             <!-- END Categoreis -->
         </div>

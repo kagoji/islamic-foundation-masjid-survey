@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Masjid;
 
 use App\Http\Controllers\Controller;
 use App\Model\District;
+use App\Model\Division;
 use App\Model\MasjidProfile;
 use App\Model\MasjidSurveyQuestion;
 use App\Model\MasjidSurveyQuestionAnswer;
+use App\Model\Union;
 use App\Model\Upazila;
 use App\System;
 use App\Traits\HasRoleAndPermission;
@@ -42,9 +44,11 @@ class MasjidController extends Controller
     {   $getPrefix= Request()->route()->getPrefix();
         $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
 
+        $data['all_divisions'] = Division::all();
+
         $data['prefix'] = $prefix;
         $data['page_title'] = $this->page_title;
-        return view('masjid.registration', $data);
+        return view('masjid.registration-with-option', $data);
     }
 
     /**
@@ -59,59 +63,82 @@ class MasjidController extends Controller
 
             $validator = Validator::make($request->all(), [
                 'digits.*' => 'required|numeric|digits_between:0,9',
-                'digits' => 'array|size:9'
+                'digits' => 'array|size:8',
+                'division' => 'required',
+                'district' => 'required',
+                'upazila' => 'required',
+                'union' => 'required',
+                'union' => 'required',
+                'masjid_image' => 'required|image|mimes:jpeg,png,jpg|max:3072',
+                'majid_latitude' => 'required',
+                'majid_longitude' => 'required',
             ]);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
+
+            //print_r($request->all());
 
             $getPrefix = Request()->route()->getPrefix();
             $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
 
             $masjid_registration = implode('', $request->digits);
 
-            $check_registration = MasjidProfile::where('masjid_registration_no', 'LIKE', $masjid_registration)->first();
+            $existiing_count = MasjidProfile::where('masjid_division_id',$request->division)
+            ->where('masjid_district_id',$request->district)
+            ->where('masjid_upazila_id',$request->upazila)
+            ->where('masjid_union_id',$request->union)->count();
 
-            if (isset($check_registration->id) && (!empty($check_registration->profile_created_by) && $check_registration->profile_created_by != \Auth::user()->id)) {
-                throw new \Exception('Masjid has been already existed');
-
-            } elseif (isset($check_registration->id) && (empty($check_registration->profile_created_by) || $check_registration->profile_created_by == \Auth::user()->id)) {
-
-                $encrypt_masjid_id = base64_encode($check_registration->id);
-                return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id);
-
-            } else {
-
-                #DistrcitAndUpzila
-                $district = substr($masjid_registration, 0, 2);
-                $upazila = substr($masjid_registration, 2, 3);
-
-                $district_info = District::where('district_code', 'LIKE', $district)->first();
-                if (!isset($district_info->id))
-                    throw new \Exception('District Info Missing');
-
-                $upazila_info = Upazila::where('upazila_code', 'LIKE', $upazila)->first();
-                if (!isset($upazila_info->id))
-                    throw new \Exception('Upazila Info Missing');
+            $masjid_number = str_pad(($existiing_count+1), 4, '0', STR_PAD_LEFT);
+            $masjid_registration = $masjid_registration.$masjid_number;
 
 
-                $masjid_profile['masjid_registration_no'] = $masjid_registration;
-                $masjid_profile['masjid_district_id'] = $district_info->id;
-                $masjid_profile['masjid_upazila_id'] = $upazila_info->id;
-                $masjid_profile['masjid_district_name'] = $district_info->district_bn_name;
-                $masjid_profile['masjid_upazila_name'] = $upazila_info->upazila_bn_name;
+            #DistrcitAndUpzila
+            $district = substr($masjid_registration, 0, 2);
+            $upazila = substr($masjid_registration, 2, 3);
 
-                $masjid_profile = MasjidProfile::firstOrCreate(
-                    [
-                        'masjid_registration_no' => $masjid_profile['masjid_registration_no']
-                    ],
-                    $masjid_profile
-                );
+            $division_info = Division::where('id', 'LIKE', $request->division)->first();
+            $district_info = District::where('id', 'LIKE', $request->district)->first();
+            $upazila_info = Upazila::where('id', 'LIKE', $request->upazila)->first();
+            $union_info = Union::where('id', 'LIKE', $request->union)->first();
 
-                $encrypt_masjid_id = base64_encode($masjid_profile->id);
-                return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id);
+            #MasjidImageUpload
+            $image = $request->file('masjid_image');
+            $img_location = $image->getRealPath();
+            $img_ext = $image->getClientOriginalExtension();
+            $masjid_image = MasjidProfile::uploadMasjidImage($img_location, $img_ext);
 
+            if($masjid_image){
+                System::EventLogWrite('Add Masjid Image By:' . \Auth::user()->id . '|Role:' . \Auth::user()->user_type, asset($masjid_image));
+            }else{
+                throw new \Exception('Masjid Image Upload failed');
             }
+
+
+            $masjid_profile['masjid_registration_no'] = $masjid_registration;
+            $masjid_profile['masjid_division_id'] = $division_info->id;
+            $masjid_profile['masjid_division_name'] = $division_info->division_bn_name;
+            $masjid_profile['masjid_district_id'] = $district_info->id;
+            $masjid_profile['masjid_district_name'] = $district_info->district_bn_name;
+            $masjid_profile['masjid_upazila_id'] = $upazila_info->id;
+            $masjid_profile['masjid_upazila_name'] = $upazila_info->upazila_bn_name;
+            $masjid_profile['masjid_union_id'] = $union_info->id;
+            $masjid_profile['masjid_union_name'] = $union_info->unions_bn_name;
+            $masjid_profile['masjid_lat'] = $request->majid_latitude;
+            $masjid_profile['masjid_lon'] = $request->majid_longitude;
+            $masjid_profile['masjid_status'] = 0;
+            $masjid_profile['masjid_image'] = $masjid_image;
+
+            $masjid_profile = MasjidProfile::firstOrCreate(
+                [
+                    'masjid_registration_no' => $masjid_profile['masjid_registration_no']
+                ],
+                $masjid_profile
+            );
+
+            $encrypt_masjid_id = base64_encode($masjid_profile->id);
+            return redirect(Request()->route()->getPrefix() . '/masjid/survey/questions/' . $encrypt_masjid_id);
+
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
@@ -133,9 +160,10 @@ class MasjidController extends Controller
             $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
 
             #Checking
-            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
+            $masjid_info = MasjidProfile::where('id', $masjid_id)->first();
+            /*$masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
             if (!isset($masjid_info->id))
-                throw new \Exception('Invalid Masjid Info');
+                throw new \Exception('Invalid Masjid Info');*/
 
             if (\Auth::user()->user_type == 'admin-staff')
                 throw new \Exception('You are not authorized');
@@ -434,7 +462,7 @@ class MasjidController extends Controller
                         });
                     }
                 })
-                ->whereNotNull('profile_created_by')->where('masjid_status', 1)
+                ->whereNotNull('profile_created_by')
                 ->orderBy('updated_at', 'DESC')
                 ->paginate(10);
 
@@ -446,7 +474,7 @@ class MasjidController extends Controller
                 $pagination = $all_masjid_list->appends(['surveyor' => $surveyor, 'district' => $district, 'upazila' => $upazila])->render();
 
             }else{
-                $all_masjid_list = MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status', 1)->orderBy('updated_at', 'DESC')->paginate(10);
+                $all_masjid_list = MasjidProfile::whereNotNull('profile_created_by')->orderBy('updated_at', 'DESC')->paginate(10);
                 $all_masjid_list->setPath(url($prefix . '/masjid/registration/list'));
                 $pagination = $all_masjid_list->render();
             }
@@ -484,7 +512,7 @@ class MasjidController extends Controller
             $getPrefix = Request()->route()->getPrefix();
             $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
 
-            $all_masjid_list = MasjidProfile::where('profile_created_by',\Auth::user()->id)->where('masjid_status', 1)->orderBy('updated_at', 'DESC')->paginate(10);
+            $all_masjid_list = MasjidProfile::where('profile_created_by',\Auth::user()->id)->orderBy('updated_at', 'DESC')->paginate(10);
 
             $all_masjid_list->setPath(url($prefix . '/masjid/registration/list'));
             $pagination = $all_masjid_list->render();
@@ -593,7 +621,7 @@ class MasjidController extends Controller
             $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
 
             #Checking
-            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
+            $masjid_info = MasjidProfile::where('id', $masjid_id)->first();
             if (!isset($masjid_info->id))
                 throw new \Exception('Invalid Masjid Info');
 
@@ -654,7 +682,36 @@ class MasjidController extends Controller
     }
 
     /**
-     * Get Upazila ListByDistrict
+     * Get District List By Divison
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request $division_id
+     * @return
+     */
+    public function getDistrictListByDivison($division_id)
+    {
+
+        try {
+            $list_option = "<option value='0'>জেলা কোড</option>";
+            $districts_list = District::where('division_id',$division_id)->orderBy('district_code','asc')->get();
+
+            if(count($districts_list)>0){
+                foreach ($districts_list as $key =>$district)
+                    $list_option .= "<option data-code='$district->district_code' value='$district->id'>$district->district_bn_name
+                    -$district->district_code</option>";
+            }
+
+            return $list_option;
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return $list_option;
+        }
+    }
+
+    /**
+     * Get Upazila List By District
      * if user meta data exist then update else insert user meta data.
      *
      * @param  Request $district_id
@@ -664,12 +721,42 @@ class MasjidController extends Controller
     {
 
         try {
-            $list_option = "<option value='0'>Select Upazila</option>";
-            $upazila_list = Upazila::where('district_id',$district_id)->get();
+            $list_option = "<option value='0'>উপজেলা কোড</option>";
+            $upazilas_list = Upazila::where('district_id',$district_id)->orderBy('upazila_code','asc')->get();
 
-            if(count($upazila_list)>0){
-                foreach ($upazila_list as $key =>$upazila)
-                    $list_option .= "<option value='$upazila->id'>$upazila->upazila_bn_name</option>";
+            if(count($upazilas_list)>0){
+                foreach ($upazilas_list as $key =>$upazila)
+                    $list_option .= "<option data-code='$upazila->upazila_code' value='$upazila->id'>$upazila->upazila_bn_name
+                    -$upazila->upazila_code</option>";
+            }
+
+            return $list_option;
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return $list_option;
+        }
+    }
+
+    /**
+     * Get Union List By Upazila
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request $upazila_id
+     * @return
+     */
+    public function getUnionListByUpazila($upazila_id)
+    {
+
+        try {
+            $list_option = "<option value='0'>ইউনিয়ন কোড</option>";
+            $union_list = Union::where('upazilla_id',$upazila_id)->orderBy('unions_code','asc')->get();
+
+            if(count($union_list)>0){
+                foreach ($union_list as $key =>$union)
+                    $list_option .= "<option data-code='$union->unions_code' value='$union->id'>$union->unions_bn_name
+                    -$union->unions_code</option>";
             }
 
             return $list_option;

@@ -112,7 +112,9 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@adminMasjidRegistrationList'));
 
         #AjaxUpazilaList
-        Route::get('/get-upazila/district-{district_id}', array('as' => 'Get Upazila List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getUpazilaListByDistrict'));
+        Route::get('/get-district/by-division-{division_id}', array('as' => 'Get District List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getDistrictListByDivison'));
+        Route::get('/get-upazila/by-district-{district_id}', array('as' => 'Get Upazila List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getUpazilaListByDistrict'));
+        Route::get('/get-union/by-upazila-{upazila_id}', array('as' => 'Get Union List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getUnionListByUpazila'));
 
         #masjid Delete
         Route::get('/masjid/delete/{masjid_id}', array('as' => 'Masjid Survey Delete', 'task' => 'delete', 'uses' => 'Masjid\MasjidController@majidInformationRemove'));
