@@ -120,15 +120,6 @@
                                 </div>
                             </div>
 
-                            <!-- <div class="col-md-3">
-                                <div class="form-group ">
-                                    <label for="form-field-select-33">
-                                        Mobile
-                                    </label>
-                                    <input type="text" id="form-field-3" class="form-control" name="user_mobile" value="{{isset($_GET['user_mobile']) ? $_GET['user_mobile'] : ''}}">
-                                </div>
-                            </div> -->
-
                             <div class="col-md-2" style="margin-top:22px;">
                                 <div class="form-group">
                                     <input type="submit" class="btn btn-primary" data-toggle1="tooltip" title="View Report"
@@ -137,7 +128,7 @@
                             </div>
 
                         </form>
-                        @if(isset($all_masjid_list)&& count($all_masjid_list)>0)
+                        <!-- @if(isset($all_masjid_list)&& count($all_masjid_list)>0)
                             @php
                                 $response_data = \Request::getQueryString();
                             @endphp
@@ -148,7 +139,7 @@
                                    <i class="clip-file-excel" aria-hidden="true"></i>
                                 </a>
                             </div>
-                        @endif
+                        @endif -->
                     </div>
 
                 </div>

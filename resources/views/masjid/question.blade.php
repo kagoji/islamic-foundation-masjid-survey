@@ -190,13 +190,12 @@
                 </div>
                 <div class="panel-body ">
                     <ul id="myTab" class="nav nav-tabs tab-green">
-                        <li class="active"><a data-toggle="tab" href="#majid_basic"> <i class="green clip-puzzle-2"></i>
-                                মসজিদ সম্পর্কিত তথ্য </a></li>
-                        <li class=""><a data-toggle="tab" href="#masjid_staff">মসজিদের জনবল সম্পর্কিত তথ্য</a></li>
-                        <li class=""><a data-toggle="tab" href="#masjid_khatib">মসজিদের খতিব সম্পর্কিত তথ্য</a></li>
-                        <li class=""><a data-toggle="tab" href="#masjid_imam">মসজিদের ইমাম সম্পর্কিত তথ্য</a></li>
-                        <li class=""><a data-toggle="tab" href="#masjid_muazzin">মসজিদের মুয়াজ্জিন সম্পর্কিত তথ্য</a></li>
-                        <li class=""><a data-toggle="tab" href="#masjid_commmittee">মসজিদ পরিচালনা কমিটি সম্পর্কিত তথ্য</a></li>
+                        <li class="active"><a data-toggle="tab" href="#majid_basic"> <i class="green clip-puzzle-2"></i>মসজিদ সম্পর্কিত তথ্য </a></li>
+                        <li class=""><a data-toggle="tab" href="#masjid_staff">জনবল সম্পর্কিত তথ্য</a></li>
+                        <li class=""><a data-toggle="tab" href="#masjid_khatib">খতিব সম্পর্কিত তথ্য</a></li>
+                        <li class=""><a data-toggle="tab" href="#masjid_imam">ইমাম সম্পর্কিত তথ্য</a></li>
+                        <li class=""><a data-toggle="tab" href="#masjid_muazzin">মুয়াজ্জিন সম্পর্কিত তথ্য</a></li>
+                        <li class=""><a data-toggle="tab" href="#masjid_commmittee">পরিচালনা কমিটি সম্পর্কিত তথ্য</a></li>
                         <li class=""><a data-toggle="tab" href="#masjid_info_provider">তথ্য প্রদানকারী</a></li>
                     </ul>
                     <div class="tab-content" style="margin-bottom: 10px;">

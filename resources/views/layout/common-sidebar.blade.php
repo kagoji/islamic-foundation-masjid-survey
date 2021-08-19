@@ -27,10 +27,44 @@
 
         <li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
             <a href="{{url($prefix.'/masjid/question/survey-reports')}}"><i class="clip-stats"></i>
-                <span class="title"> Survey Question Reports </span>
+                <span class="title"> Survey Reports </span>
                 <span class="selected"></span>
             </a>
         </li>
+
+        <li class="{{isset($page_title) && ($page_title=='Single Masjid Search Details') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/single/masjid/search/details')}}"><i class="fa fa-university" aria-hidden="true"></i>
+                <span class="title"> Masjid Search </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+
+        <li class="{{isset($page_title) && ($page_title=='Single Masjid Khatib Details') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/single/masjid/khatib/details')}}">
+                <i class="fa fa-user" aria-hidden="true"></i>
+                <span class="title"> Khatib Info </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+
+        <li class="{{isset($page_title) && ($page_title=='Single Masjid Imam Details') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/single/masjid/imam/details')}}">
+                <i class="fa fa-shield" aria-hidden="true"></i>
+                <span class="title"> Imam Info </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+
+
+        <li class="{{isset($page_title) && ($page_title=='Single Masjid Muazzin Details') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/single/masjid/muazzin/details')}}">
+                <i class="fa fa-users" aria-hidden="true"></i>
+                <span class="title"> Muazzin Info </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+
+
 
         <li class="{{isset($page_title) && ($page_title=='User Management') ? 'active' : ''}} ">
             <a href="javascript:void(0)"><i class="clip-user-plus"></i>
@@ -94,7 +128,7 @@
 
         <li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
             <a href="{{url($prefix.'/masjid/question/survey-reports')}}"><i class="clip-stats"></i>
-                <span class="title"> Survey Question Reports </span>
+                <span class="title"> Survey Reports </span>
                 <span class="selected"></span>
             </a>
         </li>

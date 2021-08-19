@@ -136,13 +136,13 @@
                         <i class="fa fa-external-link-square"></i>
                         মসজিদের জরিপ ফর্ম
 
-                        @if(isset($masjid_info) && !empty($masjid_info))
+                        <!-- @if(isset($masjid_info) && !empty($masjid_info))
                             <span style="float: right;">
                                 <a href="{{url($prefix.'/')}}" data-toggle1="tooltip" data-original-title="Excel Download">
                                     <i class="clip-file-excel" ria-hidden="true"></i> Excel
                                 </a>
                             </span>
-                        @endif
+                        @endif -->
 
                     </div>
                     <div class="panel-body ">
