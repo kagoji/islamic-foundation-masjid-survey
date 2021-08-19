@@ -239,9 +239,13 @@
                                                                                 </thead>
                                                                                 <tbody>
                                                                                 @foreach($report['survey_questions_option_list'] as $node => $list)
+
                                                                                     <tr>
                                                                                         <td class="hidden-xs">{{$node+1}}</td>
-                                                                                        <td>{{isset($list['survey_questions_option'])? $list['survey_questions_option'] : ''}}</td>
+                                                                                        <td>
+                                                                                        <a href="{{url($prefix.'/question/option/details/'.$list['question_id'].'/'.$list['question_option_id'])}}" target="_blank">
+                                                                                            {{isset($list['survey_questions_option'])? $list['survey_questions_option'] : ''}}
+                                                                                        </td>
                                                                                         <td>{{isset($list['question_option_count'])? $list['question_option_count'] : ''}}</td>
                                                                                         <td>
                                                                                             <div class="ansPercen">
@@ -358,7 +362,11 @@
                                                                                 @foreach($report['survey_questions_option_list'] as $node => $list)
                                                                                     <tr>
                                                                                         <td class="hidden-xs">{{$node+1}}</td>
-                                                                                        <td>{{isset($list['survey_questions_option'])? $list['survey_questions_option'] : ''}}</td>
+                                                                                        <td>
+                                                                                            <a href="{{url($prefix.'/question/option/details/'.$list['question_id'].'/'.$list['question_option_id'])}}" target="_blank">
+                                                                                                {{isset($list['survey_questions_option'])? $list['survey_questions_option'] : ''}}
+                                                                                            </a>
+                                                                                        </td>
                                                                                         <td>{{isset($list['question_option_count'])? $list['question_option_count'] : ''}}</td>
                                                                                         <td>
                                                                                             <div class="ansPercen">
@@ -455,7 +463,11 @@
                                                                                 @foreach($report['survey_questions_option_list'] as $node => $list)
                                                                                     <tr>
                                                                                         <td class="hidden-xs">{{$node+1}}</td>
-                                                                                        <td>{{isset($list['survey_questions_option'])? $list['survey_questions_option'] : ''}}</td>
+                                                                                        <td>
+                                                                                            <a href="{{url($prefix.'/question/option/details/'.$list['question_id'].'/'.$list['question_option_id'])}}" target="_blank">
+                                                                                                {{isset($list['survey_questions_option'])? $list['survey_questions_option'] : ''}}
+                                                                                            </a>
+                                                                                        </td>
                                                                                         <td>{{isset($list['question_option_count'])? $list['question_option_count'] : ''}}</td>
                                                                                         <td>
                                                                                             <div class="ansPercen">
