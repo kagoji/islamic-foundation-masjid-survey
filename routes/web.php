@@ -106,6 +106,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::get('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'Masjid Survey Questions', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidSurveyQuestionPage'));
         Route::post('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'Masjid Survey Questions', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidSurveyQuestionSubmit'));
         Route::post('/masjid/survey/image-upload/{encrypt_masjid_id}', array('as' => 'Masjid Survey Image', 'task' => 'create', 'uses' => 'Masjid\MasjidController@majidProfileImageUpload'));
+        Route::post('/masjid/provider/info/save/{encrypt_masjid_id}', array('as' => 'Masjid Provider Info', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidProviderInfoSubmit'));
 
         #MajidList
         Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@adminMasjidRegistrationList'));
@@ -155,6 +156,12 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::get('/single/masjid/search/details', array('as' => 'Single Masjid Search Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidSearchDetails'));
 
         Route::get('/single/masjid/staff/details', array('as' => 'Single Masjid Staff Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidStaffDetails'));
+
+        Route::get('/single/masjid/imam/details', array('as' => 'Single Masjid Imam Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidImamDetails'));
+
+        Route::get('/single/masjid/khatib/details', array('as' => 'Single Masjid Khatib Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidKhatibDetails'));
+
+        Route::get('/single/masjid/muazzin/details', array('as' => 'Single Masjid Muazzin Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidMuazzinDetails'));
 
 
 
