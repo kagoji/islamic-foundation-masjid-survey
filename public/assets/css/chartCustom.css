@@ -7,6 +7,10 @@
 .bgGray {
     background: #f8f8fa;
 }
+.bgGray {
+    background: #28e87c14;
+}
+
 /* .main-content {
     background-color: #FBF5F6;
 } */
@@ -52,7 +56,7 @@
     font-family: "Poppins", sans-serif;
     font-weight: 600;
     font-size: 30px;
-    color: #ce367f;
+    color: #144429;
     margin-bottom: 25px;
 }
 
@@ -69,6 +73,7 @@
     /* background: #d5efc8; */
     min-height: 130px;
     margin-bottom: 30px;
+    box-shadow: 0px 10px 20px rgb(0 0 0 / 18%);
 }
 
 .icon {
@@ -82,6 +87,7 @@
     height: 62px;
     border-radius: 20px;
     background: #fff;
+    border: 1px solid #144429ad;
 }
 
 .singleBoxTitle {
@@ -106,7 +112,7 @@
 
 .SurveyorCountBox {
     width: 100%;
-    border-right: 1px solid rgba(220, 220, 230, 0.4);
+    border-right: 1px solid rgba(220, 220, 230, 1);
     padding: 10px;
 }
 
@@ -127,19 +133,19 @@
     font-size: 13px;
     font-weight: 300;
     margin: 0;
-    color: #737381;
+    color: #000;
 }
 
 .SurveyorCountBox.active {
 }
 
 .SurveyorCountBox.active .SurveyorTitle {
-    color: #ce367f;
+    color: #a667da;
     font-weight: 500;
 }
 
 .SurveyorCountBox.active .SurveyorType {
-    color: #ce367f;
+    color: #a667da;
     font-weight: 500;
 }
 
@@ -195,7 +201,7 @@
 }
 
 .campainTab .nav li.active a {
-    background: #ce367f;
+    background: #a667da;
     color: #fff;
     box-shadow: 0px 10px 20px rgba(206, 54, 127, 0.18);
 }
@@ -259,7 +265,7 @@
 }
 
 .btnSubmit {
-    background: #ce367f;
+    background: #a667da;
     color: #fff;
     border: none;
     width: 130px;
@@ -267,6 +273,11 @@
     height: 34px;
     outline: none !important;
     box-shadow: none !important;
+}
+
+
+.btnSubmit:hover {
+    background: #144429;
 }
 
 .graphTabItem + .graphTabItem,
@@ -285,7 +296,7 @@
 .graphTabItem:hover,
 .graphTabContent .nav-tabs li:hover a,
 .graphTabContent .nav-tabs li.active a {
-    background: #ce367f;
+    background: #a667da;
     color: #fff;
     box-shadow: 0px 10px 20px rgba(206, 54, 127, 0.18);
 }
@@ -294,12 +305,12 @@
 .graphTabItem:hover,
 .graphTabContent .nav-tabs li.active a,
 .graphTabContent .nav-tabs li:hover a {
-    border-color: #ce367f;
+    border-color: #a667da;
 }
 
 .graphTabItem.active + .graphTabItem,
 .graphTabContent .nav-tabs li.active + li a {
-    border-color: #ce367f;
+    border-color: #a667da;
 }
 
 .graphTabItem:first-child,
@@ -344,7 +355,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ce367f;
+    color: #a667da;
     font-size: 33px;
     font-weight: 400;
     font-family: "Poppins", sans-serif;
@@ -361,7 +372,7 @@
 .ansPercen p {
     margin: 0 10px 0 0;
     height: 10px;
-    background: #ce367f;
+    background: #a667da;
 }
 
 .top_x_div_bar {
@@ -575,10 +586,10 @@
     text-align: center;
     padding: 0 25px;
     height: 40px;
-    border-color: #ce367f;
+    border-color: #a667da;
 }
 .AnalyticalReportMenueItemWrap .graphTabContent {
-    border: 1px solid #ce367f;
+    border: 1px solid #a667da;
     border-radius: 20px;
 }
 .AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:first-child {

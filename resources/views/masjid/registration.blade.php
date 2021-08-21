@@ -15,20 +15,20 @@
             flex-direction: column;
         }
 
-        .digit-group input {
-
-            width: 30px;
-            height: 50px;
-            background-color: #736E2B;
-            border: none;
-            line-height: 50px;
-            text-align: center;
-            font-size: 24px;
-            font-family: 'Raleway', sans-serif;
-            font-weight: 200;
-            color: white;
-            margin: 0 2px;
-        }
+            .digit-group input {
+    width: 30px;
+    height: 50px;
+    background-color: #5bc0de;
+    border: none;
+    line-height: 50px;
+    text-align: center;
+    font-size: 24px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 200;
+    color: white;
+    margin: 0 2px;
+    font-weight: 700;
+}
 
         .digit-group .splitter {
             padding: 0 5px;

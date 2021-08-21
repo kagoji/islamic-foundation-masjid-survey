@@ -39,9 +39,9 @@
             <div class="container">
                 <div class="row pc-40">
                     <div class="col-xs-12 pc-40">
-                        <h2 class="Title">Islamic Foundation</h1>
-                            <h3 class="secTitle">Reports</h3>
-                    </div>
+                        <h2 class="Title">Summary Reports</h1>
+<!--                             <h3 class="secTitle"></h3>
+ -->                    </div>
                 </div>
                 <div class="row m-35 pc-40">
                     <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
@@ -87,7 +87,7 @@
                                 <h3 class="SurveyorTitle text-center">{{isset($weekly_registered)? $weekly_registered : 0}}</h3>
                                 <p class="SurveyorType text-center">Weekly Total Registry</p>
                             </div>
-                            <div class="SurveyorCountBox active">
+                            <div class="SurveyorCountBox">
                                 <h3 class="SurveyorTitle text-center">{{isset($monthly_registered)? $monthly_registered : 0}}</h3>
                                 <p class="SurveyorType text-center">Monthly Total Registry</p>
                             </div>
@@ -127,9 +127,9 @@
                                     <div class="row">
                                         <div class="col-md-8">
                                             <div class="form-group has-feedback ">
-                                                <label for="search_from">
+                                                <!-- <label for="search_from">
                                                     <strong>Search by Campaign : </strong>
-                                                </label>
+                                                </label> -->
                                                 <div class="selectWrap">
                                                     <select class="form-control search-select"
                                                             name="search_question_id">
@@ -146,7 +146,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-4" style="margin-top:25px;">
+                                        <div class="col-md-4" style="margin-top:5px;">
                                             <div class="form-group">
                                                 <input type="submit" class="btn btn-primary btn-squared btnSubmit"
                                                        value="Search">

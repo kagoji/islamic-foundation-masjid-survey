@@ -16,19 +16,19 @@
         }
 
         .digit-group input {
-
-            width: 30px;
-            height: 50px;
-            background-color: #736E2B;
-            border: none;
-            line-height: 50px;
-            text-align: center;
-            font-size: 24px;
-            font-family: 'Raleway', sans-serif;
-            font-weight: 200;
-            color: white;
-            margin: 0 2px;
-        }
+    width: 30px;
+    height: 50px;
+    background-color: #5bc0de;
+    border: none;
+    line-height: 50px;
+    text-align: center;
+    font-size: 24px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 200;
+    color: white;
+    margin: 0 2px;
+    font-weight: 700;
+}
 
         .digit-group .splitter {
             padding: 0 5px;
@@ -74,23 +74,13 @@
 
         <div class="row ">
             <div class="panel panel-default">
-                <div class="panel-heading">
-                </div>
                 <div class="panel-body ">
                     <form action="{{ url($prefix.'/masjid/registration') }}" method="POST" enctype="multipart/form-data">
                         <div class="col-md-12">
                             <div class="col-md-5">
                                 <div class="panel panel-default">
                                     <div class="panel-heading">
-                                        <i class="fa fa-external-link-square"></i>
                                        * মসজিদের রেজিস্ট্রেশন নম্বরঃ
-                                        <div class="panel-tools">
-                                            <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
-                                            </a>
-                                            <a class="btn btn-xs btn-link panel-close" href="#">
-                                                <i class="fa fa-times"></i>
-                                            </a>
-                                        </div>
                                     </div>
                                         <div class="panel-body registration_number" >
                                             {{ csrf_field() }}
@@ -166,18 +156,10 @@
                             </div>
 
 
-                            <div class="col-md-5">
+                            <div class="col-md-3">
                                 <div class="panel panel-default">
                                     <div class="panel-heading">
-                                        <i class="fa fa-external-link-square"></i>
                                         * মসজিদের ছবিঃ
-                                        <div class="panel-tools">
-                                            <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
-                                            </a>
-                                            <a class="btn btn-xs btn-link panel-close" href="#">
-                                                <i class="fa fa-times"></i>
-                                            </a>
-                                        </div>
                                     </div>
 
                                         <div class="panel-body ">
@@ -187,7 +169,7 @@
                                                         @if(isset($masjid_info->masjid_image)&&$masjid_info->masjid_image != '')
                                                             <img src="{{asset($masjid_info->masjid_image)}}" alt="User Profile Photo">
                                                         @else
-                                                            <img width="150px" height="100px"
+                                                            <img width="180px" height="100px"
                                                                 src="{{asset('assets/images/masjid-defulat.jpg')}}"
                                                                 alt="Masjid Image">
                                                         @endif
@@ -215,18 +197,10 @@
                             </div>
                         </div>
                         <div class="col-md-12">
-                            <div class="col-md-5">
+                            <div class="col-md-5" style="margin-top: -50px;">
                                 <div class="panel panel-default">
                                     <div class="panel-heading">
-                                        <i class="fa fa-external-link-square"></i>
                                         * মসজিদের অবস্থান
-                                        <div class="panel-tools">
-                                            <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
-                                            </a>
-                                            <a class="btn btn-xs btn-link panel-close" href="#">
-                                                <i class="fa fa-times"></i>
-                                            </a>
-                                        </div>
                                     </div>
 
                                     <div class="panel-body buttons-widget">
@@ -249,7 +223,7 @@
                             </div>
                         </div>
                         <p>
-                            <input type="submit" value="Create" class="btn-purple btn-lg" style="margin-left: 26px;">
+                            <input type="submit" value="Submit" class="btn-purple btn-lg" style="margin-left: 26px;">
                         </p>
 
                     </form>

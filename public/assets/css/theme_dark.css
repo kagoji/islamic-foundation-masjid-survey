@@ -1,11 +1,11 @@
-.footer,
-.main-container,
-.main-navigation,
-.navigation-small ul.main-navigation-menu>li>ul.sub-menu,
-body,
-ul.main-navigation-menu>li>ul.sub-menu {
-    background-color: #4F4F4F!important
+ .main-container, .main-navigation, .navigation-small ul.main-navigation-menu>li>ul.sub-menu, body, ul.main-navigation-menu>li>ul.sub-menu {
+    background-color: #4f9c74!important;
 }
+.footer {
+    background-color: #144429!important;
+    padding: 15px 0;
+}
+
 
 .layout-boxed .footer,
 .layout-boxed .main-container,
@@ -15,8 +15,8 @@ ul.main-navigation-menu>li>ul.sub-menu {
 }
 
 .navbar-inverse {
-    background: rgba(35, 35, 35, .9);
-    border-color: #444
+    background: rgb(16 68 41);
+    border-color: #444;
 }
 
 .navbar-inverse .nav>li>a,
@@ -102,9 +102,9 @@ ul.main-navigation-menu>li>ul.sub-menu {
 }
 
 ul.main-navigation-menu>li a {
-    border-bottom-color: #404040;
-    border-top-color: #646464;
-    color: #D9D9D9
+    border-bottom-color: #ffffff;
+    border-top-color: #ffffff00;
+    color: #D9D9D9;
 }
 
 ul.main-navigation-menu>li a>i {
@@ -113,13 +113,13 @@ ul.main-navigation-menu>li a>i {
 }
 
 ul.main-navigation-menu>li.active>a {
-    background: #e10039 !important;
+    background: #a65eda !important;
     border-top: none!important;
-    color: #fff
+    color: #fff;
 }
 
 ul.main-navigation-menu>li.active>a .selected:before {
-    color: #e10039!important
+    color: #a65eda !important;
 }
 
 ul.main-navigation-menu>li.active>a i {
@@ -141,18 +141,19 @@ ul.main-navigation-menu li>ul.sub-menu>li>a:hover {
 
 .go-top,
 .navigation-toggler {
-    background-color: #404040!important;
-    color: #555
+    background-color: transparent !important;
+    color: #fff;
+    font-size: 24px;
 }
 
 .go-top:hover,
 .navigation-toggler:hover i:first-child {
-    color: #b1b1b1
+    /*color: #b1b1b1*/
 }
 
 .navigation-small .navigation-toggler:hover i:first-child,
 .navigation-toggler:hover i:last-child {
-    color: #555
+    /*color: #555*/
 }
 
 .navigation-small .navigation-toggler:hover i:last-child {
@@ -164,7 +165,8 @@ ul.main-navigation-menu li>ul.sub-menu>li>a:hover {
 }
 
 .breadcrumb a {
-    color: #007AFF
+    color: #144429;
+    font-size: 16px;
 }
 
 .footer-fixed .footer {
@@ -173,7 +175,10 @@ ul.main-navigation-menu li>ul.sub-menu>li>a:hover {
 }
 
 .footer-inner {
-    color: #D9D9D9
+    color: #D9D9D9;
+    float: none;
+    text-align: center;
+    width: 100%;
 }
 
 .main-content .container {
@@ -193,3 +198,46 @@ ul.main-navigation-menu li>ul.sub-menu>li>a:hover {
 .ie8 .navbar-inverse {
     background: #272727
 }
+
+
+
+
+.navigation-small i.clip-chevron-left {
+    display: none;
+}
+
+.navigation-small .navigation-toggler {
+    width: 30px;
+}
+
+.panel-body .btn-info {
+    color: #fff;
+    background-color: #144429;
+    border-color: #144429;
+    margin-left: 15px;
+}
+
+
+.panel-body .btn-info:hover {
+    background-color: #329e61;
+    border-color: #329e61;
+}
+
+
+.btn-lg, .btn-group-lg>.btn {
+    padding: 10px 35px;
+    font-size: 16px;
+    border: none;
+    line-height: 1.33;
+    border-radius: 6px;
+    margin-left: 60px !important;
+    background-color: #2a6f48;
+    border-color: #2a6f48;
+    color: #ffffff;
+}
+
+.btn-lg:hover, .btn-group-lg>.btn:hover {
+    background-color: #329e61;
+    border-color: #329e61;
+}
+

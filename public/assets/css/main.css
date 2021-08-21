@@ -695,8 +695,8 @@ li.dropdown.current-user .dropdown-menu li a {
     color: #ffffff;
 }
 .btn-light-grey {
-    background-color: #999;
-    border-color: #8c8c8c;
+    background-color: #144429;
+    border-color: #144429;
     color: #ffffff;
 }
 .btn-light-grey:hover, .btn-light-grey:focus, .btn-light-grey:active, .btn-light-grey.active {
@@ -923,8 +923,10 @@ li.dropdown.current-user .dropdown-menu li a {
     border-radius: 6px 6px 0 0;
     box-shadow: 0 1px 0 #FFFFFF inset;
     height: 36px;
-    padding-left: 40px;
+    padding-left: 20px;
     position: relative;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 .panel-heading > [class^="fa-"], .panel-heading > [class*=" fa-"], .panel-heading > [class^="icon-"], .panel-heading > [class*=" icon-"], .panel-heading > [class^="clip-"], .panel-heading > [class*=" clip-"] {
     border-right: 1px solid #CDCDCD;
@@ -1364,10 +1366,10 @@ ul.main-navigation-menu > li > ul.sub-menu > li > ul.sub-menu > li > ul.sub-menu
 .navigation-toggler {
     cursor: pointer;
     height: 30px;
-    margin-left: 175px;
+    margin-left: 155px;
     margin-top: 10px;
     margin-bottom: 10px;
-    width: 30px;
+    width: 70px;
     line-height: 30px;
     text-align: center;
 }
@@ -1468,7 +1470,9 @@ ul.main-navigation-menu > li > ul.sub-menu > li > ul.sub-menu > li > ul.sub-menu
     float: left;
 }
 .footer-items {
-    float: right;
+    position: fixed;
+    bottom: 10px;
+    right: 30px;
 }
 .footer-fixed .footer {
     bottom: 0;
