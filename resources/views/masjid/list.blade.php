@@ -88,8 +88,8 @@
                                                     @endif
                                                 @endif
                                                 <li>
-                                                    <a href="{{url($prefix.'/masjid/details/information/'.base64_encode($masjid->id))}}"
-                                                       target="_blank"> <i class="clip-file-check"></i> View Details</a>
+                                                    <a href="{{url($prefix.'/masjid/details/information/'.base64_encode($masjid->id))}}" target="_blank"> <i class="clip-file-check"></i> View Details</a>
+                                                    <!-- <a href="{{url($prefix.'/single/masjid/details/pdf/'.base64_encode($masjid->id))}}" target="_blank"> <i class="clip-file-check"></i> View Details</a> -->
                                                 </li>
                                             </ul>
                                         </div>
