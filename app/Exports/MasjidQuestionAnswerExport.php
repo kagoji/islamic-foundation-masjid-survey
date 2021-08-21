@@ -18,6 +18,6 @@ class MasjidQuestionAnswerExport implements FromView
 
     public function view(): View
     {
-        return view('reports.excel.question-answer-excel-report',['all_masjid_list'=>$this->data]);
+        return view('reports.excel.filter-question-answer-excel-report',['all_masjid_list'=>$this->data]);
     }
 }

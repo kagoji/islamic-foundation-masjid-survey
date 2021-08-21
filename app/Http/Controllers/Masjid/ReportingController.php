@@ -14,6 +14,8 @@ use PDF;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\MasjidExport;
+use App\Model\District;
+use App\Model\Division;
 
 class ReportingController extends Controller
 {
@@ -89,7 +91,7 @@ class ReportingController extends Controller
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
 
-    public function masjidQuestionReportPage()
+    public function masjidQuestionReportPage(Request $request)
     {
         try {
 
@@ -98,27 +100,98 @@ class ReportingController extends Controller
 
             if (isset($_REQUEST['search_question_id']) && !empty($_REQUEST['search_question_id'])) {
 
-                $question_info = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type', 'plaintext')
-                    ->where('masjid_survey_questions.id', $_REQUEST['search_question_id'])->where('masjid_survey_questions_status',1)->first();
+                $result_data=[];
+                foreach($_REQUEST['search_question_id'] as $key => $search_question_id){
 
-                if(!isset($question_info->id))
-                    throw new \Exception('Invalid Question');
+                    $question_info = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type', 'plaintext')
+                    ->where('masjid_survey_questions.id', $search_question_id)->where('masjid_survey_questions_status',1)->first();
 
-                $all_masjid_list = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_question_id',$_REQUEST['search_question_id'])
+                    if(!isset($question_info->id))
+                        throw new \Exception('Invalid Question');
+
+                        $result_data[$key] = MasjidSurveyQuestionAnswer::where(function ($query) use($search_question_id) {
+
+                            $query->where(function ($q) use($search_question_id) {
+                                $q->where('masjid_survey_question_answers.answer_question_id',$search_question_id);
+                            });
+
+                            if (isset($_GET['division']) && $_GET['division'] != 0) {
+                                $query->where(function ($q) {
+                                    $q->where('masjid_profiles.masjid_division_id', '=',$_GET['division']);
+                                });
+                            }
+                            if (isset($_GET['district']) && $_GET['district'] != 0) {
+                                $query->where(function ($q) {
+
+                                    $q->where('masjid_profiles.masjid_district_id','=', $_GET['district']);
+                                });
+                            }
+                            if (isset($_GET['upazila']) && $_GET['upazila'] !=0) {
+                                $query->where(function ($q) {
+                                    $q->where('masjid_profiles.masjid_upazila_id', '=',$_GET['upazila']);
+                                });
+                            }
+                            if (isset($_GET['union']) && $_GET['union'] != 0) {
+                                $query->where(function ($q) {
+                                    $q->where('masjid_profiles.masjid_union_id', '=',$_GET['union']);
+                                });
+                            }
+                        })
+                        ->join('masjid_profiles','masjid_survey_question_answers.answer_masjid_profile_id','=','masjid_profiles.id')
+                        ->select('masjid_profiles.*','masjid_survey_question_answers.*')
+                        ->get()->toArray();
+
+
+
+                     #Working
+                    /*$result_data[$key] = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_question_id',$search_question_id)
                     ->join('masjid_profiles','masjid_survey_question_answers.answer_masjid_profile_id','=','masjid_profiles.id')
                     ->select('masjid_profiles.*','masjid_survey_question_answers.*')
-                    ->paginate(10);
+                    ->get()->toArray();*/
+
+                    #CheckingBigArrayKey
+                    $big=0;
+                    $max[]=count($result_data[$key]);
+
+                    if($key !=0 && ($max[$key]>$max[$key-1]))
+                        $big=$key;
 
 
-                $question_id = isset($_REQUEST['search_question_id']) && !empty($_REQUEST['search_question_id']) ? $_REQUEST['search_question_id'] : 0;
+                }
 
-                $all_masjid_list->setPath(url($prefix . '/masjid/question/survey-reports'));
-                $pagination = $all_masjid_list->appends(['search_question_id' => $question_id])->render();
+                #RemoveBigArrayKey
+                //print_r($result_data);
+               // echo "DDDD".$big;
+                unset($max[$big]);
+                //print_r($max);
 
-                $data['perPage'] = $all_masjid_list->perPage();
-                $data['totalRecord'] = $all_masjid_list->total();
-                $data['pagination'] = $pagination;
-                $data['all_masjid_list'] = $all_masjid_list;
+                #MergeAllKey
+                $embeded = [];
+                foreach($result_data[$big] as $key => $masjid){
+
+                    //$embeded[$key]['id'] = $masjid['answer_masjid_profile_id'];
+                    $embeded[$key]['মসজিদের রেজিস্ট্রেশন নম্বর'] = $masjid['masjid_registration_no'];
+                    $embeded[$key]['বিভাগ'] = $masjid['masjid_division_name'];
+                    $embeded[$key]['জেলা'] = $masjid['masjid_district_name'];
+                    $embeded[$key]['উপজেলা'] = $masjid['masjid_upazila_name'];
+                    $embeded[$key]['ইউনিয়ন'] = $masjid['masjid_union_name'];
+                    $embeded[$key]['মসজিদের নাম'] = $masjid['masjid_name'];
+                    $embeded[$key][$masjid['answer_question_title']] = $masjid['survey_question_answer'];
+                    foreach($max as $node => $list){
+
+                        $exits = \App\System::MultiArraySerach($masjid['masjid_registration_no'],'masjid_registration_no',$result_data[$node]);
+                        if($exits!=-1){
+                            if(isset($result_data[$node][$exits]['answer_question_title']))
+                                $embeded[$key][$result_data[$node][$exits]['answer_question_title']] = $result_data[$node][$exits]['survey_question_answer'];
+                        }else{
+                            if(isset($result_data[$node][0]['answer_question_title']))
+                                $embeded[$key][$result_data[$node][0]['answer_question_title']] = null;
+                        }
+                    }
+                }
+
+
+                $data['all_masjid_list'] = $embeded;
 
             }
 
@@ -138,12 +211,15 @@ class ReportingController extends Controller
             $data['prefix'] = $prefix;
             $data['page_title'] = $this->page_title;
             $data['question_list'] = $question_list;
+            $data['all_divisions'] = Division::all();
+            $data['all_districts'] = District::all();
 
             return view('reports.question-report', $data);
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
+            //echo $message;
             return redirect(Request()->route()->getPrefix() . '/masjid/question/survey-reports')->with('errormessage', $e->getMessage());
         }
 
@@ -161,7 +237,7 @@ class ReportingController extends Controller
             $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
 
 
-            if (isset($_REQUEST['search_question_id']) && !empty($_REQUEST['search_question_id'])) {
+            /*if (isset($_REQUEST['search_question_id']) && !empty($_REQUEST['search_question_id'])) {
 
                 $question_info = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type', 'plaintext')
                     ->where('masjid_survey_questions.id', $_REQUEST['search_question_id'])->where('masjid_survey_questions_status',1)->first();
@@ -179,53 +255,114 @@ class ReportingController extends Controller
                 $filename = 'masjid-question-answer-'.time();
                 return Excel::download(new MasjidQuestionAnswerExport($all_masjid_list), $filename.'.xlsx');
 
-            }else return redirect(Request()->route()->getPrefix() . '/masjid/question/survey-reports')->with('errormessage', 'No data available');
+            }else return redirect(Request()->route()->getPrefix() . '/masjid/question/survey-reports')->with('errormessage', 'No data available');*/
 
-            /*$all_masjid_list = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_question_id',1)
+            if (isset($_REQUEST['search_question_id']) && !empty($_REQUEST['search_question_id'])) {
+
+                $result_data=[];
+                foreach($_REQUEST['search_question_id'] as $key => $search_question_id){
+
+                    $question_info = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type', 'plaintext')
+                    ->where('masjid_survey_questions.id', $search_question_id)->where('masjid_survey_questions_status',1)->first();
+
+                    if(!isset($question_info->id))
+                        throw new \Exception('Invalid Question');
+
+                        $result_data[$key] = MasjidSurveyQuestionAnswer::where(function ($query) use($search_question_id) {
+
+                            $query->where(function ($q) use($search_question_id) {
+                                $q->where('masjid_survey_question_answers.answer_question_id',$search_question_id);
+                            });
+
+                            if (isset($_GET['division']) && $_GET['division'] != 0) {
+                                $query->where(function ($q) {
+                                    $q->where('masjid_profiles.masjid_division_id', '=',$_GET['division']);
+                                });
+                            }
+                            if (isset($_GET['district']) && $_GET['district'] != 0) {
+                                $query->where(function ($q) {
+
+                                    $q->where('masjid_profiles.masjid_district_id','=', $_GET['district']);
+                                });
+                            }
+                            if (isset($_GET['upazila']) && $_GET['upazila'] !=0) {
+                                $query->where(function ($q) {
+                                    $q->where('masjid_profiles.masjid_upazila_id', '=',$_GET['upazila']);
+                                });
+                            }
+                            if (isset($_GET['union']) && $_GET['union'] != 0) {
+                                $query->where(function ($q) {
+                                    $q->where('masjid_profiles.masjid_union_id', '=',$_GET['union']);
+                                });
+                            }
+                        })
+                        ->join('masjid_profiles','masjid_survey_question_answers.answer_masjid_profile_id','=','masjid_profiles.id')
+                        ->select('masjid_profiles.*','masjid_survey_question_answers.*')
+                        ->get()->toArray();
+
+
+
+                     #Working
+                    /*$result_data[$key] = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_question_id',$search_question_id)
                     ->join('masjid_profiles','masjid_survey_question_answers.answer_masjid_profile_id','=','masjid_profiles.id')
                     ->select('masjid_profiles.*','masjid_survey_question_answers.*')
-                    ->get()->toArray();
+                    ->get()->toArray();*/
 
-            $all_masjid_list_2 = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_question_id',4)
-                    ->join('masjid_profiles','masjid_survey_question_answers.answer_masjid_profile_id','=','masjid_profiles.id')
-                    ->select('masjid_profiles.*','masjid_survey_question_answers.*')
-                    ->get()->toArray();
+                    #CheckingBigArrayKey
+                    $big=0;
+                    $max[]=count($result_data[$key]);
 
-            $all_data = [];
-            foreach($all_masjid_list as $key => $list){
+                    if($key !=0 && ($max[$key]>$max[$key-1]))
+                        $big=$key;
 
-                foreach($list as $node => $option){
-
-                    echo "@@@@$key@@@@@@$node@@@@@@@@@@@@ $option<br>";
-
-                    if($node=='answer_question_title'){
-                        $all_data[$key][$option]=$option;
-                    }else $all_data[$key][$node]=$option;
 
                 }
+
+                #RemoveBigArrayKey
+                //print_r($result_data);
+               // echo "DDDD".$big;
+                unset($max[$big]);
+                //print_r($max);
+
+                #MergeAllKey
+                $embeded = [];
+                foreach($result_data[$big] as $key => $masjid){
+
+                    //$embeded[$key]['id'] = $masjid['answer_masjid_profile_id'];
+                    $embeded[$key]['মসজিদের রেজিস্ট্রেশন নম্বর'] = $masjid['masjid_registration_no'];
+                    $embeded[$key]['বিভাগ'] = $masjid['masjid_division_name'];
+                    $embeded[$key]['জেলা'] = $masjid['masjid_district_name'];
+                    $embeded[$key]['উপজেলা'] = $masjid['masjid_upazila_name'];
+                    $embeded[$key]['ইউনিয়ন'] = $masjid['masjid_union_name'];
+                    $embeded[$key]['মসজিদের নাম'] = $masjid['masjid_name'];
+                    $embeded[$key][$masjid['answer_question_title']] = $masjid['survey_question_answer'];
+                    foreach($max as $node => $list){
+
+                        $exits = \App\System::MultiArraySerach($masjid['masjid_registration_no'],'masjid_registration_no',$result_data[$node]);
+                        if($exits!=-1){
+                            if(isset($result_data[$node][$exits]['answer_question_title']))
+                                $embeded[$key][$result_data[$node][$exits]['answer_question_title']] = $result_data[$node][$exits]['survey_question_answer'];
+                        }else{
+                            if(isset($result_data[$node][0]['answer_question_title']))
+                                $embeded[$key][$result_data[$node][0]['answer_question_title']] = null;
+                        }
+                    }
+                }
+
+
+                $data['all_masjid_list'] = $embeded;
+
+                $filename = 'masjid-question-answer-'.time();
+                return Excel::download(new MasjidQuestionAnswerExport($embeded), $filename.'.xlsx');
+
             }
-
-            $all_data = array_keys($all_masjid_list);
-
-
-
-            echo "<pre>";
-            print_r($all_masjid_list);
-            echo "@@@@@@@@@@@@@@@@@@@@@@<br>";
-            print_r($all_data);
-            echo "#########################<br>";
-            print_r($all_masjid_list_2);
-            echo "</pre>";*/
-
-
-
 
 
         }catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
-            //echo $message;
+            echo $message;
             System::ErrorLogWrite($message);
-            return redirect(Request()->route()->getPrefix() . '/masjid/question/survey-reports')->with('errormessage', $e->getMessage());
+           // return redirect(Request()->route()->getPrefix() . '/masjid/question/survey-reports')->with('errormessage', $e->getMessage());
         }
     }
 
@@ -274,7 +411,7 @@ class ReportingController extends Controller
 
                 return view('reports.option-wise-details', $data);
 
-            }else return redirect(Request()->route()->getPrefix() . '/dashboard')->with('errormessage', $e->getMessage());
+            }else return redirect(Request()->route()->getPrefix() . '/dashboard')->with('errormessage', "Invalid Question ID");
 
 
         }catch (\Exception $e) {
