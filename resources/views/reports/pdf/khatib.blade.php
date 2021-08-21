@@ -55,6 +55,9 @@
             </table>
             <br>
             <br>
+            <br>
+            <br>
+            <br>
 
             <table width="100%">
                 <tr>
@@ -74,78 +77,82 @@
 
                         @foreach($question_set as $key => $question)
 
-                            @php
-                                $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_profile_answer_list);
+                            @if(($question->survey_questions_title == "মসজিদের ঠিকানা") || ($question->survey_questions_title == "মসজিদের নাম"))
 
-                            @endphp
-
-
-                            {{--Question Related Information--}}
-                            @if($key==0)
-                                @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='plaintext'))
-                                    <tr>
-                                        <td style="padding-bottom: 10px;" colspan="3">
-                                            <strong>{{\App\System::EnglishToBangla(($q_counter+1))}} ) {{$question->survey_questions_title}} </strong>
-                                        </td>
-                                    </tr>
-
-                                @endif
                                 @php
-                                    $q_counter++;
+                                    $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_profile_answer_list);
+
                                 @endphp
-                            @endif
-
-                            @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
-
-                                    <tr>
-                                        <td style="padding-bottom: 10px;" width="310px">
-                                            <strong>{{\App\System::EnglishToBangla(($q_counter))}}) {{$question->survey_questions_title}}  </strong>
-                                        </td>
-
-                                        <td style="padding-bottom: 10px;">:</td>
-                                        <td style="padding-bottom: 10px;">
-                                            <input type="text" style="width: 100%; padding: 5px 10px; border: none; border-bottom: 1px dashed #9a9a9a; outline: none;box-shadow: none;" name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
-                                        </td>
-                                    </tr>
-
-                            @else
-
-                                @if(isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1))
-
-                                    <tr>
-                                        <td style="padding-bottom: 10px;" width="310px"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</td>
-                                        <td style="padding-bottom: 10px;">:</td>
-                                        <td style="padding-bottom: 10px;" >
-                                            <input type="text" style="width: 100%; padding: 5px 10px; border: none; border-bottom: 1px dashed #9a9a9a; outline: none;box-shadow: none;"  name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
-                                        </td>
-                                    </tr>
-
-                                @elseif($question->is_others==1)
 
 
-                                    <tr>
+                                {{--Question Related Information--}}
+                                @if($key==0)
+                                    @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='plaintext'))
+                                        <tr>
+                                            <td style="padding-bottom: 10px;" colspan="3">
+                                                <strong>{{\App\System::EnglishToBangla(($q_counter+1))}} ) {{$question->survey_questions_title}} </strong>
+                                            </td>
+                                        </tr>
 
-                                        <td style="padding-bottom: 10px;"  colspan="3"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                                    @endif
+                                    @php
+                                        $q_counter++;
+                                    @endphp
+                                @endif
 
-                                            <label class="radio-inline">
+                                @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
 
-                                                <input type="radio" class="green" name="survey_question_answer_with_option_{{$question->survey_questions_id}}" value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_profile_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
-                                                {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
-                                            </label><input type="text" name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
-                                        </td>
-                                    </tr>
+                                        <tr>
+                                            <td style="padding-bottom: 10px;" width="310px">
+                                                <strong>{{\App\System::EnglishToBangla(($q_counter))}}) {{$question->survey_questions_title}}  </strong>
+                                            </td>
 
+                                            <td style="padding-bottom: 10px;">:</td>
+                                            <td style="padding-bottom: 10px;">
+                                                <input type="text" style="width: 100%; padding: 5px 10px; border: none; border-bottom: 1px dashed #9a9a9a; outline: none;box-shadow: none;" name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                            </td>
+                                        </tr>
 
                                 @else
 
+                                    @if(isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1))
 
-                                    <tr>
-                                        <td style="padding-bottom: 10px;"  colspan="3"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
-                                            <input type="radio" id="jame"name="survey_question_answer_with_option_{{$question->survey_questions_id}}" value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_profile_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}}>  
-                                            <label style="cursor: pointer;"  for="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}">{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</label>
-                                        </td>
+                                        <tr>
+                                            <td style="padding-bottom: 10px;" width="310px"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</td>
+                                            <td style="padding-bottom: 10px;">:</td>
+                                            <td style="padding-bottom: 10px;" >
+                                                <input type="text" style="width: 100%; padding: 5px 10px; border: none; border-bottom: 1px dashed #9a9a9a; outline: none;box-shadow: none;"  name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                            </td>
+                                        </tr>
 
-                                    </tr>
+                                    @elseif($question->is_others==1)
+
+
+                                        <tr>
+
+                                            <td style="padding-bottom: 10px;"  colspan="3"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+
+                                                <label class="radio-inline">
+
+                                                    <input type="radio" class="green" name="survey_question_answer_with_option_{{$question->survey_questions_id}}" value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_profile_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                    {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                </label><input type="text" name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                            </td>
+                                        </tr>
+
+
+                                    @else
+
+
+                                        <tr>
+                                            <td style="padding-bottom: 10px;"  colspan="3"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                                                <input type="radio" id="jame"name="survey_question_answer_with_option_{{$question->survey_questions_id}}" value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_profile_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}}>  
+                                                <label style="cursor: pointer;"  for="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}">{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</label>
+                                            </td>
+
+                                        </tr>
+
+                                    @endif
 
                                 @endif
 
@@ -165,7 +172,7 @@
                         @foreach($question_set as $key => $question)
 
                             @php
-                                $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_profile_answer_list);
+                                $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_khatib_answer_list);
 
                             @endphp
 
@@ -194,7 +201,7 @@
 
                                         <td style="padding-bottom: 10px;">:</td>
                                         <td style="padding-bottom: 10px;">
-                                            <input type="text" style="width: 100%; padding: 5px 10px; border: none; border-bottom: 1px dashed #9a9a9a; outline: none;box-shadow: none;" name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                            <input type="text" style="width: 100%; padding: 5px 10px; border: none; border-bottom: 1px dashed #9a9a9a; outline: none;box-shadow: none;" name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}">
                                         </td>
                                     </tr>
 
@@ -206,7 +213,7 @@
                                         <td style="padding-bottom: 10px;" width="310px"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</td>
                                         <td style="padding-bottom: 10px;">:</td>
                                         <td style="padding-bottom: 10px;" >
-                                            <input type="text" style="width: 100%; padding: 5px 10px; border: none; border-bottom: 1px dashed #9a9a9a; outline: none;box-shadow: none;"  name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                            <input type="text" style="width: 100%; padding: 5px 10px; border: none; border-bottom: 1px dashed #9a9a9a; outline: none;box-shadow: none;"  name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}">
                                         </td>
                                     </tr>
 
@@ -219,9 +226,9 @@
 
                                             <label class="radio-inline">
 
-                                                <input type="radio" class="green" name="survey_question_answer_with_option_{{$question->survey_questions_id}}" value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_profile_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                <input type="radio" class="green" name="survey_question_answer_with_option_{{$question->survey_questions_id}}" value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_khatib_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
                                                 {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
-                                            </label><input type="text" name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
+                                            </label><input type="text" name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]" value="{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}">
                                         </td>
                                     </tr>
 
@@ -231,7 +238,7 @@
 
                                     <tr>
                                         <td style="padding-bottom: 10px;"  colspan="3"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
-                                            <input type="radio" id="jame"name="survey_question_answer_with_option_{{$question->survey_questions_id}}" value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_profile_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}}>  
+                                            <input type="radio" id="jame"name="survey_question_answer_with_option_{{$question->survey_questions_id}}" value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_khatib_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}}>  
                                             <label style="cursor: pointer;"  for="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}_{{$question->question_option_id}}">{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</label>
                                         </td>
 
