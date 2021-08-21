@@ -46,7 +46,7 @@
 <div class="main-login ">
     <div class="loginMain">
         <div class="loginMainInner">
-            <h1 class="text-center loginTitle">Log in to your account</h1>
+            <!-- <h1 class="text-center loginTitle">Log in to your account</h1> -->
         @yield('login-content')
 
         <!-- end: LOGIN BOX -->

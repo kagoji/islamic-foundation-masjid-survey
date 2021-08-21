@@ -681,3 +681,13 @@
         left: 45px;
     }
 }
+
+
+@media (min-width: 767px) {
+    .table-responsive.scrollY {
+        height: 700px;
+        overflow-y: scroll;
+        width: 100%;
+        overflow-x: hidden;
+    }
+}

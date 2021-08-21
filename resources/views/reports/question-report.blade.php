@@ -158,8 +158,8 @@
                     @endif
                     <span class="alert alert-info pull-right"
                           style="padding: 5px;"><b>Total :{{isset($all_masjid_list)?count($all_masjid_list):0}}</b></span>
-                          
-                    <div class="table-responsive">
+
+                    <div class="table-responsive scrollY">
 
                         <table class="table table-hover table-bordered" style="font-size: 12px !important;">
                             <thead class="thead-dark">

@@ -71,7 +71,7 @@
                     <td style="padding-bottom: 10px;">:</td>
                     <td style="padding-bottom: 10px;">
                         <input type="text"
-                               style="width: 100%; padding: 5px 10px; border: none; border-bottom: 1px dashed #9a9a9a; outline: none;box-shadow: none;"name="masjid_registration_no" value="{{isset($masjid_info->masjid_registration_no)? $masjid_info->masjid_registration_no :''}}">
+                               style="width: 100%; padding: 5px 10px; border: none; border-bottom: 1px dashed #9a9a9a; outline: none;box-shadow: none;"name="masjid_registration_no" value="{{isset($masjid_info->masjid_registration_no)? \App\System::EnglishToBangla(($masjid_info->masjid_registration_no)) :''}}">
                     </td>
                 </tr>
 

@@ -9,7 +9,7 @@
             <!-- end: RESPONSIVE MENU TOGGLER -->
             <!-- start: LOGO -->
             <a class="navbar-brand" href="javascript:void(0)">
-                <span style="color: #fff">Islamic  <img class="clip-lamp" src="{{ asset('assets/images/fav-icon.png')}}"> Foundation</span>
+                <span style="color: #fff">Islamic  <img class="clip-lamp" src="{{ asset('assets/images/icon.png')}}"> Foundation</span>
             </a>
             <!-- end: LOGO -->
         </div>
