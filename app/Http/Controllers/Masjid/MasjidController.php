@@ -128,6 +128,8 @@ class MasjidController extends Controller
             $masjid_profile['masjid_lon'] = $request->majid_longitude;
             $masjid_profile['masjid_status'] = 0;
             $masjid_profile['masjid_image'] = $masjid_image;
+            $masjid_profile['profile_created_by'] = \Auth::user()->id;
+            $masjid_profile['profile_creator_name'] = \Auth::user()->name;
 
             $masjid_profile = MasjidProfile::firstOrCreate(
                 [
@@ -245,10 +247,11 @@ class MasjidController extends Controller
 
 
             #Checking
-            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
+            $masjid_info = MasjidProfile::where('id', $masjid_id)->first();
+            /*$masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
 
             if (!isset($masjid_info->id))
-                throw new \Exception('Invalid Masjid Info');
+                throw new \Exception('Invalid Masjid Info');*/
 
 
             #AllQuestion
@@ -270,10 +273,8 @@ class MasjidController extends Controller
                     $masjid_profile_name = isset($get_all_data[$majid_name]['survey_question_answer']) ? $get_all_data[$majid_name]['survey_question_answer'] : '';
 
                     #MasjidProfileUpdate
-                    if (!empty($masjid_profile_name) && (empty($masjid_info->profile_created_by) || empty($masjid_info->profile_creator_name))) {
+                    if (!empty($masjid_profile_name)) {
                         $update_data['masjid_name'] = $masjid_profile_name;
-                        $update_data['profile_created_by'] = \Auth::user()->id;
-                        $update_data['profile_creator_name'] = \Auth::user()->name;
                         $update_majid_profile = MasjidProfile::where('id', $masjid_info->id)->update($update_data);
                         System::EventLogWrite('Update Masjid Profile By:' . \Auth::user()->id . '|Role:' . \Auth::user()->user_type, json_encode($update_data));
                     }
