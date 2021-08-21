@@ -159,13 +159,14 @@
                 <div class="panel-heading">
                     <i class="fa fa-external-link-square"></i>
                     মসজিদের জরিপ ফর্ম
-                    <div class="panel-tools">
-                        <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
-                        </a>
-                        <a class="btn btn-xs btn-link panel-close" href="#">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
+                    @if(isset($masjid_info) && !empty($masjid_info))
+                        <span style="float: right;">
+                            <a href="{{url($prefix.'/single/masjid/details/pdf/'.base64_encode($masjid_info->id))}}" data-toggle1="tooltip" data-original-title="PDF Download" target="_blank">
+                                <i class="fa fa-print" aria-hidden="true"></i> Print
+                            </a>
+                        </span>
+                    @endif
+
                 </div>
                 <div class="panel-body ">
                     <ul id="myTab" class="nav nav-tabs tab-green">

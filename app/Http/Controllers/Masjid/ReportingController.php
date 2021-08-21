@@ -411,7 +411,7 @@ class ReportingController extends Controller
 
                 return view('reports.option-wise-details', $data);
 
-            }else return redirect(Request()->route()->getPrefix() . '/dashboard')->with('errormessage', $e->getMessage());
+            }else return redirect(Request()->route()->getPrefix() . '/dashboard')->with('errormessage', "Invalid Question ID");
 
 
         }catch (\Exception $e) {
