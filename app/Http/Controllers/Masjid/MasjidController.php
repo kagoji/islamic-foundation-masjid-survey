@@ -361,7 +361,7 @@ class MasjidController extends Controller
                     })
                     ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')
                     ->orderBy('masjid_survey_questions.survey_questions_position','ASC')
-                    ->take(29)
+                    ->take(21)
                     ->get();
             }
 
