@@ -69,7 +69,7 @@
                             <label for="form-field-23">
                                 Districts
                             </label>
-                            <select id="form-field-select-33" class="district_change form-control search-select"
+                            {{--<select id="form-field-select-33" class="district_change form-control search-select"
                                     name="district">
                                 @if(isset($all_districts) && !empty($all_districts) && count($all_districts)>0)
                                     <option value="">ALL</option>
@@ -78,6 +78,18 @@
                                             -{{$district->district_code}}</option>
                                     @endforeach
                                 @endif
+                            </select> --}}
+
+                            <select id="form-field-select-34" class="district_change form-control district_list"
+                                                name="district">
+                                <option value="0">জেলা </option>
+                                @if(isset($all_districts) && !empty($all_districts) && count($all_districts)>0)
+                                    @foreach($all_districts as $key =>$districts)
+                                        <option data-code="{{$districts->district_code}}"  value="{{$districts->id}}">{{$districts->district_bn_name}}
+                                            -{{$districts->district_code}}</option>
+                                    @endforeach
+                                @endif
+
                             </select>
                         </div>
                     </div>
@@ -88,7 +100,7 @@
                                 Upazila
                             </label>
 
-                            <select name="upazila" class="form-control upazila_list">
+                           {{--<select name="upazila" class="form-control upazila_list">
                                 @if(isset($all_upazilas) && !empty($all_upazilas) && count($all_upazilas)>0)
                                     <option value="">Select Upazila</option>
                                     @foreach($all_upazilas as $key =>$upazila)
@@ -99,6 +111,11 @@
                                     <option value="">No Data selected</option>
                                 @endif
 
+                            </select>--}}
+
+                            <select id="form-field-select-35" class="upazila_change form-control  upazila_list"
+                                                name="upazila">
+                                <option value="0">উপজেলা </option>
                             </select>
 
 
@@ -264,12 +281,49 @@
                 e.preventDefault();
                 var optionSelected = $(this).find("option:selected");
                 var district_id = optionSelected.val();
+                var district_code = optionSelected.data('code');
+
+                console.log('Dis ID '+district_id);
+                console.log('Dis CODE'+district_code);
                 if (district_id != "0") {
                     $.ajax({
                         type: 'GET',
-                        url: site_url + site_prefix + '/get-upazila/district-' + district_id,
+                        url: site_url + site_prefix + '/get-upazila/by-district-'+district_id,
                     }).done(function (response) {
+
+                        let str = district_code;
+                        var digits = str.split("");
+                        $('#digit-3').val(digits[0]);
+                        $('#digit-4').val(digits[1]);
+
                         $('.upazila_list').html(response)
+                    }).fail(function (response) {
+
+                    })
+                }
+            });
+
+            /*GetUnion by Upazila*/
+            $('.upazila_change').on('change', function (e) {
+                e.preventDefault();
+                var optionSelected = $(this).find("option:selected");
+                var upazila_id = optionSelected.val();
+                var upazila_code = optionSelected.data('code');
+
+                console.log('Upz ID '+upazila_id);
+                console.log('Upz CODE'+upazila_code);
+                if (upazila_id != "0") {
+                    $.ajax({
+                        type: 'GET',
+                        url: site_url + site_prefix + '/get-union/by-upazila-'+upazila_id,
+                    }).done(function (response) {
+
+                        let str = upazila_code;
+                        var digits = str.split("");
+                        $('#digit-5').val(digits[0]);
+                        $('#digit-6').val(digits[1]);
+
+                        $('.union_list').html(response)
                     }).fail(function (response) {
 
                     })
