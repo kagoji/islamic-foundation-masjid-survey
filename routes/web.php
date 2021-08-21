@@ -224,9 +224,14 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
         #DownLoadExcel
         Route::get('/masjid-reports/list/excel-download', array('as' => 'Excel Masjid Report', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidRegistrationListExcelExport'));
 
-        
+
+        #Report
+        Route::get('/masjid/question/survey-reports', array('as' => 'MasjidQuestionSurveyReports', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidQuestionReportPage'));
+
+        #Mosjij Details
         Route::get('/single/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Single Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetails'));
 
+        #Mosjij Details PDF
         Route::get('/single/masjid/details/pdf/{encrypt_masjid_id}', array('as' => 'Single Masjid Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetailsPDF'));
 
         #QuestionAnswerExcelReport
