@@ -155,6 +155,8 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
 
         Route::get('/single/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Single Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetails'));
 
+        Route::get('/single/masjid/details/pdf/{encrypt_masjid_id}', array('as' => 'Single Masjid Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetailsPDF'));
+
         Route::get('/single/masjid/search/details', array('as' => 'Single Masjid Search Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidSearchDetails'));
 
         Route::get('/single/masjid/staff/details', array('as' => 'Single Masjid Staff Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidStaffDetails'));
@@ -166,7 +168,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::get('/single/masjid/muazzin/details', array('as' => 'Single Masjid Muazzin Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidMuazzinDetails'));
 
 
+        Route::get('/single/masjid/imam/details/pdf', array('as' => 'Single Masjid Imam Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidImamDetailsPDF'));
 
+        Route::get('/single/masjid/khatib/details/pdf', array('as' => 'Single Masjid Khatib Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidKhatibDetailsPDF'));
+
+        Route::get('/single/masjid/muazzin/details/pdf', array('as' => 'Single Masjid Muazzin Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidMuazzinDetailsPDF'));
 
 
     });
@@ -218,6 +224,16 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
         #DownLoadExcel
         Route::get('/masjid-reports/list/excel-download', array('as' => 'Excel Masjid Report', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidRegistrationListExcelExport'));
 
+
+        #Report
+        Route::get('/masjid/question/survey-reports', array('as' => 'MasjidQuestionSurveyReports', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidQuestionReportPage'));
+
+        #Mosjij Details
+        Route::get('/single/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Single Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetails'));
+
+        #Mosjij Details PDF
+        Route::get('/single/masjid/details/pdf/{encrypt_masjid_id}', array('as' => 'Single Masjid Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetailsPDF'));
+
         #QuestionAnswerExcelReport
         Route::get('/masjid-question-answer-reports/list/excel-download', array('as' => 'Excel Masjid Question Answer Report', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidQuestionAnswerExcelExport'));
 
@@ -256,6 +272,7 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
         Route::get('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'Masjid Survey Questions', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidSurveyQuestionPage'));
         Route::post('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'Masjid Survey Questions', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidSurveyQuestionSubmit'));
         Route::post('/masjid/survey/image-upload/{encrypt_masjid_id}', array('as' => 'Masjid Survey Image', 'task' => 'create', 'uses' => 'Masjid\MasjidController@majidProfileImageUpload'));
+        Route::post('/masjid/provider/info/save/{encrypt_masjid_id}', array('as' => 'Masjid Provider Info', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidProviderInfoSubmit'));
 
         #MajidList
         Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@surveyorMasjidRegistrationList'));

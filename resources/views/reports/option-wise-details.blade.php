@@ -69,7 +69,7 @@
                                     <td>{{ isset($masjid->masjid_district_name)?$masjid->masjid_district_name:'' }}</td>
                                     <td>{{ isset($masjid->masjid_upazila_name)?$masjid->masjid_upazila_name:'' }}</td>
                                     <td>
-                                    	<a class="btn btn-success" href="{{url($prefix.'/single/masjid/details/information/'.base64_encode($masjid->answer_masjid_profile_id))}}" target="_blank"> <i class="clip-file-check"></i> View Details</a>
+                                    	<a class="btn btn-success" href="{{url($prefix.'/single/masjid/details/pdf/'.base64_encode($masjid->answer_masjid_profile_id))}}" target="_blank"> <i class="clip-file-check"></i> View Details</a>
                                     </td>
                                 </tr>
                             @endforeach

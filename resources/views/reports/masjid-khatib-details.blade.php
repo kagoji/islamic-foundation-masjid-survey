@@ -135,13 +135,13 @@
                         <i class="fa fa-external-link-square"></i>
                         মসজিদের খতিব সম্পর্কিত তথ্য
 
-                        <!-- @if(isset($masjid_info) && !empty($masjid_info))
+                        @if(isset($masjid_info) && !empty($masjid_info))
                             <span style="float: right;">
-                                <a href="{{url($prefix.'/')}}" data-toggle1="tooltip" data-original-title="Excel Download">
-                                    <i class="clip-file-excel" ria-hidden="true"></i> Excel
+                                <a href="{{url($prefix.'/single/masjid/khatib/details/pdf?user_nid='.$_GET['user_nid'].'&user_mobile='.$_GET['user_mobile'])}}" data-toggle1="tooltip" data-original-title="PDF Download" target="_blank">
+                                    <i class="fa fa-print" aria-hidden="true"></i> Print
                                 </a>
                             </span>
-                        @endif -->
+                        @endif
 
                     </div>
                     <div class="panel-body ">
