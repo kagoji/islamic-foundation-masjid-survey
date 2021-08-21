@@ -16,6 +16,13 @@
                 width: 100%;
                 margin: 0 auto;
             }
+            
+            @media print {
+                @page {
+                    /*margin-top: 0;*/
+                    margin-bottom: 0;
+                }
+            }
         </style>
 
         <div class="mainBody">
