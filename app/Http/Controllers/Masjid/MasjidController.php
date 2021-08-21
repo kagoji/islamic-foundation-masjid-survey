@@ -77,7 +77,7 @@ class MasjidController extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
 
-            //print_r($request->all());
+
 
             $getPrefix = Request()->route()->getPrefix();
             $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
@@ -126,7 +126,6 @@ class MasjidController extends Controller
             $masjid_profile['masjid_union_name'] = $union_info->unions_bn_name;
             $masjid_profile['masjid_lat'] = $request->majid_latitude;
             $masjid_profile['masjid_lon'] = $request->majid_longitude;
-            $masjid_profile['masjid_status'] = 0;
             $masjid_profile['masjid_image'] = $masjid_image;
             $masjid_profile['profile_created_by'] = \Auth::user()->id;
             $masjid_profile['profile_creator_name'] = \Auth::user()->name;
@@ -162,10 +161,10 @@ class MasjidController extends Controller
             $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
 
             #Checking
-            $masjid_info = MasjidProfile::where('id', $masjid_id)->first();
-            /*$masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
+            //$masjid_info = MasjidProfile::where('id', $masjid_id)->first();
+            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
             if (!isset($masjid_info->id))
-                throw new \Exception('Invalid Masjid Info');*/
+                throw new \Exception('Invalid Masjid Info');
 
             if (\Auth::user()->user_type == 'admin-staff')
                 throw new \Exception('You are not authorized');
@@ -247,11 +246,11 @@ class MasjidController extends Controller
 
 
             #Checking
-            $masjid_info = MasjidProfile::where('id', $masjid_id)->first();
-            /*$masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
+            //$masjid_info = MasjidProfile::where('id', $masjid_id)->first();
+            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
 
             if (!isset($masjid_info->id))
-                throw new \Exception('Invalid Masjid Info');*/
+                throw new \Exception('Invalid Masjid Info');
 
 
             #AllQuestion
@@ -693,7 +692,7 @@ class MasjidController extends Controller
     {
 
         try {
-            $list_option = "<option value='0'>জেলা কোড</option>";
+            $list_option = "<option value='0'>জেলা </option>";
             $districts_list = District::where('division_id',$division_id)->orderBy('district_code','asc')->get();
 
             if(count($districts_list)>0){
@@ -722,7 +721,7 @@ class MasjidController extends Controller
     {
 
         try {
-            $list_option = "<option value='0'>উপজেলা কোড</option>";
+            $list_option = "<option value='0'>উপজেলা </option>";
             $upazilas_list = Upazila::where('district_id',$district_id)->orderBy('upazila_code','asc')->get();
 
             if(count($upazilas_list)>0){
@@ -751,7 +750,7 @@ class MasjidController extends Controller
     {
 
         try {
-            $list_option = "<option value='0'>ইউনিয়ন কোড</option>";
+            $list_option = "<option value='0'>ইউনিয়ন </option>";
             $union_list = Union::where('upazilla_id',$upazila_id)->orderBy('unions_code','asc')->get();
 
             if(count($union_list)>0){

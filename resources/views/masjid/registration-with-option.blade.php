@@ -109,7 +109,7 @@
                                                         <select id="form-field-select-33" class="division_change form-control search-select"
                                                         name="division">
                                                             @if(isset($all_divisions) && !empty($all_divisions) && count($all_divisions)>0)
-                                                                <option value="0">বিভাগ কোড</option>
+                                                                <option value="0">বিভাগ </option>
                                                                 @foreach($all_divisions as $key =>$divisions)
                                                                     <option data-code="{{$divisions->division_code}}"  value="{{$divisions->id}}">{{$divisions->division_bn_name}}
                                                                         -{{$divisions->division_code}}</option>
@@ -120,20 +120,20 @@
                                                     <th colspan="2">
                                                         <select id="form-field-select-34" class="district_change form-control district_list"
                                                         name="district">
-                                                            <option value="0">জেলা কোড</option>
+                                                            <option value="0">জেলা </option>
 
                                                         </select>
                                                     </th>
                                                     <th colspan="2">
                                                         <select id="form-field-select-35" class="upazila_change form-control  upazila_list"
                                                         name="upazila">
-                                                            <option value="0">উপজেলা কোড</option>
+                                                            <option value="0">উপজেলা </option>
                                                         </select>
                                                     </th>
                                                     <th colspan="2">
                                                         <select id="form-field-select-36" class="union_change form-control union_list"
                                                         name="union">
-                                                            <option value="0">ইউনিয়ন কোড</option>
+                                                            <option value="0">ইউনিয়ন </option>
                                                         </select>
                                                     </th>
                                                 </tr>
