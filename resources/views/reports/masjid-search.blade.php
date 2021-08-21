@@ -112,18 +112,7 @@
                             </div>
 
                         </form>
-                        @if(isset($all_masjid_list)&& count($all_masjid_list)>0)
-                            @php
-                                $response_data = \Request::getQueryString();
-                            @endphp
-                            <div class="col-md-2" style="margin-top:22px;">
-                                <a href="{{url($prefix.'/masjid-reports/list/excel-download?'.$response_data)}}"
-                                   class="btn btn-green tooltips" data-toggle1="tooltip" title=""
-                                   style="margin-left:10px;" data-original-title="Excel Download"><i class="clip-file-excel"
-                                                                                                     aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        @endif
+
                     </div>
 
                 </div>
@@ -136,13 +125,13 @@
                         <i class="fa fa-external-link-square"></i>
                         মসজিদের জরিপ ফর্ম
 
-                        <!-- @if(isset($masjid_info) && !empty($masjid_info))
+                        @if(isset($masjid_info) && !empty($masjid_info))
                             <span style="float: right;">
-                                <a href="{{url($prefix.'/')}}" data-toggle1="tooltip" data-original-title="Excel Download">
-                                    <i class="clip-file-excel" ria-hidden="true"></i> Excel
+                                <a href="{{url($prefix.'/single/masjid/details/pdf/'.base64_encode($masjid_info->id))}}" target="_blank">
+                                    <i class="fa fa-print" aria-hidden="true"></i> Print
                                 </a>
                             </span>
-                        @endif -->
+                        @endif
 
                     </div>
                     <div class="panel-body ">

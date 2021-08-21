@@ -224,8 +224,23 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
         #DownLoadExcel
         Route::get('/masjid-reports/list/excel-download', array('as' => 'Excel Masjid Report', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidRegistrationListExcelExport'));
 
+
+        #Report
+        Route::get('/masjid/question/survey-reports', array('as' => 'MasjidQuestionSurveyReports', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidQuestionReportPage'));
+
+        #Mosjij Details
+        Route::get('/single/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Single Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetails'));
+
+        #Mosjij Details PDF
+        Route::get('/single/masjid/details/pdf/{encrypt_masjid_id}', array('as' => 'Single Masjid Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetailsPDF'));
+
         #QuestionAnswerExcelReport
         Route::get('/masjid-question-answer-reports/list/excel-download', array('as' => 'Excel Masjid Question Answer Report', 'task' => 'view', 'uses' => 'Masjid\ReportingController@masjidQuestionAnswerExcelExport'));
+
+         #AjaxUpazilaList
+         Route::get('/get-district/by-division-{division_id}', array('as' => 'Get District List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getDistrictListByDivison'));
+         Route::get('/get-upazila/by-district-{district_id}', array('as' => 'Get Upazila List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getUpazilaListByDistrict'));
+         Route::get('/get-union/by-upazila-{upazila_id}', array('as' => 'Get Union List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getUnionListByUpazila'));
 
 
     });
@@ -257,12 +272,18 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
         Route::get('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'Masjid Survey Questions', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidSurveyQuestionPage'));
         Route::post('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'Masjid Survey Questions', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidSurveyQuestionSubmit'));
         Route::post('/masjid/survey/image-upload/{encrypt_masjid_id}', array('as' => 'Masjid Survey Image', 'task' => 'create', 'uses' => 'Masjid\MasjidController@majidProfileImageUpload'));
+        Route::post('/masjid/provider/info/save/{encrypt_masjid_id}', array('as' => 'Masjid Provider Info', 'task' => 'create', 'uses' => 'Masjid\MasjidController@masjidProviderInfoSubmit'));
 
         #MajidList
         Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@surveyorMasjidRegistrationList'));
 
         #Masjid Detail
         Route::get('/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidInformationDetails'));
+
+         #AjaxUpazilaList
+         Route::get('/get-district/by-division-{division_id}', array('as' => 'Get District List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getDistrictListByDivison'));
+         Route::get('/get-upazila/by-district-{district_id}', array('as' => 'Get Upazila List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getUpazilaListByDistrict'));
+         Route::get('/get-union/by-upazila-{upazila_id}', array('as' => 'Get Union List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getUnionListByUpazila'));
 
     });
 //});

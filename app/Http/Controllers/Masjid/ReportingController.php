@@ -172,7 +172,7 @@ class ReportingController extends Controller
                 $all_masjid_list = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_question_id',$_REQUEST['search_question_id'])
                     ->join('masjid_profiles','masjid_survey_question_answers.answer_masjid_profile_id','=','masjid_profiles.id')
                     ->select('masjid_profiles.*','masjid_survey_question_answers.*')
-                    ->get(10);
+                    ->get();
 
                 $data['all_masjid_list'] = $all_masjid_list;
 
@@ -181,8 +181,49 @@ class ReportingController extends Controller
 
             }else return redirect(Request()->route()->getPrefix() . '/masjid/question/survey-reports')->with('errormessage', 'No data available');
 
+            /*$all_masjid_list = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_question_id',1)
+                    ->join('masjid_profiles','masjid_survey_question_answers.answer_masjid_profile_id','=','masjid_profiles.id')
+                    ->select('masjid_profiles.*','masjid_survey_question_answers.*')
+                    ->get()->toArray();
+
+            $all_masjid_list_2 = MasjidSurveyQuestionAnswer::where('masjid_survey_question_answers.answer_question_id',4)
+                    ->join('masjid_profiles','masjid_survey_question_answers.answer_masjid_profile_id','=','masjid_profiles.id')
+                    ->select('masjid_profiles.*','masjid_survey_question_answers.*')
+                    ->get()->toArray();
+
+            $all_data = [];
+            foreach($all_masjid_list as $key => $list){
+
+                foreach($list as $node => $option){
+
+                    echo "@@@@$key@@@@@@$node@@@@@@@@@@@@ $option<br>";
+
+                    if($node=='answer_question_title'){
+                        $all_data[$key][$option]=$option;
+                    }else $all_data[$key][$node]=$option;
+
+                }
+            }
+
+            $all_data = array_keys($all_masjid_list);
+
+
+
+            echo "<pre>";
+            print_r($all_masjid_list);
+            echo "@@@@@@@@@@@@@@@@@@@@@@<br>";
+            print_r($all_data);
+            echo "#########################<br>";
+            print_r($all_masjid_list_2);
+            echo "</pre>";*/
+
+
+
+
+
         }catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            //echo $message;
             System::ErrorLogWrite($message);
             return redirect(Request()->route()->getPrefix() . '/masjid/question/survey-reports')->with('errormessage', $e->getMessage());
         }

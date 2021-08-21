@@ -128,6 +128,8 @@ class MasjidController extends Controller
             $masjid_profile['masjid_lon'] = $request->majid_longitude;
             $masjid_profile['masjid_status'] = 0;
             $masjid_profile['masjid_image'] = $masjid_image;
+            $masjid_profile['profile_created_by'] = \Auth::user()->id;
+            $masjid_profile['profile_creator_name'] = \Auth::user()->name;
 
             $masjid_profile = MasjidProfile::firstOrCreate(
                 [
@@ -245,10 +247,11 @@ class MasjidController extends Controller
 
 
             #Checking
-            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
+            $masjid_info = MasjidProfile::where('id', $masjid_id)->first();
+            /*$masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
 
             if (!isset($masjid_info->id))
-                throw new \Exception('Invalid Masjid Info');
+                throw new \Exception('Invalid Masjid Info');*/
 
 
             #AllQuestion
@@ -270,10 +273,8 @@ class MasjidController extends Controller
                     $masjid_profile_name = isset($get_all_data[$majid_name]['survey_question_answer']) ? $get_all_data[$majid_name]['survey_question_answer'] : '';
 
                     #MasjidProfileUpdate
-                    if (!empty($masjid_profile_name) && (empty($masjid_info->profile_created_by) || empty($masjid_info->profile_creator_name))) {
+                    if (!empty($masjid_profile_name)) {
                         $update_data['masjid_name'] = $masjid_profile_name;
-                        $update_data['profile_created_by'] = \Auth::user()->id;
-                        $update_data['profile_creator_name'] = \Auth::user()->name;
                         $update_majid_profile = MasjidProfile::where('id', $masjid_info->id)->update($update_data);
                         System::EventLogWrite('Update Masjid Profile By:' . \Auth::user()->id . '|Role:' . \Auth::user()->user_type, json_encode($update_data));
                     }
@@ -340,21 +341,28 @@ class MasjidController extends Controller
             if (isset($_REQUEST['search_question_id']) && !empty($_REQUEST['search_question_id'])) {
                 $all_question = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type', 'option')
                     ->where('masjid_survey_questions.id', $_REQUEST['search_question_id'])
+                    ->where('masjid_survey_questions.masjid_survey_questions_status', 1)
                     ->join('masjid_survey_question_options', 'masjid_survey_questions.id', '=', 'masjid_survey_question_options.survey_questions_id')
                     ->where(function ($query) {
                         $query->where('masjid_survey_question_options.option_value_type', '=', 'radio');
                         $query->orWhere('masjid_survey_question_options.is_others', 1);
                     })
-                    ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')->get();
+                    ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')
+                    ->orderBy('masjid_survey_questions.survey_questions_position','ASC')
+                    ->get();
 
             } else {
                 $all_question = MasjidSurveyQuestion::where('masjid_survey_questions.survey_questions_option_type', 'option')
+                    ->where('masjid_survey_questions.masjid_survey_questions_status', 1)
                     ->join('masjid_survey_question_options', 'masjid_survey_questions.id', '=', 'masjid_survey_question_options.survey_questions_id')
                     ->where(function ($query) {
                         $query->where('masjid_survey_question_options.option_value_type', '=', 'radio');
                         $query->orWhere('masjid_survey_question_options.is_others', 1);
                     })
-                    ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')->get();
+                    ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')
+                    ->orderBy('masjid_survey_questions.survey_questions_position','ASC')
+                    ->take(21)
+                    ->get();
             }
 
 
@@ -369,6 +377,7 @@ class MasjidController extends Controller
                     $query->where('masjid_survey_question_options.option_value_type', '=', 'radio');
                     $query->orWhere('masjid_survey_question_options.is_others', 1);
                 })
+                ->where('masjid_survey_questions.masjid_survey_questions_status', 1)
                 ->groupBy('masjid_survey_questions.id')
                 ->select('masjid_survey_questions.*')->get();
 
