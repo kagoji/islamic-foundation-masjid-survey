@@ -25,7 +25,7 @@
             </a>
         </li>
 
-        <li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
+        <li class="{{isset($page_title) && ($page_title=='MasjidQuestionSurveyReports') ? 'active' : ''}} ">
             <a href="{{url($prefix.'/masjid/question/survey-reports')}}"><i class="clip-stats"></i>
                 <span class="title"> Survey Reports </span>
                 <span class="selected"></span>
@@ -126,7 +126,7 @@
             </a>
         </li>
 
-        <li class="{{isset($page_title) && ($page_title=='MasjidSurveyReports') ? 'active' : ''}} ">
+        <li class="{{isset($page_title) && ($page_title=='MasjidQuestionSurveyReports') ? 'active' : ''}} ">
             <a href="{{url($prefix.'/masjid/question/survey-reports')}}"><i class="clip-stats"></i>
                 <span class="title"> Survey Reports </span>
                 <span class="selected"></span>
