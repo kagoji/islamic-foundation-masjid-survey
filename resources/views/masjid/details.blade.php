@@ -75,15 +75,7 @@
         <div class="col-md-6">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <i class="fa fa-external-link-square"></i>
                     মসজিদের রেজিস্ট্রেশন নম্বরঃ
-                    <div class="panel-tools">
-                        <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
-                        </a>
-                        <a class="btn btn-xs btn-link panel-close" href="#">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
                 </div>
                 <div class="panel-body registration_number">
 
@@ -122,15 +114,7 @@
         <div class="col-md-6">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <i class="fa fa-external-link-square"></i>
                     মসজিদের ছবিঃ
-                    <div class="panel-tools">
-                        <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
-                        </a>
-                        <a class="btn btn-xs btn-link panel-close" href="#">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
                 </div>
 
                     <div class="panel-body ">
@@ -157,7 +141,6 @@
         <div class="col-md-10">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <i class="fa fa-external-link-square"></i>
                     মসজিদের জরিপ ফর্ম
                     @if(isset($masjid_info) && !empty($masjid_info))
                         <span style="float: right;">
