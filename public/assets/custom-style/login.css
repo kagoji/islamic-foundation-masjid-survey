@@ -1,0 +1,103 @@
+body.loginPageBody {
+    background-color: #fff !important;
+}
+
+body.loginPageBody .main-login {
+    margin-top: 0;
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+}
+
+.loginBody {
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0px 0px 70px 0px rgba(0, 0, 0, 0.30);
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 0;
+    margin: 30px;
+}
+
+body.loginPageBody .loginContent .box-login, body.loginPageBody .loginContent .box-forgot, body.loginPageBody .loginContent .box-register {
+    padding: 30px;
+}
+
+body.loginPageBody .loginContent .loginData {
+    /*padding-top: 0;*/
+}
+
+.loginMainInner .loginTitle {
+    font-size: 44px;
+    margin-bottom: 30px;
+    color: #333;
+    margin-bottom: 60px;
+}
+
+.loginMainInner {
+    margin-top: -100px;
+}
+
+.loginContent .form-login .input-icon > input {
+    padding-left: 80px;
+    height: 50px;
+    border-radius: 8px !important;
+}
+
+
+.loginContent .input-icon > [class*="fa-"],
+.loginContent .input-icon > [class*="clip-"] {
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #107842;
+    /*background: #107842;*/
+    left: 0;
+    font-size: 22px;
+    border-right: 1px solid #107842;
+}
+
+/*.loginContent .input-icon > [class*="fa-"]:after {*/
+/*    width: 0;*/
+/*    height: 0;*/
+/*    content: "";*/
+/*    border-top: 35px solid #523e3e00;*/
+/*    border-bottom: 35px solid #523e3e00;*/
+/*    border-left: 25px solid #107842;*/
+/*    right: -20px;*/
+/*    position: absolute;*/
+/*}*/
+
+.loginContent .help-block {
+    position: absolute;
+}
+
+.loginContent .form-group:nth-child(1) {
+    margin-bottom: 30px;
+}
+body.loginPageBody .loginContent a.forgot {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+body.loginPageBody .btn-success {
+    background-color: #107842;
+    border-color: #107842;
+    padding: 10px 25px;
+    font-size: 16px;
+    border-radius: 10px !important;
+}
+body.loginPageBody .btn-success  i {
+    margin-left: 10px;
+}
+body.loginPageBody  .copyright span {
+    font-size: 14px;
+    color: #333 !important;
+}
+body.loginPageBody  .copyright a {
+    font-size: 14px;
+    margin-left: 10px;
+}

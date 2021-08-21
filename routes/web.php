@@ -155,6 +155,8 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
 
         Route::get('/single/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Single Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetails'));
 
+        Route::get('/single/masjid/details/pdf/{encrypt_masjid_id}', array('as' => 'Single Masjid Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetailsPDF'));
+
         Route::get('/single/masjid/search/details', array('as' => 'Single Masjid Search Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidSearchDetails'));
 
         Route::get('/single/masjid/staff/details', array('as' => 'Single Masjid Staff Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidStaffDetails'));
@@ -166,7 +168,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::get('/single/masjid/muazzin/details', array('as' => 'Single Masjid Muazzin Details', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidMuazzinDetails'));
 
 
+        Route::get('/single/masjid/imam/details/pdf', array('as' => 'Single Masjid Imam Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidImamDetailsPDF'));
 
+        Route::get('/single/masjid/khatib/details/pdf', array('as' => 'Single Masjid Khatib Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidKhatibDetailsPDF'));
+
+        Route::get('/single/masjid/muazzin/details/pdf', array('as' => 'Single Masjid Muazzin Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidMuazzinDetailsPDF'));
 
 
     });

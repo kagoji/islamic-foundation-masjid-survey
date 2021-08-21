@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<!--[if IE 8]><html class="ie8 no-js" lang="en"><![endif]-->
-<!--[if IE 9]><html class="ie9 no-js" lang="en"><![endif]-->
+<!--[if IE 8]>
+<html class="ie8 no-js" lang="en"><![endif]-->
+<!--[if IE 9]>
+<html class="ie9 no-js" lang="en"><![endif]-->
 <!--[if !IE]><!-->
 <html lang="en" class="no-js">
 <!--<![endif]-->
@@ -8,13 +10,15 @@
 <head>
     <title>Login | Islamic Foundation</title>
     <!-- start: META -->
-    <meta charset="utf-8" />
-    <!--[if IE]><meta http-equiv='X-UA-Compatible' content="IE=edge,IE=9,IE=8,chrome=1" /><![endif]-->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0">
+    <meta charset="utf-8"/>
+    <!--[if IE]>
+    <meta http-equiv='X-UA-Compatible' content="IE=edge,IE=9,IE=8,chrome=1"/><![endif]-->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <meta content="" name="description" />
-    <meta content="" name="author" />
+    <meta content="" name="description"/>
+    <meta content="" name="author"/>
     <!-- end: META -->
     <!-- start: MAIN CSS -->
     <link rel="stylesheet" href="{{ asset('assets/plugins/bootstrap/css/bootstrap.min.css') }}">
@@ -27,7 +31,8 @@
     <link rel="stylesheet" href="{{ asset('assets/plugins/perfect-scrollbar/src/perfect-scrollbar.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/theme_navy.css') }}" type="text/css" id="skin_color">
     <link rel="stylesheet" href="{{ asset('assets/css/print.css') }}" type="text/css" media="print"/>
-    <!--[if IE 7]>
+    <link rel="stylesheet" href="{{ asset('assets/custom-style/login.css') }}"/>
+<!--[if IE 7]>
     <link rel="stylesheet" href="{{ asset('assets/plugins/font-awesome/css/font-awesome-ie7.min.css') }}">
     <![endif]-->
     <!-- end: MAIN CSS -->
@@ -37,26 +42,28 @@
 </head>
 <!-- end: HEAD -->
 <!-- start: BODY -->
-<body class="login example1">
-<div class="main-login col-md-4 col-md-offset-4 col-sm-6 col-sm-offset-3">
-    <div class="logo" style="color: #fff">
-        Islamic  <img class="clip-lamp" src="{{ asset('assets/images/fav-icon.png')}}"> Foundation
+<body class="login example1 loginPageBody">
+<div class="main-login ">
+    <div class="loginMain">
+        <div class="loginMainInner">
+            <h1 class="text-center loginTitle">Log in to your account</h1>
+        @yield('login-content')
+
+        <!-- end: LOGIN BOX -->
+            <!-- start: FORGOT BOX -->
+
+            <!-- end: FORGOT BOX -->
+            <!-- start: REGISTER BOX -->
+            <!-- end: REGISTER BOX -->
+            <!-- start: COPYRIGHT -->
+            <div class="copyright">
+                <span style="color: #fff">&copy; Copyright {{date('Y')}} by Islamic Foundation.Powered by</span> <a
+                    href="http://live-technologies.net/" target="_blank">Live Technologies Ltd.</a>
+            </div>
+            <!-- end: COPYRIGHT -->
+        </div>
     </div>
-    <!-- start: LOGIN BOX -->
 
-    @yield('login-content')
-
-    <!-- end: LOGIN BOX -->
-    <!-- start: FORGOT BOX -->
-
-    <!-- end: FORGOT BOX -->
-    <!-- start: REGISTER BOX -->
-    <!-- end: REGISTER BOX -->
-    <!-- start: COPYRIGHT -->
-    <div class="copyright">
-        <span style="color: #fff">&copy; Copyright {{date('Y')}} by Islamic Foundation.Powered by</span> <a href="http://live-technologies.net/" target="_blank">Live Technologies Ltd.</a>
-    </div>
-    <!-- end: COPYRIGHT -->
 </div>
 <!-- start: MAIN JAVASCRIPTS -->
 <!--[if lt IE 9]>
@@ -84,7 +91,7 @@
 <script src="{{ asset('assets/js/login.js') }}"></script>
 <!-- end: JAVASCRIPTS REQUIRED FOR THIS PAGE ONLY -->
 <script>
-    jQuery(document).ready(function() {
+    jQuery(document).ready(function () {
         Main.init();
         Login.init();
     });
