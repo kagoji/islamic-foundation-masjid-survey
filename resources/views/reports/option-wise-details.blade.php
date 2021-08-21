@@ -34,7 +34,6 @@
 
 
                 <div class="panel-heading">
-                    <i class="fa fa-external-link-square"></i>
             		{{isset($question_info->survey_questions_option)? $question_info->survey_questions_option : 'Invalid Info'}}
 
 	            	@if(isset($all_masjid_list)&& count($all_masjid_list)>0)

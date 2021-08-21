@@ -76,7 +76,6 @@
         <div class="col-md-10">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <i class="fa fa-external-link-square"></i>
                     মসজিদের জরিপ ফর্ম
 
                     @if(isset($masjid_info) && !empty($masjid_info))

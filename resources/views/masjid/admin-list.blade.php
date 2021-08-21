@@ -32,17 +32,7 @@
 
     <div class="panel panel-default">
         <div class="panel-heading">
-            <i class="clip-users-2"></i>
             Masjid Search
-            <div class="panel-tools">
-                <a class="btn btn-xs btn-link panel-collapse collapses" data-toggle="tooltip" data-placement="top"
-                   title="Show / Hide" href="#">
-                </a>
-                <a class="btn btn-xs btn-link panel-close red-tooltip" data-toggle="tooltip" data-placement="top"
-                   title="Close" href="#">
-                    <i class="fa fa-times"></i>
-                </a>
-            </div>
         </div>
         <div class="panel-body">
             <div class="row">
@@ -150,15 +140,7 @@
         <div class="col-md-12">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <i class="fa fa-external-link-square"></i>
                     Masjid List
-                    <div class="panel-tools">
-                        <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
-                        </a>
-                        <a class="btn btn-xs btn-link panel-close" href="#">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
                 </div>
                 <div class="panel-body">
                     <span class="alert alert-info pull-right"
