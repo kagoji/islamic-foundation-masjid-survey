@@ -237,7 +237,7 @@
                         url: site_url + site_prefix + '/get-district/by-division-'+division_id,
                     }).done(function (response) {
 
-                        let str = division_code;
+                        let str = division_code.toString();
                         var digits = str.split("");
                         $('#digit-1').val(digits[0]);
                         $('#digit-2').val(digits[1]);
@@ -264,7 +264,7 @@
                         url: site_url + site_prefix + '/get-upazila/by-district-'+district_id,
                     }).done(function (response) {
 
-                        let str = district_code;
+                        let str = district_code.toString();
                         var digits = str.split("");
                         $('#digit-3').val(digits[0]);
                         $('#digit-4').val(digits[1]);
@@ -291,7 +291,7 @@
                         url: site_url + site_prefix + '/get-union/by-upazila-'+upazila_id,
                     }).done(function (response) {
 
-                        let str = upazila_code;
+                        let str = upazila_code.toString();
                         var digits = str.split("");
                         $('#digit-5').val(digits[0]);
                         $('#digit-6').val(digits[1]);
@@ -314,7 +314,7 @@
                 console.log('Uni CODE'+union_code);
                 if (union_id != "0") {
 
-                    let str = union_code;
+                    let str = union_code.toString();
                     var digits = str.split("");
                     $('#digit-7').val(digits[0]);
                     $('#digit-8').val(digits[1]);

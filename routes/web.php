@@ -285,6 +285,9 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
          Route::get('/get-upazila/by-district-{district_id}', array('as' => 'Get Upazila List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getUpazilaListByDistrict'));
          Route::get('/get-union/by-upazila-{upazila_id}', array('as' => 'Get Union List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getUnionListByUpazila'));
 
+        #Mosjij Details PDF
+        Route::get('/single/masjid/details/pdf/{encrypt_masjid_id}', array('as' => 'Single Masjid Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetailsPDF'));
+
     });
 //});
 

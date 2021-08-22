@@ -87,11 +87,13 @@
                         <span class="title"> Active User </span>
                     </a>
                 </li>
+               {{--
                 <li>
                     <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=assign_permission')}}">
                         <span class="title"> Assign Permission </span>
                     </a>
                 </li>
+                --}}
 
             </ul>
         </li>
@@ -154,11 +156,7 @@
                         <span class="title"> Active User </span>
                     </a>
                 </li>
-                <li>
-                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=assign_permission')}}">
-                        <span class="title"> Assign Permission </span>
-                    </a>
-                </li>
+
 
             </ul>
         </li>
