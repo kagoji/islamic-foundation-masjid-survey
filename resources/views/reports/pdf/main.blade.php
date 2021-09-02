@@ -549,8 +549,7 @@
 
                 @endif
 
-                <br>
-                <br>
+
                  <tr>
                     <td style="padding-bottom: 10px;" colspan="3">
                         <center><h2>মসজিদ পরিচালনা কমিটি সম্পর্কিত তথ্য</h2></center>
@@ -648,8 +647,7 @@
                 @endif
 
             </table>
-            <br>
-            <br>
+
 
             <table width="100%">
                 <tr>
@@ -677,9 +675,6 @@
                 </tr>
             </table>
 
-            <br>
-            <br>
-            <br>
         </div>
 
     </body>
