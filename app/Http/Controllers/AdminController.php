@@ -343,6 +343,7 @@ class AdminController extends Controller
                         'name' => ucwords($request->input('name')),
                         'name_slug' => $name_slug,
                         'email' => $request->input('email'),
+                        'user_nid' => $request->input('user_nid'),
                         'password' => bcrypt($request->input('password')),
                         'user_profile_image' => $user_profile_image,
                         'mobile_number' => $request->input('mobile_number'),
@@ -353,6 +354,7 @@ class AdminController extends Controller
                         'created_at' => $now,
                         'updated_at' => $now,
                     ]);
+                    
                     #eventLog
                     #updatePassword
                     \App\User::where('id',$user_insert_data->id)->update(['password' => bcrypt($request->input('password'))]);

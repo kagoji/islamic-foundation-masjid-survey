@@ -803,6 +803,8 @@ class MasjidController extends Controller
             $check_registration = MasjidProfile::where('id', $masjid_id)->first();
 
             $masjid_profile['masjid_info_provider_name'] = $request->input('masjid_info_provider_name');
+            $masjid_profile['masjid_info_provider_mobile'] = $request->input('masjid_info_provider_mobile');
+            $masjid_profile['masjid_info_provider_nid'] = $request->input('masjid_info_provider_nid');
             $masjid_profile['masjid_info_provider_address'] = $request->input('masjid_info_provider_address');
 
             $profile_update = MasjidProfile::where('id', $masjid_id)->update($masjid_profile);
@@ -816,5 +818,177 @@ class MasjidController extends Controller
             return redirect(Request()->route()->getPrefix() . '/masjid/registration')->with('errormessage', $e->getMessage());
         }
     }
+
+
+
+    /**
+     * Masjid Question Position
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function masjidQuestionPosition()
+    {
+        try {
+
+            $getPrefix = Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+
+            $survey_question_info = MasjidSurveyQuestion::where('masjid_survey_questions_status', 1)
+                ->where(function($query){
+                    if(isset($_GET['question_type']) && ($_GET['question_type'] != 'all')){
+                        $query->where(function ($q){
+                            $q->where('survey_questions_type', $_GET['question_type']);
+                        });
+                    }
+                })
+                ->orderBy('survey_questions_position','ASC')
+                ->get();
+
+            $data['prefix'] = $prefix;
+            $data['survey_question_info'] = $survey_question_info;
+
+            return view('position.position', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect(Request()->route()->getPrefix() . '/masjid/registration/list')->with('errormessage', $e->getMessage());
+        }
+    }
+
+
+    /********************************************
+    ## PositionUpdate
+    *********************************************/
+    public function PositionUpdate(Request $request)
+    {
+        $v = \Validator::make($request->all(), [
+            'all_id' => 'required'
+        ]);
+
+        if($v->passes()){
+
+            try{
+
+                $now = date('Y-m-d H:i:s');
+
+                $all_id=$request->input('all_id');
+
+
+                foreach ($all_id as $key => $select_id) {
+
+
+                    $position_update = \DB::table('masjid_survey_questions')
+                        ->where('id',$select_id)
+                        ->update(array(
+                            'survey_questions_position' =>$key+1,
+                            'updated_at' => $now
+                        ));
+
+                }
+
+                \App\System::EventLogWrite('update,masjid_survey_questions',json_encode($all_id));
+                return redirect()->back()->with('message','Content Position Updated Successfully');
+
+            }catch (\Exception $e){
+                
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                return redirect()->back()->with('errormessage','Something wrong happend content update');
+            }
+            
+        }else return redirect()->back()->withErrors($v)->withInput();
+    }
+
+
+
+    /**
+     * Masjid Question Position
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function masjidQuestionOptionPosition()
+    {
+        try {
+
+            $getPrefix = Request()->route()->getPrefix();
+            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+
+            $survey_question_info = MasjidSurveyQuestion::where('masjid_survey_questions_status', 1)
+                ->orderBy('survey_questions_position','ASC')
+                ->get();
+
+            if(isset($_GET['question']) && !empty($_GET['question'])){
+
+                $survey_question_option_info =  \DB::table('masjid_survey_question_options')
+                    ->where(function($query){
+                        if(isset($_GET['question']) && ($_GET['question'] != 'all')){
+                            $query->where(function ($q){
+                                $q->where('survey_questions_id', $_GET['question']);
+                            });
+                        }
+                    })
+                    ->orderBy('survey_questions_option_position','ASC')
+                    ->get();
+                $data['survey_question_option_info'] = $survey_question_option_info;
+
+            }
+
+            $data['prefix'] = $prefix;
+            $data['survey_question_info'] = $survey_question_info;
+
+            return view('position.question-option-position', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect(Request()->route()->getPrefix() . '/masjid/registration/list')->with('errormessage', $e->getMessage());
+        }
+    }
+
+
+    /********************************************
+    ## masjidQuestionOptionPositionUpdate
+    *********************************************/
+    public function masjidQuestionOptionPositionUpdate(Request $request)
+    {
+        $v = \Validator::make($request->all(), [
+            'all_id' => 'required'
+        ]);
+
+        if($v->passes()){
+
+            try{
+
+                $now = date('Y-m-d H:i:s');
+
+                $all_id=$request->input('all_id');
+
+
+                foreach ($all_id as $key => $select_id) {
+
+
+                    $position_update = \DB::table('masjid_survey_question_options')
+                        ->where('id',$select_id)
+                        ->update(array(
+                            'survey_questions_option_position' =>$key+1,
+                            'updated_at' => $now
+                        ));
+                        
+                }
+
+                \App\System::EventLogWrite('update,masjid_survey_question_options',json_encode($all_id));
+                return redirect()->back()->with('message','Content Position Updated Successfully');
+
+            }catch (\Exception $e){
+                
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                return redirect()->back()->with('errormessage','Something wrong happend content update');
+            }
+            
+        }else return redirect()->back()->withErrors($v)->withInput();
+    }
+
+
+
 
 }

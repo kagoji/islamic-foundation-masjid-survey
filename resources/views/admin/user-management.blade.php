@@ -93,6 +93,13 @@
                                             </div>
                                             <div class="form-group">
                                                 <label for="email2" class="control-label">
+                                                    NID
+                                                    <span class="symbol" aria-required="true"></span>
+                                                </label>
+                                                <input type="text" placeholder="XXXXXXXX" class="form-control" name="user_nid">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="email2" class="control-label">
                                                     Address
                                                     <span class="symbol" aria-required="true"></span>
                                                 </label>

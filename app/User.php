@@ -28,6 +28,7 @@ class User extends Authenticatable implements JWTSubject
         'email',
         'user_type',
         'mobile_number',
+        'user_nid',
         'social_id',
         'user_profile_image',
         'user_address',
