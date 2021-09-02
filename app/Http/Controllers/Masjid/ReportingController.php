@@ -44,7 +44,7 @@ class ReportingController extends Controller
         try{
 
             $getPrefix= Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             if (isset($_REQUEST['surveyor']) || isset($_REQUEST['district']) || isset($_REQUEST['upazila'])) {
 
@@ -96,7 +96,7 @@ class ReportingController extends Controller
         try {
 
             $getPrefix= Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             if (isset($_REQUEST['search_question_id']) && !empty($_REQUEST['search_question_id'])) {
 
@@ -234,7 +234,7 @@ class ReportingController extends Controller
         try{
 
             $getPrefix= Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
 
             /*if (isset($_REQUEST['search_question_id']) && !empty($_REQUEST['search_question_id'])) {
@@ -381,7 +381,7 @@ class ReportingController extends Controller
         try{
 
             $getPrefix= Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
 
             if (!empty($answer_question_id) && !empty($answer_option_id)) {
@@ -431,7 +431,7 @@ class ReportingController extends Controller
         try{
 
             $getPrefix= Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             if (!empty($answer_question_id) && !empty($answer_option_id)) {
 

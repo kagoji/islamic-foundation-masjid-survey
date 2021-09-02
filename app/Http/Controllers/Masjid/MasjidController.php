@@ -42,7 +42,7 @@ class MasjidController extends Controller
      */
     public function masjidRegistrationPage()
     {   $getPrefix= Request()->route()->getPrefix();
-        $prefix = !empty($getPrefix)? $getPrefix:\Auth::check()?\Auth::user()->user_type:'';
+        $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
         $data['all_divisions'] = Division::all();
 
