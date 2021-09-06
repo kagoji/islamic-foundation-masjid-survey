@@ -358,6 +358,7 @@ class MasjidController extends Controller
                         $query->where('masjid_survey_question_options.option_value_type', '=', 'radio');
                         $query->orWhere('masjid_survey_question_options.is_others', 1);
                     })
+                    ->where('survey_questions_type', 'masjid_profile')
                     ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')
                     ->orderBy('masjid_survey_questions.survey_questions_position','ASC')
                     ->take(21)
@@ -378,7 +379,9 @@ class MasjidController extends Controller
                 })
                 ->where('masjid_survey_questions.masjid_survey_questions_status', 1)
                 ->groupBy('masjid_survey_questions.id')
-                ->select('masjid_survey_questions.*')->get();
+                ->orderBy('masjid_survey_questions.id','ASC')
+                ->select('masjid_survey_questions.*')
+                ->get();
 
 
             $getPrefix = Request()->route()->getPrefix();
@@ -680,7 +683,8 @@ class MasjidController extends Controller
             $data['masjid_imam_answer_list'] = $masjid_imam_answer_list;
             $data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
 
-            return view('masjid.details', $data);
+            // return view('masjid.details', $data);
+            return view('masjid.new-details', $data);
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
