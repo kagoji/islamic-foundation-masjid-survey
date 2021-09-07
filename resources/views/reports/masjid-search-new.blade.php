@@ -177,7 +177,7 @@
                                     <table width="100%">
                                         <tr>
                                             <td style="padding-bottom: 10px;" width="310px">
-                                                <strong>{{\App\System::EnglishToBangla(($q_counter))}}) মসজিদের রেজিস্ট্রেশন নম্বর</strong>
+                                                <strong>{{\App\System::EnglishToBangla(($q_counter))}} ) মসজিদের রেজিস্ট্রেশন নম্বর</strong>
                                             </td>
                                             <td style="padding-bottom: 10px;">:</td>
                                             <td style="padding-bottom: 10px;">
@@ -226,7 +226,7 @@
 
                                                             <tr><td colspan="3">&nbsp;</td></tr>
                                                             <tr>
-                                                                <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}}) {{$question->survey_questions_title}} </strong></td>
+                                                                <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
                                                                 <td style="padding-bottom: 10px;" width="30px">:</td>
                                                                 <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
                                                             </tr>
