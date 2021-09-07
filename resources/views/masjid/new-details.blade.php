@@ -23,7 +23,7 @@
         <a href="{{url($prefix.'/single/masjid/details/pdf/'.base64_encode($masjid_info->id))}}" class="printBtn" style="float: right;font-size: 22px;"  target="_blank">
             <i class="fa fa-print"></i>
         </a>
-
+        
         <table width="100%">
             <tr>
                 <td style="padding-bottom: 10px;" align="center">
@@ -78,8 +78,12 @@
                     @foreach($question_set as $key => $question)
 
                         @php
+
                             $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_profile_answer_list);
+
                         @endphp
+
+                        @if(($answered_option_id!=-1) && (isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])))
 
                             {{--Question Related Information--}}
                             @if($key==0)
@@ -92,20 +96,26 @@
                                         </td>
                                     </tr>
 
+                                    @php
+                                        $q_counter++;
+                                    @endphp
+                                
                                 @endif
-                                @php
-                                    $q_counter++;
-                                @endphp
+
                             @endif
 
                             @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
+
+                                @php
+                                    $q_counter++;
+                                @endphp
+
                                 <tr><td colspan="3">&nbsp;</td></tr>
                                 <tr>
                                     <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}}) {{$question->survey_questions_title}} </strong></td>
                                     <td style="padding-bottom: 10px;" width="30px">:</td>
                                     <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
                                 </tr>
-
                             @else
 
                                 @if(isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1))
@@ -120,13 +130,18 @@
 
 
                                     @if(isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']))
+
+                                        @php
+                                            $q_counter++;
+                                        @endphp
+
                                         <tr><td colspan="3">&nbsp;</td></tr>
                                         <tr>
                                             <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
                                             <td style="padding-bottom: 10px;" width="30px">:</td>
                                             <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
                                         </tr>
-
+                                
                                     @endif
 
                                 @else
@@ -137,10 +152,12 @@
                                             $text = isset($question->survey_questions_title)? $question->survey_questions_title : '';
                                             $answer = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
                                             $final_answer = "";
+                                            $q_counter++;
                                         @endphp
 
                                         @if((strstr($text, "আছে কিনা") || strstr($text, "কিনা")) && !empty($answer))
 
+                                
                                             @php
 
 
@@ -201,19 +218,21 @@
 
                             @endif
 
+                        @endif
 
                     @endforeach
-
 
                 @endforeach
 
             @endif
 
-             <tr>
+
+            <tr>
                 <td style="padding-bottom: 10px;" colspan="3">
                     <center><h2>মসজিদের জনবল সম্পর্কিত তথ্য</h2></center>
                 </td>
             </tr>
+
 
             @if(isset($masjid_staff_collection) && count($masjid_staff_collection)>0)
 
@@ -225,126 +244,140 @@
                             $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_staff_answer_list);
                         @endphp
 
-                        {{--Question Related Information--}}
-                        @if($key==0)
-                            @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='plaintext') && (isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1)))
-                                <tr>
-                                    <td style="padding-bottom: 10px;" colspan="3">
-                                        <strong>{{\App\System::EnglishToBangla(($q_counter+1))}} ) {{$question->survey_questions_title}} </strong>
-                                    </td>
-                                </tr>
+                        @if(($answered_option_id!=-1) && (isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])))
 
-                            @endif
-                            @php
-                                $q_counter++;
-                            @endphp
-                        @endif
-
-                        @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
-
-                                <tr><td colspan="3">&nbsp;</td></tr>
-                                <tr>
-                                    <td style="padding-bottom: 10px;" width="310px">
-                                        <strong>{{\App\System::EnglishToBangla(($q_counter))}}) {{$question->survey_questions_title}}  </strong>
-                                    </td>
-
-                                    <td style="padding-bottom: 10px;">:</td>
-                                    <td style="padding-bottom: 10px;">
-                                        {{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}
-                                    </td>
-                                </tr>
-
-                        @else
-
-                            @if(isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1))
-
-                                <tr><td colspan="3">&nbsp;</td></tr>
-                                <tr>
-                                    <td style="padding-bottom: 10px;" width="310px"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</td>
-                                    <td style="padding-bottom: 10px;">:</td>
-                                    <td style="padding-bottom: 10px;" >
-                                        {{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}
-                                    </td>
-                                </tr>
-
-                            @elseif($question->is_others==1)
-
-                                @if(isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']))
-
-                                    <tr><td colspan="3">&nbsp;</td></tr>
+                            {{--Question Related Information--}}
+                            @if($key==0)
+                                @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='plaintext') && (isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1)))
                                     <tr>
-                                        <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
-                                        <td style="padding-bottom: 10px;" width="30px">:</td>
-                                        <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
+                                        <td style="padding-bottom: 10px;" colspan="3">
+                                            <strong>{{\App\System::EnglishToBangla(($q_counter+1))}} ) {{$question->survey_questions_title}} </strong>
+                                        </td>
                                     </tr>
 
+                                    @php
+                                        $q_counter++;
+                                    @endphp
+                                
                                 @endif
+
+                            @endif
+
+                            @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
+
+                                    @php
+                                        $q_counter++;
+                                    @endphp
+                                    
+                                    <tr><td colspan="3">&nbsp;</td></tr>
+                                    <tr>
+                                        <td style="padding-bottom: 10px;" width="310px">
+                                            <strong>{{\App\System::EnglishToBangla(($q_counter))}}) {{$question->survey_questions_title}}  </strong>
+                                        </td>
+
+                                        <td style="padding-bottom: 10px;">:</td>
+                                        <td style="padding-bottom: 10px;">
+                                            {{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}
+                                        </td>
+                                    </tr>
 
                             @else
 
-                                @if(isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']))
+                                @if(isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1))
 
-                                    @php
-                                        $text = isset($question->survey_questions_title)? $question->survey_questions_title : '';
-                                        $answer = ($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:'';
-                                        $final_answer = "";
+                                    <tr><td colspan="3">&nbsp;</td></tr>
+                                    <tr>
+                                        <td style="padding-bottom: 10px;" width="310px"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</td>
+                                        <td style="padding-bottom: 10px;">:</td>
+                                        <td style="padding-bottom: 10px;" >
+                                            {{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}
+                                        </td>
+                                    </tr>
 
-                                    @endphp
+                                @elseif($question->is_others==1)
 
-                                    @if((strstr($text, "আছে কিনা") || strstr($text, "কিনা")) && !empty($answer))
+                                    @if(isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']))
 
                                         @php
-
-                                            if((strstr($text, "কিনা"))){
-
-                                                $final_text = explode('কিনা', $text);
-
-                                                if($answer == 'না'){
-
-                                                    $final_answer = 'না';
-                                                    
-                                                }else{
-
-                                                    $final_answer = '';
-
-                                                }
-
-                                            }
-
-                                            if((strstr($text, "আছে কিনা"))){
-
-                                                $final_text = explode('আছে কিনা', $text);
-
-
-                                                if($answer == 'না'){
-
-                                                    $final_answer = 'নাই';
-                                                    
-                                                }else{
-
-                                                    $final_answer = 'আছে';
-
-                                                }
-
-                                            }
-
-
+                                            $q_counter++;
                                         @endphp
 
                                         <tr><td colspan="3">&nbsp;</td></tr>
                                         <tr>
-                                            <td style="padding-bottom: 10px;" width="280px" colspan="2"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$final_text[0].' '.$final_answer}}</strong></td>
-                                            <td style="padding-bottom: 10px;"></td>
-                                        </tr>
-
-                                    @else
-
-                                        <tr><td colspan="3">&nbsp;</td></tr>
-                                        <tr>
-                                            <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}}</strong></td>
+                                            <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
                                             <td style="padding-bottom: 10px;" width="30px">:</td>
                                             <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
                                         </tr>
+
+                                    @endif
+
+                                @else
+
+                                    @if(isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']))
+
+                                        @php
+                                            $text = isset($question->survey_questions_title)? $question->survey_questions_title : '';
+                                            $answer = ($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                            $final_answer = "";
+                                            $q_counter++;
+                                        @endphp
+
+                                        @if((strstr($text, "আছে কিনা") || strstr($text, "কিনা")) && !empty($answer))
+
+                                            @php
+
+                                                if((strstr($text, "কিনা"))){
+
+                                                    $final_text = explode('কিনা', $text);
+
+                                                    if($answer == 'না'){
+
+                                                        $final_answer = 'না';
+                                                        
+                                                    }else{
+
+                                                        $final_answer = '';
+
+                                                    }
+
+                                                }
+
+                                                if((strstr($text, "আছে কিনা"))){
+
+                                                    $final_text = explode('আছে কিনা', $text);
+
+
+                                                    if($answer == 'না'){
+
+                                                        $final_answer = 'নাই';
+                                                        
+                                                    }else{
+
+                                                        $final_answer = 'আছে';
+
+                                                    }
+
+                                                }
+
+
+                                            @endphp
+
+                                            <tr><td colspan="3">&nbsp;</td></tr>
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" width="280px" colspan="2"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$final_text[0].' '.$final_answer}}</strong></td>
+                                                <td style="padding-bottom: 10px;"></td>
+                                            </tr>
+
+                                        @else
+
+                                            <tr><td colspan="3">&nbsp;</td></tr>
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}}</strong></td>
+                                                <td style="padding-bottom: 10px;" width="30px">:</td>
+                                                <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
+                                            </tr>
+
+                                        @endif
 
                                     @endif
 
@@ -378,138 +411,148 @@
 
                         @endphp
 
-                        {{--Question Related Information--}}
-                        @if($key==0)
-                            @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='plaintext') && (isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1)))
-                                <tr>
-                                    <td style="padding-bottom: 10px;" colspan="3">
-                                        <strong>{{\App\System::EnglishToBangla(($q_counter+1))}} ) {{$question->survey_questions_title}} </strong>
-                                    </td>
-                                </tr>
+                        @if(($answered_option_id!=-1) && (isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])))
+
+                            {{--Question Related Information--}}
+                            @if($key==0)
+                                @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='plaintext') && (isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1)))
+                                    <tr>
+                                        <td style="padding-bottom: 10px;" colspan="3">
+                                            <strong>{{\App\System::EnglishToBangla(($q_counter+1))}} ) {{$question->survey_questions_title}} </strong>
+                                        </td>
+                                    </tr>
+                                    @php
+                                        $q_counter++;
+                                    @endphp
+                                @endif
 
                             @endif
-                            @php
-                                $q_counter++;
-                            @endphp
-                        @endif
 
-                        @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
+                            @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
 
-                                <tr><td colspan="3">&nbsp;</td></tr>
-                                <tr>
-                                    <td style="padding-bottom: 10px;" width="310px">
-                                        <strong>{{\App\System::EnglishToBangla(($q_counter))}}) {{$question->survey_questions_title}}  </strong>
-                                    </td>
-
-                                    <td style="padding-bottom: 10px;">:</td>
-                                    <td style="padding-bottom: 10px;">
-                                        {{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}
-                                    </td>
-                                </tr>
-
-                        @else
-
-                            @if(isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1))
-
-                                <tr><td colspan="3">&nbsp;</td></tr>
-                                <tr>
-                                    <td style="padding-bottom: 10px;" width="310px"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</td>
-                                    <td style="padding-bottom: 10px;">:</td>
-                                    <td style="padding-bottom: 10px;" >
-                                        {{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}
-                                    </td>
-                                </tr>
-
-                            @elseif($question->is_others==1)
-
-                                @if(isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']))
+                                    @php
+                                        $q_counter++;
+                                    @endphp
 
                                     <tr><td colspan="3">&nbsp;</td></tr>
                                     <tr>
-                                        <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
-                                        <td style="padding-bottom: 10px;" width="30px">:</td>
-                                        <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
+                                        <td style="padding-bottom: 10px;" width="310px">
+                                            <strong>{{\App\System::EnglishToBangla(($q_counter))}}) {{$question->survey_questions_title}}  </strong>
+                                        </td>
+
+                                        <td style="padding-bottom: 10px;">:</td>
+                                        <td style="padding-bottom: 10px;">
+                                            {{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}
+                                        </td>
                                     </tr>
-
-                                @endif
-
 
                             @else
 
+                                @if(isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1))
 
-                                @if(isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']))
+                                    <tr><td colspan="3">&nbsp;</td></tr>
+                                    <tr>
+                                        <td style="padding-bottom: 10px;" width="310px"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</td>
+                                        <td style="padding-bottom: 10px;">:</td>
+                                        <td style="padding-bottom: 10px;" >
+                                            {{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}
+                                        </td>
+                                    </tr>
 
-                                    @php
-                                        $text = isset($question->survey_questions_title)? $question->survey_questions_title : '';
-                                        $answer = ($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:'';
-                                        $final_answer = "";
+                                @elseif($question->is_others==1)
 
-                                    @endphp
-
-                                    @if((strstr($text, "আছে কিনা") || strstr($text, "কিনা")) && !empty($answer))
+                                    @if(isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']))
 
                                         @php
-
-                                            if((strstr($text, "কিনা"))){
-
-                                                $final_text = explode('কিনা', $text);
-
-                                                if($answer == 'না'){
-
-                                                    $final_answer = 'না';
-                                                    
-                                                }else{
-
-                                                    $final_answer = '';
-
-                                                }
-
-                                            }
-
-                                            if((strstr($text, "আছে কিনা"))){
-
-                                                $final_text = explode('আছে কিনা', $text);
-
-
-                                                if($answer == 'না'){
-
-                                                    $final_answer = 'নাই';
-                                                    
-                                                }else{
-
-                                                    $final_answer = 'আছে';
-
-                                                }
-
-                                            }
-
-
+                                            $q_counter++;
                                         @endphp
-
                                         <tr><td colspan="3">&nbsp;</td></tr>
                                         <tr>
-                                            <td style="padding-bottom: 10px;" width="280px" colspan="2"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$final_text[0].' '.$final_answer}}</strong></td>
-                                            <td style="padding-bottom: 10px;"></td>
-                                        </tr>
-
-                                    @else
-
-                                        <tr><td colspan="3">&nbsp;</td></tr>
-                                        <tr>
-                                            <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}}</strong></td>
+                                            <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
                                             <td style="padding-bottom: 10px;" width="30px">:</td>
                                             <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
                                         </tr>
 
                                     @endif
 
-                                @endif
 
+                                @else
+
+
+                                    @if(isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']))
+
+                                        @php
+                                            $text = isset($question->survey_questions_title)? $question->survey_questions_title : '';
+                                            $answer = ($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                            $final_answer = "";
+                                            $q_counter++;
+                                        @endphp
+
+                                        @if((strstr($text, "আছে কিনা") || strstr($text, "কিনা")) && !empty($answer))
+
+                                            @php
+
+                                                if((strstr($text, "কিনা"))){
+
+                                                    $final_text = explode('কিনা', $text);
+
+                                                    if($answer == 'না'){
+
+                                                        $final_answer = 'না';
+                                                        
+                                                    }else{
+
+                                                        $final_answer = '';
+
+                                                    }
+
+                                                }
+
+                                                if((strstr($text, "আছে কিনা"))){
+
+                                                    $final_text = explode('আছে কিনা', $text);
+
+
+                                                    if($answer == 'না'){
+
+                                                        $final_answer = 'নাই';
+                                                        
+                                                    }else{
+
+                                                        $final_answer = 'আছে';
+
+                                                    }
+
+                                                }
+
+
+                                            @endphp
+
+                                            <tr><td colspan="3">&nbsp;</td></tr>
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" width="280px" colspan="2"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$final_text[0].' '.$final_answer}}</strong></td>
+                                                <td style="padding-bottom: 10px;"></td>
+                                            </tr>
+
+                                        @else
+
+                                            <tr><td colspan="3">&nbsp;</td></tr>
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}}</strong></td>
+                                                <td style="padding-bottom: 10px;" width="30px">:</td>
+                                                <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
+                                            </tr>
+
+                                        @endif
+
+                                    @endif
+
+
+                                @endif
 
                             @endif
 
                         @endif
-
 
                     @endforeach
 
@@ -534,135 +577,145 @@
 
                         @endphp
 
+                        @if(($answered_option_id!=-1) && (isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])))
 
-                        {{--Question Related Information--}}
-                        @if($key==0)
-                            @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='plaintext') && (isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1)))
-                                <tr>
-                                    <td style="padding-bottom: 10px;" colspan="3">
-                                        <strong>{{\App\System::EnglishToBangla(($q_counter+1))}} ) {{$question->survey_questions_title}} </strong>
-                                    </td>
-                                </tr>
+                            {{--Question Related Information--}}
+                            @if($key==0)
+                                @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='plaintext') && (isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1)))
+                                    <tr>
+                                        <td style="padding-bottom: 10px;" colspan="3">
+                                            <strong>{{\App\System::EnglishToBangla(($q_counter+1))}} ) {{$question->survey_questions_title}} </strong>
+                                        </td>
+                                    </tr>
+                                    @php
+                                        $q_counter++;
+                                    @endphp
+                                @endif
 
                             @endif
-                            @php
-                                $q_counter++;
-                            @endphp
-                        @endif
 
-                        @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
+                            @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
 
-                                <tr><td colspan="3">&nbsp;</td></tr>
-                                <tr>
-                                    <td style="padding-bottom: 10px;" width="310px">
-                                        <strong>{{\App\System::EnglishToBangla(($q_counter))}}) {{$question->survey_questions_title}}  </strong>
-                                    </td>
-
-                                    <td style="padding-bottom: 10px;">:</td>
-                                    <td style="padding-bottom: 10px;">
-                                        {{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}
-                                    </td>
-                                </tr>
-
-                        @else
-
-                            @if(isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1))
-
-                                <tr><td colspan="3">&nbsp;</td></tr>
-                                <tr>
-                                    <td style="padding-bottom: 10px;" width="310px"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</td>
-                                    <td style="padding-bottom: 10px;">:</td>
-                                    <td style="padding-bottom: 10px;" >
-                                        {{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}
-                                    </td>
-                                </tr>
-
-                            @elseif($question->is_others==1)
-
-                                @if(isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']))
+                                    @php
+                                        $q_counter++;
+                                    @endphp
                                     <tr><td colspan="3">&nbsp;</td></tr>
                                     <tr>
-                                        <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
-                                        <td style="padding-bottom: 10px;" width="30px">:</td>
-                                        <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
-                                    </tr>
+                                        <td style="padding-bottom: 10px;" width="310px">
+                                            <strong>{{\App\System::EnglishToBangla(($q_counter))}}) {{$question->survey_questions_title}}  </strong>
+                                        </td>
 
-                                @endif
+                                        <td style="padding-bottom: 10px;">:</td>
+                                        <td style="padding-bottom: 10px;">
+                                            {{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}
+                                        </td>
+                                    </tr>
 
                             @else
 
+                                @if(isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1))
 
-                                @if(isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']))
+                                    <tr><td colspan="3">&nbsp;</td></tr>
+                                    <tr>
+                                        <td style="padding-bottom: 10px;" width="310px"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</td>
+                                        <td style="padding-bottom: 10px;">:</td>
+                                        <td style="padding-bottom: 10px;" >
+                                            {{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}
+                                        </td>
+                                    </tr>
 
-                                    @php
-                                        $text = isset($question->survey_questions_title)? $question->survey_questions_title : '';
-                                        $answer = ($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:'';
-                                        $final_answer = "";
-                                    @endphp
+                                @elseif($question->is_others==1)
 
-                                    @if((strstr($text, "আছে কিনা") || strstr($text, "কিনা")) && !empty($answer))
+                                    @if(isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']))
 
                                         @php
-
-
-                                            if((strstr($text, "কিনা"))){
-
-                                                $final_text = explode('কিনা', $text);
-
-                                                if($answer == 'না'){
-
-                                                    $final_answer = 'না';
-                                                    
-                                                }else{
-
-                                                    $final_answer = '';
-
-                                                }
-
-                                            }
-
-                                            if((strstr($text, "আছে কিনা"))){
-
-                                                $final_text = explode('আছে কিনা', $text);
-
-                                                if($answer == 'না'){
-
-                                                    $final_answer = 'নাই';
-                                                    
-                                                }else{
-
-                                                    $final_answer = 'আছে';
-
-                                                }
-
-                                            }
-
-
+                                            $q_counter++;
                                         @endphp
-
                                         <tr><td colspan="3">&nbsp;</td></tr>
                                         <tr>
-                                            <td style="padding-bottom: 10px;" width="280px" colspan="3"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$final_text[0].' '.$final_answer}}</strong></td>
-                                        </tr>
-
-                                    @else
-
-                                        <tr><td colspan="3">&nbsp;</td></tr>
-                                        <tr>
-                                            <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}}</strong></td>
+                                            <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
                                             <td style="padding-bottom: 10px;" width="30px">:</td>
                                             <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
                                         </tr>
 
                                     @endif
 
-                                @endif
+                                @else
 
+
+                                    @if(isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']))
+
+                                        @php
+                                            $text = isset($question->survey_questions_title)? $question->survey_questions_title : '';
+                                            $answer = ($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                            $final_answer = "";
+                                            $q_counter++;
+                                        @endphp
+
+                                        @if((strstr($text, "আছে কিনা") || strstr($text, "কিনা")) && !empty($answer))
+
+                                            @php
+
+
+                                                if((strstr($text, "কিনা"))){
+
+                                                    $final_text = explode('কিনা', $text);
+
+                                                    if($answer == 'না'){
+
+                                                        $final_answer = 'না';
+                                                        
+                                                    }else{
+
+                                                        $final_answer = '';
+
+                                                    }
+
+                                                }
+
+                                                if((strstr($text, "আছে কিনা"))){
+
+                                                    $final_text = explode('আছে কিনা', $text);
+
+                                                    if($answer == 'না'){
+
+                                                        $final_answer = 'নাই';
+                                                        
+                                                    }else{
+
+                                                        $final_answer = 'আছে';
+
+                                                    }
+
+                                                }
+
+
+                                            @endphp
+
+                                            <tr><td colspan="3">&nbsp;</td></tr>
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" width="280px" colspan="3"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$final_text[0].' '.$final_answer}}</strong></td>
+                                            </tr>
+
+                                        @else
+
+                                            <tr><td colspan="3">&nbsp;</td></tr>
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}}</strong></td>
+                                                <td style="padding-bottom: 10px;" width="30px">:</td>
+                                                <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
+                                            </tr>
+
+                                        @endif
+
+                                    @endif
+
+
+                                @endif
 
                             @endif
 
                         @endif
-
 
                     @endforeach
 
@@ -687,132 +740,141 @@
 
                         @endphp
 
+                        @if(($answered_option_id!=-1) && (isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])))
 
-                        {{--Question Related Information--}}
-                        @if($key==0)
-                            @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='plaintext') && (isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1)))
-                                <tr>
-                                    <td style="padding-bottom: 10px;" colspan="3">
-                                        <strong>{{\App\System::EnglishToBangla(($q_counter+1))}} ) {{$question->survey_questions_title}} </strong>
-                                    </td>
-                                </tr>
-
+                            {{--Question Related Information--}}
+                            @if($key==0)
+                                @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='plaintext') && (isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1)))
+                                    <tr>
+                                        <td style="padding-bottom: 10px;" colspan="3">
+                                            <strong>{{\App\System::EnglishToBangla(($q_counter+1))}} ) {{$question->survey_questions_title}} </strong>
+                                        </td>
+                                    </tr>
+                                    @php
+                                        $q_counter++;
+                                    @endphp
+                                @endif
+      
                             @endif
-                            @php
-                                $q_counter++;
-                            @endphp
-                        @endif
 
-                        @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
-
-                                <tr><td colspan="3">&nbsp;</td></tr>
-                                <tr>
-                                    <td style="padding-bottom: 10px;" width="310px">
-                                        <strong>{{\App\System::EnglishToBangla(($q_counter))}}) {{$question->survey_questions_title}}  </strong>
-                                    </td>
-
-                                    <td style="padding-bottom: 10px;">:</td>
-                                    <td style="padding-bottom: 10px;">
-                                        {{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}
-                                    </td>
-                                </tr>
-
-                        @else
-
-                            @if(isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1))
-
-                                <tr><td colspan="3">&nbsp;</td></tr>
-                                <tr>
-                                    <td style="padding-bottom: 10px;" width="310px"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</td>
-                                    <td style="padding-bottom: 10px;">:</td>
-                                    <td style="padding-bottom: 10px;" >
-                                        {{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}
-                                    </td>
-                                </tr>
-
-                            @elseif($question->is_others==1)
-
-
-                                @if(isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']))
+                            @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
+                                    @php
+                                        $q_counter++;
+                                    @endphp
                                     <tr><td colspan="3">&nbsp;</td></tr>
                                     <tr>
-                                        <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
-                                        <td style="padding-bottom: 10px;" width="30px">:</td>
-                                        <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
+                                        <td style="padding-bottom: 10px;" width="310px">
+                                            <strong>{{\App\System::EnglishToBangla(($q_counter))}}) {{$question->survey_questions_title}}  </strong>
+                                        </td>
+
+                                        <td style="padding-bottom: 10px;">:</td>
+                                        <td style="padding-bottom: 10px;">
+                                            {{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}
+                                        </td>
                                     </tr>
-
-                                @endif
-
 
                             @else
 
+                                @if(isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1))
 
-                                @if(isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']))
+                                    <tr><td colspan="3">&nbsp;</td></tr>
+                                    <tr>
+                                        <td style="padding-bottom: 10px;" width="310px"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</td>
+                                        <td style="padding-bottom: 10px;">:</td>
+                                        <td style="padding-bottom: 10px;" >
+                                            {{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}
+                                        </td>
+                                    </tr>
 
-                                    @php
-                                        $text = isset($question->survey_questions_title)? $question->survey_questions_title : '';
-                                        $answer = ($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:'';
-                                        $final_answer = "";
-                                    @endphp
+                                @elseif($question->is_others==1)
 
-                                    @if((strstr($text, "আছে কিনা") || strstr($text, "কিনা")) && !empty($answer))
 
+                                    @if(isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']))
                                         @php
-
-
-                                            if((strstr($text, "কিনা"))){
-
-                                                $final_text = explode('কিনা', $text);
-
-                                                if($answer == 'না'){
-
-                                                    $final_answer = 'না';
-                                                    
-                                                }else{
-
-                                                    $final_answer = '';
-
-                                                }
-
-                                            }
-
-                                            if((strstr($text, "আছে কিনা"))){
-
-                                                $final_text = explode('আছে কিনা', $text);
-
-                                                if($answer == 'না'){
-
-                                                    $final_answer = 'নাই';
-                                                    
-                                                }else{
-
-                                                    $final_answer = 'আছে';
-
-                                                }
-
-                                            }
-
-
+                                            $q_counter++;
                                         @endphp
-
                                         <tr><td colspan="3">&nbsp;</td></tr>
                                         <tr>
-                                            <td style="padding-bottom: 10px;" width="280px" colspan="3"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$final_text[0].' '.$final_answer}}</strong></td>
-                                        </tr>
-
-                                    @else
-
-                                        <tr><td colspan="3">&nbsp;</td></tr>
-                                        <tr>
-                                            <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}}</strong></td>
+                                            <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
                                             <td style="padding-bottom: 10px;" width="30px">:</td>
                                             <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
                                         </tr>
 
                                     @endif
 
-                                @endif
 
+                                @else
+
+
+                                    @if(isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']))
+
+                                        @php
+                                            $text = isset($question->survey_questions_title)? $question->survey_questions_title : '';
+                                            $answer = ($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                            $final_answer = "";
+                                            $q_counter++;
+                                        @endphp
+
+                                        @if((strstr($text, "আছে কিনা") || strstr($text, "কিনা")) && !empty($answer))
+
+                                            @php
+
+
+                                                if((strstr($text, "কিনা"))){
+
+                                                    $final_text = explode('কিনা', $text);
+
+                                                    if($answer == 'না'){
+
+                                                        $final_answer = 'না';
+                                                        
+                                                    }else{
+
+                                                        $final_answer = '';
+
+                                                    }
+
+                                                }
+
+                                                if((strstr($text, "আছে কিনা"))){
+
+                                                    $final_text = explode('আছে কিনা', $text);
+
+                                                    if($answer == 'না'){
+
+                                                        $final_answer = 'নাই';
+                                                        
+                                                    }else{
+
+                                                        $final_answer = 'আছে';
+
+                                                    }
+
+                                                }
+
+
+                                            @endphp
+
+                                            <tr><td colspan="3">&nbsp;</td></tr>
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" width="280px" colspan="3"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$final_text[0].' '.$final_answer}}</strong></td>
+                                            </tr>
+
+                                        @else
+
+                                            <tr><td colspan="3">&nbsp;</td></tr>
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}}</strong></td>
+                                                <td style="padding-bottom: 10px;" width="30px">:</td>
+                                                <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
+                                            </tr>
+
+                                        @endif
+
+                                    @endif
+
+
+                                @endif
 
                             @endif
 
@@ -844,6 +906,8 @@
 
                         @endphp
 
+                    @if(($answered_option_id!=-1) && (isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])))
+
                         {{--Question Related Information--}}
                         @if($key==0)
                             @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='plaintext') && (isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1)))
@@ -852,15 +916,17 @@
                                         <strong>{{\App\System::EnglishToBangla(($q_counter+1))}} ) {{$question->survey_questions_title}} </strong>
                                     </td>
                                 </tr>
-
+                                @php
+                                    $q_counter++;
+                                @endphp
                             @endif
-                            @php
-                                $q_counter++;
-                            @endphp
+
                         @endif
 
                         @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
-
+                                @php
+                                    $q_counter++;
+                                @endphp
                                 <tr><td colspan="3">&nbsp;</td></tr>
                                 <tr>
                                     <td style="padding-bottom: 10px;" width="310px">
@@ -889,6 +955,9 @@
                             @elseif($question->is_others==1)
 
                                 @if(isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer']) && !empty($masjid_committee_answer_list[$answered_option_id]['survey_question_answer']))
+                                    @php
+                                        $q_counter++;
+                                    @endphp
                                     <tr><td colspan="3">&nbsp;</td></tr>
                                     <tr>
                                         <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
@@ -906,6 +975,7 @@
                                         $text = isset($question->survey_questions_title)? $question->survey_questions_title : '';
                                         $answer = ($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']:'';
                                         $final_answer = "";
+                                        $q_counter++;
                                     @endphp
 
                                     @if((strstr($text, "আছে কিনা") || strstr($text, "কিনা")) && !empty($answer))
@@ -970,6 +1040,8 @@
                             @endif
 
                         @endif
+
+                    @endif
 
 
                     @endforeach

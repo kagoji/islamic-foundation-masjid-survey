@@ -535,7 +535,7 @@ class ReportingController extends Controller
             $data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
 
             // return view('reports.masjid-details', $data);
-            return view('reports.pdf.main-new', $data);
+            return view('reports.pdf.main-final', $data);
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
@@ -614,7 +614,7 @@ class ReportingController extends Controller
                 $data['masjid_imam_answer_list'] = $masjid_imam_answer_list;
                 $data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
 
-                return view('reports.pdf.main-new', $data);
+                return view('reports.pdf.main-final', $data);
 
             }else{
                 return redirect(Request()->route()->getPrefix() . '/masjid/registration/list')->with('errormessage', 'Invalid Mosque');
@@ -699,7 +699,8 @@ class ReportingController extends Controller
             $data['page_title'] = $this->page_title;
 
 
-            return view('reports.masjid-search', $data);
+            // return view('reports.masjid-search', $data);
+            return view('reports.masjid-search-new', $data);
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
