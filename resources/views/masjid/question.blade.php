@@ -714,6 +714,16 @@
                                         </div>
 
                                         <div class="form-group">
+                                            <label for="form-field">তথ্য প্রদানকারীর মোবাইল নম্বর : </label>
+                                            <input type="text" id="form-field-3" class="form-control" name="masjid_info_provider_mobile" value="{{isset($masjid_info->masjid_info_provider_mobile)? $masjid_info->masjid_info_provider_mobile :''}}">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="form-field">তথ্য প্রদানকারীর এন আই ডি নম্বর : </label>
+                                            <input type="text" id="form-field-3" class="form-control" name="masjid_info_provider_nid" value="{{isset($masjid_info->masjid_info_provider_nid)? $masjid_info->masjid_info_provider_nid :''}}">
+                                        </div>
+
+                                        <div class="form-group">
                                             <label for="form-field">তথ্য প্রদানকারীর ঠিকানা : </label>
                                             <textarea name="masjid_info_provider_address" class="form-control" cols="10" rows="7">{{isset($masjid_info->masjid_info_provider_address)? $masjid_info->masjid_info_provider_address :''}}</textarea>
                                         </div>

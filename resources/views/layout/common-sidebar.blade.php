@@ -64,7 +64,13 @@
             </a>
         </li>
 
-
+        <li class="{{isset($page_title) && ($page_title=='Question Position') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/question/position')}}">
+                <i class="clip-list-5"></i>
+                <span class="title"> Question Position Info </span>
+                <span class="selected"></span>
+            </a>
+        </li>
 
         <li class="{{isset($page_title) && ($page_title=='User Management') ? 'active' : ''}} ">
             <a href="javascript:void(0)"><i class="clip-user-plus"></i>

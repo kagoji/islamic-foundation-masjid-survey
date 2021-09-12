@@ -535,7 +535,7 @@ class ReportingController extends Controller
             $data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
 
             // return view('reports.masjid-details', $data);
-            return view('reports.pdf.main', $data);
+            return view('reports.pdf.main-final', $data);
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
@@ -614,7 +614,7 @@ class ReportingController extends Controller
                 $data['masjid_imam_answer_list'] = $masjid_imam_answer_list;
                 $data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
 
-                return view('reports.pdf.main', $data);
+                return view('reports.pdf.main-final', $data);
 
             }else{
                 return redirect(Request()->route()->getPrefix() . '/masjid/registration/list')->with('errormessage', 'Invalid Mosque');
@@ -699,7 +699,8 @@ class ReportingController extends Controller
             $data['page_title'] = $this->page_title;
 
 
-            return view('reports.masjid-search', $data);
+            // return view('reports.masjid-search', $data);
+            return view('reports.masjid-search-new', $data);
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
@@ -874,7 +875,7 @@ class ReportingController extends Controller
             $data['page_title'] = $this->page_title;
 
 
-            return view('reports.masjid-imam-details', $data);
+            return view('reports.masjid-imam-new-details', $data);
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
@@ -951,7 +952,7 @@ class ReportingController extends Controller
             $data['page_title'] = $this->page_title;
 
 
-            return view('reports.masjid-khatib-details', $data);
+            return view('reports.masjid-khatib-new-details', $data);
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
@@ -1030,7 +1031,7 @@ class ReportingController extends Controller
             $data['page_title'] = $this->page_title;
 
 
-            return view('reports.masjid-muazzin-details', $data);
+            return view('reports.masjid-muazzin-new-details', $data);
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
@@ -1114,7 +1115,7 @@ class ReportingController extends Controller
                 $data['prefix'] = $prefix;
                 $data['page_title'] = $this->page_title;
 
-                return view('reports.pdf.imam', $data);
+                return view('reports.pdf.imam-new', $data);
 
             }else{
                 return redirect(Request()->route()->getPrefix() . '/single/masjid/imam/details')->with('errormessage', "Invalid Parameter Info");
@@ -1194,7 +1195,7 @@ class ReportingController extends Controller
                 $data['prefix'] = $prefix;
                 $data['page_title'] = $this->page_title;
 
-                return view('reports.pdf.khatib', $data);
+                return view('reports.pdf.khatib-new', $data);
 
             }else{
                 return redirect(Request()->route()->getPrefix() . '/single/masjid/imam/details')->with('errormessage', "Invalid Parameter Info");
@@ -1275,7 +1276,7 @@ class ReportingController extends Controller
                 $data['prefix'] = $prefix;
                 $data['page_title'] = $this->page_title;
 
-                return view('reports.pdf.muazzin', $data);
+                return view('reports.pdf.muazzin-new', $data);
 
             }else{
                 return redirect(Request()->route()->getPrefix() . '/single/masjid/imam/details')->with('errormessage', "Invalid Parameter Info");

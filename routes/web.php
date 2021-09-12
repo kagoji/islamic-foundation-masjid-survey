@@ -174,6 +174,15 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
 
         Route::get('/single/masjid/muazzin/details/pdf', array('as' => 'Single Masjid Muazzin Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidMuazzinDetailsPDF'));
 
+        Route::get('/question/position', array('as' => 'Question Position', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidQuestionPosition'));
+
+        Route::get('/question/position/update', array('as' => 'Question Position Update', 'task' => 'view', 'uses' => 'Masjid\MasjidController@PositionUpdate'));
+
+        Route::get('/question/option/position', array('as' => 'Question Option Position', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidQuestionOptionPosition'));
+        
+        Route::get('/question/option/position/update', array('as' => 'Question Option Position Update', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidQuestionOptionPositionUpdate'));
+
+
 
     });
 
