@@ -261,6 +261,8 @@ class MasjidController extends Controller
 
             $question_collection = collect($survey_question_with_option)->groupBy('survey_questions_type');
 
+
+
             #Majid Profile Related Question
             if ($request->masjid_question_type == 'masjid_profile') {
 

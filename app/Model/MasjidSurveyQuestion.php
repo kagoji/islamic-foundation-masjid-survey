@@ -74,6 +74,46 @@ class MasjidSurveyQuestion extends Model
                                     System::EventLogWrite('Update QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
                                 }
                             }
+                        #Answer With Plain With Multiple
+                        }elseif(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='multiple')){
+
+
+
+                            $question_answer_data['answer_masjid_profile_id']=isset($masjid_info->id)&&!empty($masjid_info->id)?$masjid_info->id:'';
+                            $question_answer_data['answer_masjid_reg_no']=isset($masjid_info->masjid_registration_no)&&!empty($masjid_info->masjid_registration_no)?$masjid_info->masjid_registration_no:'';
+
+
+                            $question_answer_data['answer_question_id']=isset($question->survey_questions_id)&&!empty($question->survey_questions_id)?$question->survey_questions_id:'';
+                            $question_answer_data['answer_question_title']=isset($question->survey_questions_title)&&!empty($question->survey_questions_title)?$question->survey_questions_title:'';
+                            $question_answer_data['answer_questions_type']=isset($question->survey_questions_type)&&!empty($question->survey_questions_type)?$question->survey_questions_type:'';
+                            $question_answer_data['answer_option_id']=isset($question->question_option_id)&&!empty($question->question_option_id)?$question->question_option_id:'';
+                            $question_answer_data['answer_option_name']=isset($question->survey_questions_option)&&!empty($question->survey_questions_option)?$question->survey_questions_option:'';
+                            $question_answer_data['survey_question_answer']=isset($all_survey_question_answer['survey_question_answer'][$question_answer_data['answer_question_id']][$question_answer_data['answer_option_id']])&&!empty($all_survey_question_answer['survey_question_answer'][$question_answer_data['answer_question_id']][$question_answer_data['answer_option_id']])?$all_survey_question_answer['survey_question_answer'][$question_answer_data['answer_question_id']][$question_answer_data['answer_option_id']]:'';
+
+
+                                $check_answer_id = MasjidSurveyQuestionAnswer::where(function ($q) use($question_answer_data){
+                                   $q->where('answer_masjid_profile_id',$question_answer_data['answer_masjid_profile_id']);
+                                   $q->where('answer_question_id',$question_answer_data['answer_question_id']);
+                                   $q->where('answer_option_id',$question_answer_data['answer_option_id']);
+                                })->first();
+
+                                if(isset($check_answer_id->id)){
+
+                                    if(!empty($question_answer_data['survey_question_answer'])){
+                                        MasjidSurveyQuestionAnswer::where('id',$check_answer_id->id)->update($question_answer_data);
+                                        $question_answer_data['question_answer_id'] = $check_answer_id->id;
+                                        System::EventLogWrite('Update QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
+                                    }else{
+                                        MasjidSurveyQuestionAnswer::where('id',$check_answer_id->id)->delete();
+                                        $question_answer_data['question_answer_id'] = $check_answer_id->id;
+                                        System::EventLogWrite('Delete QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
+                                    }
+
+
+                                }else{
+                                    MasjidSurveyQuestionAnswer::insert($question_answer_data);
+                                    System::EventLogWrite('Insert QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
+                                }
 
 
                         }else{
@@ -109,7 +149,7 @@ class MasjidSurveyQuestion extends Model
                                         System::EventLogWrite('Update QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
                                     }else{
                                         MasjidSurveyQuestionAnswer::insert($question_answer_data);
-                                        System::EventLogWrite('Update QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
+                                        System::EventLogWrite('Inser QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
                                     }
                                 }
 
@@ -145,23 +185,22 @@ class MasjidSurveyQuestion extends Model
                                     }
 
                                     #Existence Check Answer IN DB
+                                    if(!empty($question_answer_data['survey_question_answer'])){
 
-                                    $check_answer_id = MasjidSurveyQuestionAnswer::where(function ($q) use($question_answer_data){
-                                        $q->where('answer_masjid_profile_id',$question_answer_data['answer_masjid_profile_id']);
-                                        $q->where('answer_question_id',$question_answer_data['answer_question_id']);
-                                    })->get()->last();
+                                        $check_answer_id = MasjidSurveyQuestionAnswer::where(function ($q) use($question_answer_data){
+                                            $q->where('answer_masjid_profile_id',$question_answer_data['answer_masjid_profile_id']);
+                                            $q->where('answer_question_id',$question_answer_data['answer_question_id']);
+                                        })->get()->last();
 
-                                    if(isset($check_answer_id->id)){
-                                        MasjidSurveyQuestionAnswer::where('id',$check_answer_id->id)->update($question_answer_data);
-                                        $question_answer_data['question_answer_id'] = $check_answer_id->id;
-                                        System::EventLogWrite('Update QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
-                                    }else{
-                                        MasjidSurveyQuestionAnswer::insert($question_answer_data);
-                                        System::EventLogWrite('Update QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
+                                        if(isset($check_answer_id->id)){
+                                            MasjidSurveyQuestionAnswer::where('id',$check_answer_id->id)->update($question_answer_data);
+                                            $question_answer_data['question_answer_id'] = $check_answer_id->id;
+                                            System::EventLogWrite('Update QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
+                                        }else{
+                                            MasjidSurveyQuestionAnswer::insert($question_answer_data);
+                                            System::EventLogWrite('Insert QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
+                                        }
                                     }
-
-
-
 
                                 }
                             }
@@ -175,6 +214,7 @@ class MasjidSurveyQuestion extends Model
                     }
                 }
                 \DB::commit();
+
             }
 
             return $all_question_answer;

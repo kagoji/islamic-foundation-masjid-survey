@@ -198,8 +198,13 @@
                                                             <input type="text" id="form-field-3" class="form-control"
                                                                    name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
                                                                    value="{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}">
-
-
+                                                        @elseif (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='multiple'))
+                                                            <label class="radio-inline">
+                                                                <input type="checkbox" class="green"
+                                                                    name="survey_question_answer[{{$question->survey_questions_id}}][{{$question->question_option_id}}]"
+                                                                    value="{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}" {{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['answer_option_id'])&&($masjid_profile_answer_list[$answered_option_id]['answer_option_id']==$question->question_option_id)?'checked':''}} >
+                                                                {{isset($question->survey_questions_option)?$question->survey_questions_option:''}}
+                                                            </label>
                                                         @else
                                                             @if(isset($question->option_value_type) && ($question->option_value_type=='plain')&& ($question->is_others!=1))
                                                                 <div class="form-group">
