@@ -111,8 +111,11 @@ class MasjidSurveyQuestion extends Model
 
 
                                 }else{
-                                    MasjidSurveyQuestionAnswer::insert($question_answer_data);
-                                    System::EventLogWrite('Insert QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
+
+                                    if(!empty($question_answer_data['survey_question_answer'])){
+                                        MasjidSurveyQuestionAnswer::insert($question_answer_data);
+                                        System::EventLogWrite('Insert QuestionAnswer By:'.\Auth::user()->id.'|Role:'.\Auth::user()->user_type,json_encode($question_answer_data));
+                                    }
                                 }
 
 
