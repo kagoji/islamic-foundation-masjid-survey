@@ -58,4 +58,13 @@ class MasjidSurveyQuestionAnswer extends Model
             return $message;
         }
     }
+
+    /**
+     * Get Multiple Type Question Answer Count
+     * @return [integer]
+     */
+    public static function getMultipleTypeQuestionAnswerCount($masjid_registration_no,$quuestion_id){
+        $count = \App\Model\MasjidSurveyQuestionAnswer::where('answer_masjid_reg_no',$masjid_registration_no)->where('answer_question_id',$quuestion_id)->count();
+        return $count;
+    }
 }

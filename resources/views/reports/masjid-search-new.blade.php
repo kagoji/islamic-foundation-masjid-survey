@@ -137,7 +137,7 @@
                             <div class="col-md-12">
 
                                 <div class="mainBody">
-                                    
+
                                     <table width="100%">
                                         <tr>
                                             <td style="padding-bottom: 10px;" align="center">
@@ -186,10 +186,30 @@
                                         </tr>
 
                                         @if(isset($masjid_profile_collection) && count($masjid_profile_collection)>0)
+                                            {{--MultiINit--}}
+                                            @php
+                                                #Multi Init
+                                                $multi =0;
+                                                $multi_set=[];
+                                                $multi_ans_list=[];
 
+                                            @endphp
                                             @foreach($masjid_profile_collection as $node => $question_set)
 
                                                 @foreach($question_set as $key => $question)
+
+                                                    {{--Multiple Answer Init--}}
+                                                    @php
+                                                        if (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='multiple')) {
+                                                            $multi = 0;
+                                                            $multi_set=[];
+                                                            $multi_ans_list=[];
+                                                        }else {
+                                                            if(empty($multi_set)&& !in_array($question->question_id,$multi_set)){
+                                                                $multi = 1;
+                                                            }
+                                                        }
+                                                    @endphp
 
                                                     @php
 
@@ -213,7 +233,7 @@
                                                                 @php
                                                                     $q_counter++;
                                                                 @endphp
-                                                            
+
                                                             @endif
 
                                                         @endif
@@ -230,6 +250,40 @@
                                                                 <td style="padding-bottom: 10px;" width="30px">:</td>
                                                                 <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
                                                             </tr>
+                                                        @elseif (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='multiple'))
+
+                                                            @php
+                                                                $answer_count = \App\Model\MasjidSurveyQuestionAnswer::getMultipleTypeQuestionAnswerCount($masjid_info->masjid_registration_no,$question->question_id);
+
+                                                            @endphp
+
+                                                            @if(($multi>1) && in_array($question->question_id,$multi_set))
+                                                                @php
+                                                                $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                                                $multi_set[]=$question->question_id;
+                                                                @endphp
+
+                                                            @else
+                                                                @if($multi==1 &&empty($multi_set))
+                                                                    @php
+                                                                    $q_counter++;
+                                                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                                                        $multi++;
+                                                                        $multi_set[]=$question->question_id;
+                                                                    @endphp
+                                                                @endif
+                                                            @endif
+
+                                                            @if($answer_count !=0 && count($multi_ans_list)==$answer_count)
+                                                                <tr><td colspan="3">&nbsp;</td></tr>
+                                                                <tr>
+                                                                    <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
+                                                                    <td style="padding-bottom: 10px;" width="30px">:</td>
+                                                                    <td style="padding-bottom: 10px;">{{implode(',',$multi_ans_list)}}</td>
+                                                                </tr>
+                                                            @endif
+
+
                                                         @else
 
                                                             @if(isset($question->option_value_type) && ($question->option_value_type=='plain') && ($question->is_others!=1))
@@ -255,7 +309,7 @@
                                                                         <td style="padding-bottom: 10px;" width="30px">:</td>
                                                                         <td style="padding-bottom: 10px;">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}</td>
                                                                     </tr>
-                                                            
+
                                                                 @endif
 
                                                             @else
@@ -271,7 +325,7 @@
 
                                                                     @if((strstr($text, "আছে কিনা") || strstr($text, "কিনা")) && !empty($answer))
 
-                                                            
+
                                                                         @php
 
 
@@ -282,7 +336,7 @@
                                                                                 if($answer == 'না'){
 
                                                                                     $final_answer = 'না';
-                                                                                    
+
                                                                                 }else{
 
                                                                                     $final_answer = '';
@@ -298,7 +352,7 @@
                                                                                 if($answer == 'না'){
 
                                                                                     $final_answer = 'নাই';
-                                                                                    
+
                                                                                 }else{
 
                                                                                     $final_answer = 'আছে';
@@ -341,18 +395,42 @@
                                         @endif
 
 
-                                        <tr>
-                                            <td style="padding-bottom: 10px;" colspan="3">
-                                                <center><h2>মসজিদের জনবল সম্পর্কিত তথ্য</h2></center>
-                                            </td>
-                                        </tr>
+
 
 
                                         @if(isset($masjid_staff_collection) && count($masjid_staff_collection)>0)
 
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" colspan="3">
+                                                    <center><h2>মসজিদের জনবল সম্পর্কিত তথ্য</h2></center>
+                                                </td>
+                                            </tr>
+
+                                            {{--MultiINit--}}
+                                            @php
+                                                #Multi Init
+                                                $multi =0;
+                                                $multi_set=[];
+                                                $multi_ans_list=[];
+
+                                            @endphp
+
                                             @foreach($masjid_staff_collection as $node => $question_set)
 
                                                 @foreach($question_set as $key => $question)
+
+                                                    {{--Multiple Answer Init--}}
+                                                    @php
+                                                        if (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='multiple')) {
+                                                            $multi = 0;
+                                                            $multi_set=[];
+                                                            $multi_ans_list=[];
+                                                        }else {
+                                                            if(empty($multi_set)&& !in_array($question->question_id,$multi_set)){
+                                                                $multi = 1;
+                                                            }
+                                                        }
+                                                    @endphp
 
                                                     @php
                                                         $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_staff_answer_list);
@@ -372,7 +450,7 @@
                                                                 @php
                                                                     $q_counter++;
                                                                 @endphp
-                                                            
+
                                                             @endif
 
                                                         @endif
@@ -382,7 +460,7 @@
                                                                 @php
                                                                     $q_counter++;
                                                                 @endphp
-                                                                
+
                                                                 <tr><td colspan="3">&nbsp;</td></tr>
                                                                 <tr>
                                                                     <td style="padding-bottom: 10px;" width="310px">
@@ -394,6 +472,38 @@
                                                                         {{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}
                                                                     </td>
                                                                 </tr>
+                                                        @elseif (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='multiple'))
+
+                                                            @php
+                                                                $answer_count = \App\Model\MasjidSurveyQuestionAnswer::getMultipleTypeQuestionAnswerCount($masjid_info->masjid_registration_no,$question->question_id);
+
+                                                            @endphp
+
+                                                            @if(($multi>1) && in_array($question->question_id,$multi_set))
+                                                                @php
+                                                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                                                    $multi_set[]=$question->question_id;
+                                                                @endphp
+
+                                                            @else
+                                                                @if($multi==1 &&empty($multi_set))
+                                                                    @php
+                                                                    $q_counter++;
+                                                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                                                        $multi++;
+                                                                        $multi_set[]=$question->question_id;
+                                                                    @endphp
+                                                                @endif
+                                                            @endif
+
+                                                            @if($answer_count !=0 && count($multi_ans_list)==$answer_count)
+                                                                <tr><td colspan="3">&nbsp;</td></tr>
+                                                                <tr>
+                                                                    <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
+                                                                    <td style="padding-bottom: 10px;" width="30px">:</td>
+                                                                    <td style="padding-bottom: 10px;">{{implode(',',$multi_ans_list)}}</td>
+                                                                </tr>
+                                                            @endif
 
                                                         @else
 
@@ -447,7 +557,7 @@
                                                                                 if($answer == 'না'){
 
                                                                                     $final_answer = 'না';
-                                                                                    
+
                                                                                 }else{
 
                                                                                     $final_answer = '';
@@ -464,7 +574,7 @@
                                                                                 if($answer == 'না'){
 
                                                                                     $final_answer = 'নাই';
-                                                                                    
+
                                                                                 }else{
 
                                                                                     $final_answer = 'আছে';
@@ -508,17 +618,41 @@
 
                                         @endif
 
-                                         <tr>
-                                            <td style="padding-bottom: 10px;" colspan="3">
-                                                <center><h2>মসজিদের খতিব সম্পর্কিত সম্পর্কিত তথ্য</h2></center>
-                                            </td>
-                                        </tr>
+
 
                                         @if(isset($masjid_khatib_collection) && count($masjid_khatib_collection)>0)
+
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" colspan="3">
+                                                    <center><h2>মসজিদের খতিব সম্পর্কিত সম্পর্কিত তথ্য</h2></center>
+                                                </td>
+                                            </tr>
+
+                                            {{--MultiINit--}}
+                                            @php
+                                                #Multi Init
+                                                $multi =0;
+                                                $multi_set=[];
+                                                $multi_ans_list=[];
+
+                                            @endphp
 
                                             @foreach($masjid_khatib_collection as $node => $question_set)
 
                                                 @foreach($question_set as $key => $question)
+
+                                                    {{--Multiple Answer Init--}}
+                                                    @php
+                                                        if (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='multiple')) {
+                                                            $multi = 0;
+                                                            $multi_set=[];
+                                                            $multi_ans_list=[];
+                                                        }else {
+                                                            if(empty($multi_set)&& !in_array($question->question_id,$multi_set)){
+                                                                $multi = 1;
+                                                            }
+                                                        }
+                                                    @endphp
 
                                                     @php
                                                         $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_khatib_answer_list);
@@ -559,6 +693,39 @@
                                                                         {{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}
                                                                     </td>
                                                                 </tr>
+
+                                                        @elseif (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='multiple'))
+
+                                                            @php
+                                                                $answer_count = \App\Model\MasjidSurveyQuestionAnswer::getMultipleTypeQuestionAnswerCount($masjid_info->masjid_registration_no,$question->question_id);
+
+                                                            @endphp
+
+                                                            @if(($multi>1) && in_array($question->question_id,$multi_set))
+                                                                @php
+                                                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                                                    $multi_set[]=$question->question_id;
+                                                                @endphp
+
+                                                            @else
+                                                                @if($multi==1 &&empty($multi_set))
+                                                                    @php
+                                                                    $q_counter++;
+                                                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                                                        $multi++;
+                                                                        $multi_set[]=$question->question_id;
+                                                                    @endphp
+                                                                @endif
+                                                            @endif
+
+                                                            @if($answer_count !=0 && count($multi_ans_list)==$answer_count)
+                                                                <tr><td colspan="3">&nbsp;</td></tr>
+                                                                <tr>
+                                                                    <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
+                                                                    <td style="padding-bottom: 10px;" width="30px">:</td>
+                                                                    <td style="padding-bottom: 10px;">{{implode(',',$multi_ans_list)}}</td>
+                                                                </tr>
+                                                            @endif
 
                                                         @else
 
@@ -613,7 +780,7 @@
                                                                                 if($answer == 'না'){
 
                                                                                     $final_answer = 'না';
-                                                                                    
+
                                                                                 }else{
 
                                                                                     $final_answer = '';
@@ -630,7 +797,7 @@
                                                                                 if($answer == 'না'){
 
                                                                                     $final_answer = 'নাই';
-                                                                                    
+
                                                                                 }else{
 
                                                                                     $final_answer = 'আছে';
@@ -674,17 +841,40 @@
 
                                         @endif
 
-                                         <tr>
-                                            <td style="padding-bottom: 10px;" colspan="3">
-                                                <center><h2>মসজিদের ইমাম সম্পর্কিত তথ্য</h2></center>
-                                            </td>
-                                        </tr>
+
 
                                         @if(isset($masjid_imam_collection) && count($masjid_imam_collection)>0)
+
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" colspan="3">
+                                                    <center><h2>মসজিদের ইমাম সম্পর্কিত তথ্য</h2></center>
+                                                </td>
+                                            </tr>
+                                            {{--MultiINit--}}
+                                            @php
+                                                #Multi Init
+                                                $multi =0;
+                                                $multi_set=[];
+                                                $multi_ans_list=[];
+
+                                            @endphp
 
                                             @foreach($masjid_imam_collection as $node => $question_set)
 
                                                 @foreach($question_set as $key => $question)
+
+                                                    {{--Multiple Answer Init--}}
+                                                    @php
+                                                        if (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='multiple')) {
+                                                            $multi = 0;
+                                                            $multi_set=[];
+                                                            $multi_ans_list=[];
+                                                        }else {
+                                                            if(empty($multi_set)&& !in_array($question->question_id,$multi_set)){
+                                                                $multi = 1;
+                                                            }
+                                                        }
+                                                    @endphp
 
                                                     @php
                                                         $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_imam_answer_list);
@@ -724,6 +914,39 @@
                                                                         {{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}
                                                                     </td>
                                                                 </tr>
+
+                                                        @elseif (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='multiple'))
+
+                                                                @php
+                                                                    $answer_count = \App\Model\MasjidSurveyQuestionAnswer::getMultipleTypeQuestionAnswerCount($masjid_info->masjid_registration_no,$question->question_id);
+
+                                                                @endphp
+
+                                                                @if(($multi>1) && in_array($question->question_id,$multi_set))
+                                                                    @php
+                                                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                                                    $multi_set[]=$question->question_id;
+                                                                    @endphp
+
+                                                                @else
+                                                                    @if($multi==1 &&empty($multi_set))
+                                                                        @php
+                                                                        $q_counter++;
+                                                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                                                            $multi++;
+                                                                            $multi_set[]=$question->question_id;
+                                                                        @endphp
+                                                                    @endif
+                                                                @endif
+
+                                                                @if($answer_count !=0 && count($multi_ans_list)==$answer_count)
+                                                                    <tr><td colspan="3">&nbsp;</td></tr>
+                                                                    <tr>
+                                                                        <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
+                                                                        <td style="padding-bottom: 10px;" width="30px">:</td>
+                                                                        <td style="padding-bottom: 10px;">{{implode(',',$multi_ans_list)}}</td>
+                                                                    </tr>
+                                                                @endif
 
                                                         @else
 
@@ -778,7 +1001,7 @@
                                                                                 if($answer == 'না'){
 
                                                                                     $final_answer = 'না';
-                                                                                    
+
                                                                                 }else{
 
                                                                                     $final_answer = '';
@@ -794,7 +1017,7 @@
                                                                                 if($answer == 'না'){
 
                                                                                     $final_answer = 'নাই';
-                                                                                    
+
                                                                                 }else{
 
                                                                                     $final_answer = 'আছে';
@@ -837,17 +1060,40 @@
 
                                         @endif
 
-                                         <tr>
-                                            <td style="padding-bottom: 10px;" colspan="3">
-                                                <center><h2>মসজিদের মুয়াজ্জিন সম্পর্কিত তথ্য</h2></center>
-                                            </td>
-                                        </tr>
+
 
                                         @if(isset($masjid_muazzin_collection) && count($masjid_muazzin_collection)>0)
+
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" colspan="3">
+                                                    <center><h2>মসজিদের মুয়াজ্জিন সম্পর্কিত তথ্য</h2></center>
+                                                </td>
+                                            </tr>
+                                            {{--MultiINit--}}
+                                            @php
+                                                #Multi Init
+                                                $multi =0;
+                                                $multi_set=[];
+                                                $multi_ans_list=[];
+
+                                            @endphp
 
                                             @foreach($masjid_muazzin_collection as $node => $question_set)
 
                                                 @foreach($question_set as $key => $question)
+
+                                                    {{--Multiple Answer Init--}}
+                                                    @php
+                                                        if (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='multiple')) {
+                                                            $multi = 0;
+                                                            $multi_set=[];
+                                                            $multi_ans_list=[];
+                                                        }else {
+                                                            if(empty($multi_set)&& !in_array($question->question_id,$multi_set)){
+                                                                $multi = 1;
+                                                            }
+                                                        }
+                                                    @endphp
 
                                                     @php
                                                         $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_muazzin_answer_list);
@@ -868,7 +1114,7 @@
                                                                     $q_counter++;
                                                                 @endphp
                                                             @endif
-                                  
+
                                                         @endif
 
                                                         @if(isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='plaintext'))
@@ -886,6 +1132,39 @@
                                                                         {{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}
                                                                     </td>
                                                                 </tr>
+
+                                                        @elseif (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='multiple'))
+
+                                                                @php
+                                                                    $answer_count = \App\Model\MasjidSurveyQuestionAnswer::getMultipleTypeQuestionAnswerCount($masjid_info->masjid_registration_no,$question->question_id);
+
+                                                                @endphp
+
+                                                                @if(($multi>1) && in_array($question->question_id,$multi_set))
+                                                                    @php
+                                                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                                                    $multi_set[]=$question->question_id;
+                                                                    @endphp
+
+                                                                @else
+                                                                    @if($multi==1 &&empty($multi_set))
+                                                                        @php
+                                                                        $q_counter++;
+                                                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                                                            $multi++;
+                                                                            $multi_set[]=$question->question_id;
+                                                                        @endphp
+                                                                    @endif
+                                                                @endif
+
+                                                                @if($answer_count !=0 && count($multi_ans_list)==$answer_count)
+                                                                    <tr><td colspan="3">&nbsp;</td></tr>
+                                                                    <tr>
+                                                                        <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
+                                                                        <td style="padding-bottom: 10px;" width="30px">:</td>
+                                                                        <td style="padding-bottom: 10px;">{{implode(',',$multi_ans_list)}}</td>
+                                                                    </tr>
+                                                                @endif
 
                                                         @else
 
@@ -941,7 +1220,7 @@
                                                                                 if($answer == 'না'){
 
                                                                                     $final_answer = 'না';
-                                                                                    
+
                                                                                 }else{
 
                                                                                     $final_answer = '';
@@ -957,7 +1236,7 @@
                                                                                 if($answer == 'না'){
 
                                                                                     $final_answer = 'নাই';
-                                                                                    
+
                                                                                 }else{
 
                                                                                     $final_answer = 'আছে';
@@ -1002,17 +1281,43 @@
                                         @endif
 
 
-                                         <tr>
-                                            <td style="padding-bottom: 10px;" colspan="3">
-                                                <center><h2>মসজিদ পরিচালনা কমিটি সম্পর্কিত তথ্য</h2></center>
-                                            </td>
-                                        </tr>
+
 
                                         @if(isset($masjid_committee_collection) && count($masjid_committee_collection)>0)
+
+                                            <tr>
+                                                <td style="padding-bottom: 10px;" colspan="3">
+                                                    <center><h2>মসজিদ পরিচালনা কমিটি সম্পর্কিত তথ্য</h2></center>
+                                                </td>
+                                            </tr>
+
+                                            {{--MultiINit--}}
+                                            @php
+
+                                                #Multi Init
+                                                $multi =0;
+                                                $multi_set=[];
+                                                $multi_ans_list=[];
+
+                                            @endphp
 
                                             @foreach($masjid_committee_collection as $node => $question_set)
 
                                                 @foreach($question_set as $key => $question)
+
+
+                                                    {{--Multiple Answer Init--}}
+                                                    @php
+                                                        if (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type !='multiple')) {
+                                                            $multi = 0;
+                                                            $multi_set=[];
+                                                            $multi_ans_list=[];
+                                                        }else {
+                                                            if(empty($multi_set)&& !in_array($question->question_id,$multi_set)){
+                                                                $multi = 1;
+                                                            }
+                                                        }
+                                                    @endphp
 
 
                                                     @php
@@ -1052,6 +1357,39 @@
                                                                     {{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']:''}}
                                                                 </td>
                                                             </tr>
+
+                                                    @elseif (isset($question->survey_questions_option_type) && ($question->survey_questions_option_type=='multiple'))
+
+                                                            @php
+                                                                $answer_count = \App\Model\MasjidSurveyQuestionAnswer::getMultipleTypeQuestionAnswerCount($masjid_info->masjid_registration_no,$question->question_id);
+
+                                                            @endphp
+
+                                                            @if(($multi>1) && in_array($question->question_id,$multi_set))
+                                                                @php
+                                                                $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                                                $multi_set[]=$question->question_id;
+                                                                @endphp
+
+                                                            @else
+                                                                @if($multi==1 &&empty($multi_set))
+                                                                    @php
+                                                                    $q_counter++;
+                                                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                                                        $multi++;
+                                                                        $multi_set[]=$question->question_id;
+                                                                    @endphp
+                                                                @endif
+                                                            @endif
+
+                                                            @if($answer_count !=0 && count($multi_ans_list)==$answer_count)
+                                                                <tr><td colspan="3">&nbsp;</td></tr>
+                                                                <tr>
+                                                                    <td style="padding-bottom: 10px;" width="250px"><strong>{{\App\System::EnglishToBangla(($q_counter))}} ) {{$question->survey_questions_title}} </strong></td>
+                                                                    <td style="padding-bottom: 10px;" width="30px">:</td>
+                                                                    <td style="padding-bottom: 10px;">{{implode(',',$multi_ans_list)}}</td>
+                                                                </tr>
+                                                            @endif
 
                                                     @else
 
@@ -1104,7 +1442,7 @@
                                                                             if($answer == 'না'){
 
                                                                                 $final_answer = 'না';
-                                                                                
+
                                                                             }else{
 
                                                                                 $final_answer = '';
@@ -1120,7 +1458,7 @@
                                                                             if($answer == 'না'){
 
                                                                                 $final_answer = 'নাই';
-                                                                                
+
                                                                             }else{
 
                                                                                 $final_answer = 'আছে';
