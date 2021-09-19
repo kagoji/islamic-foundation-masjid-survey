@@ -1502,6 +1502,49 @@
 
                                         @endif
 
+
+                                        <tr><td colspan="3">&nbsp;</td></tr>
+                                        <tr>
+                                            <td style="padding-bottom: 10px;" width="250px">
+                                                <strong>ব্যাংক হিসাব নাম</strong>
+                                            </td>
+                                            <td style="padding-bottom: 10px;" width="30px">:</td>
+                                            <td style="padding-bottom: 10px;">
+                                                {{isset($masjid_info->masjid_bank_acc_name)? $masjid_info->masjid_bank_acc_name :''}}
+                                            </td>
+                                        </tr>
+                                        <tr><td colspan="3">&nbsp;</td></tr>
+                                        <tr>
+                                            <td style="padding-bottom: 10px;" width="250px">
+                                                <strong>ব্যাংক হিসাব নম্বর</strong>
+                                            </td>
+                                            <td style="padding-bottom: 10px;" width="30px">:</td>
+                                            <td style="padding-bottom: 10px;">
+                                                {{isset($masjid_info->masjid_bank_acc_number)? $masjid_info->masjid_bank_acc_number :''}}
+                                            </td>
+                                        </tr>
+                                        <tr><td colspan="3">&nbsp;</td></tr>
+                                        <tr>
+                                            <td style="padding-bottom: 10px;" width="250px">
+                                                <strong>ব্যাংকের নাম</strong>
+                                            </td>
+                                            <td style="padding-bottom: 10px;" width="30px">:</td>
+                                            <td style="padding-bottom: 10px;">
+                                                {{isset($masjid_info->masjid_bank_name)? $masjid_info->masjid_bank_name :''}}
+                                            </td>
+                                        </tr>
+                                        <tr><td colspan="3">&nbsp;</td></tr>
+                                        <tr>
+                                            <td style="padding-bottom: 10px;" width="250px">
+                                                <strong>ব্যাংকের শাখার নাম</strong>
+                                            </td>
+                                            <td style="padding-bottom: 10px;" width="30px">:</td>
+                                            <td style="padding-bottom: 10px;">
+                                                {{isset($masjid_info->masjid_bank_branch_name)? $masjid_info->masjid_bank_branch_name :''}}
+                                            </td>
+                                        </tr>
+            
+
                                         <tr><td colspan="3">&nbsp;</td></tr>
                                         <tr>
                                             <td style="padding-bottom: 10px;" width="250px">

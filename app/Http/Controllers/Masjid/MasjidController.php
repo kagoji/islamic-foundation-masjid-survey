@@ -685,8 +685,8 @@ class MasjidController extends Controller
             $data['masjid_imam_answer_list'] = $masjid_imam_answer_list;
             $data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
 
-            // return view('masjid.details', $data);
-            return view('masjid.new-details', $data);
+            // return view('masjid.new-details', $data);
+            return view('masjid.new', $data);
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
@@ -812,6 +812,11 @@ class MasjidController extends Controller
             $masjid_profile['masjid_info_provider_mobile'] = $request->input('masjid_info_provider_mobile');
             $masjid_profile['masjid_info_provider_nid'] = $request->input('masjid_info_provider_nid');
             $masjid_profile['masjid_info_provider_address'] = $request->input('masjid_info_provider_address');
+
+            $masjid_profile['masjid_bank_acc_name'] = $request->input('masjid_bank_acc_name');
+            $masjid_profile['masjid_bank_acc_number'] = $request->input('masjid_bank_acc_number');
+            $masjid_profile['masjid_bank_name'] = $request->input('masjid_bank_name');
+            $masjid_profile['masjid_bank_branch_name'] = $request->input('masjid_bank_branch_name');
 
             $profile_update = MasjidProfile::where('id', $masjid_id)->update($masjid_profile);
 

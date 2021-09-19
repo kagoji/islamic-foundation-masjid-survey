@@ -1,0 +1,139 @@
+
+
+
+body {
+    font-family:  'Arial', 'solaimanlipinormal', sans-serif;
+}
+
+.mosqHeader {
+    padding: 20px 0;
+    border-bottom: 1px solid #dee2e6!important;
+}
+
+.mosqHeaderLog {
+    max-width: 550px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.container {
+    max-width: 1000px;
+}
+
+label {
+    font-size: 18px;
+    color: #666;
+    font-weight: 500;
+}
+label b {
+    font-weight: inherit;
+}
+
+.infoData {
+    background: #f6f6f6;
+    /*font-size: 18px;*/
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.infoItem label{
+    font-size: 14px;
+}
+
+.mosqueProfileInfo {
+    margin-top: 40px;
+}
+
+.mosqueProfileImgInner {
+    position: relative;
+    z-index: 1;
+}
+
+.mosqueProfileImgInner img{
+    border: 3px solid #fff;
+}
+
+.mosqueProfileImgInner:before {
+    position: absolute;
+    content: "";
+    top: -7px;
+    left: -7px;
+    right: -7px;
+    bottom: -7px;
+    background: #107842;
+    z-index: -1
+}
+
+.infoInner {
+    padding-left: 30px;
+}
+
+.infoInner p {
+    /*display: flex;*/
+    padding-left: 30px;
+    position: relative;
+}
+
+.infoInner p i {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: #a9a9a9;
+    font-size: 14px;
+}
+
+.secPad {
+    padding: 50px 0;
+    position: relative;
+}
+
+.bgGray {
+    position: relative;
+    z-index: 1;
+    background: #fbfbfb ;
+    /*background: #f5faf7 ;*/
+}
+
+.bgGray:before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "";
+    width: 100%;
+    height: 100%;
+    background:  url("/img/Vintage_Pattern.png");
+    z-index: -1;
+    opacity: 0.04;
+}
+
+.mosqName {
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    margin-top: 0;
+}
+
+.infoInner p {
+    /*font-size: 18px;*/
+    font-size: 16px;
+    line-height: 26px;
+    margin-bottom: 10px;
+    color: #333;
+}
+.secTitle {
+    font-size: 30px;
+    font-weight: 600;
+    border-bottom: 1px  solid #ccc;
+    padding-bottom: 10px;
+}
+.mosqueInfoTop {
+    margin-bottom: 70px;
+}
+@media (max-width: 767px) {
+    .mosqueProfileImg {
+        margin-bottom: 40px;
+    }
+    .infoInner {
+        padding-left: 0;
+    }
+}
