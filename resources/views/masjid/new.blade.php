@@ -2,7 +2,7 @@
 @section('Css')
     <style>
         .mainBody .container {
-            max-width: 1000px !important;
+            max-width: 1170px !important;
         }
     </style>
 
