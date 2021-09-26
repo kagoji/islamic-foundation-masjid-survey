@@ -1184,12 +1184,13 @@
                                 <h3 class="secTitle"> মসজিদ ব্যাংক অ্যাকাউন্ট সম্পর্কিত তথ্য </h3>
                             </div>
 
-                            <div class="col-md-4 col-sm-12 col-12">
+                            <div class=" col-12">
                                 <div class="mosqueProfileInfo">
                                     <div class="mosqueProfileInfoInner">
-                                        <div class="infoItem mb-3">
-                                            <label><b>মসজিদের ব্যাংক অ্যাকাউন্ট আছে কি না ?</b></label>
-                                            <div class="infoData form-control">{{(isset($masjid_info->is_masjid_bank_acc)&&($masjid_info->is_masjid_bank_acc==1))? 'হ্যা' :'না'}}</div>
+                                        <div class="infoItem mb-3" style="padding-left: 14px;">
+                                            <h4 >
+                                                <b>মসজিদের ব্যাংক অ্যাকাউন্ট আছে কি না ? :</b> {{(isset($masjid_info->is_masjid_bank_acc)&&($masjid_info->is_masjid_bank_acc==1))? 'হ্যা' :'না'}}
+                                            </h4>
                                         </div>
                                     </div>
                                 </div>
