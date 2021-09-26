@@ -1174,67 +1174,70 @@
         </div>
 
         {{-- Bank Account--}}
-        <div class="secPad">
-            <div class="mosqueMainBody">
-                <div class="container">
-                    <div class="row">
+        @if(isset($masjid_info->is_masjid_bank_acc)&&($masjid_info->is_masjid_bank_acc==1))
+            <div class="secPad">
+                <div class="mosqueMainBody">
+                    <div class="container">
+                        <div class="row">
 
-                        <div class="col-12">
-                            <h3 class="secTitle"> মসজিদ ব্যাংক অ্যাকাউন্ট সম্পর্কিত তথ্য </h3>
-                        </div>
+                            <div class="col-12">
+                                <h3 class="secTitle"> মসজিদ ব্যাংক অ্যাকাউন্ট সম্পর্কিত তথ্য </h3>
+                            </div>
 
-                        <div class="col-md-4 col-sm-12 col-12">
-                            <div class="mosqueProfileInfo">
-                                <div class="mosqueProfileInfoInner">
-                                    <div class="infoItem mb-3">
-                                        <label><b>ব্যাংক হিসাব নাম</b></label>
-                                        <div class="infoData form-control">{{isset($masjid_info->masjid_bank_acc_name)? $masjid_info->masjid_bank_acc_name :''}}</div>
+                            <div class="col-md-4 col-sm-12 col-12">
+                                <div class="mosqueProfileInfo">
+                                    <div class="mosqueProfileInfoInner">
+                                        <div class="infoItem mb-3">
+                                            <label><b>ব্যাংক হিসাব নাম</b></label>
+                                            <div class="infoData form-control">{{isset($masjid_info->masjid_bank_acc_name)? $masjid_info->masjid_bank_acc_name :''}}</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="col-md-4 col-sm-12 col-12">
-                            <div class="mosqueProfileInfo">
-                                <div class="mosqueProfileInfoInner">
-                                    <div class="infoItem mb-3">
-                                        <label><b>ব্যাংক হিসাব নম্বর</b></label>
-                                        <div class="infoData form-control">{{isset($masjid_info->masjid_bank_acc_number)? $masjid_info->masjid_bank_acc_number :''}}</div>
+                            <div class="col-md-4 col-sm-12 col-12">
+                                <div class="mosqueProfileInfo">
+                                    <div class="mosqueProfileInfoInner">
+                                        <div class="infoItem mb-3">
+                                            <label><b>ব্যাংক হিসাব নম্বর</b></label>
+                                            <div class="infoData form-control">{{isset($masjid_info->masjid_bank_acc_number)? $masjid_info->masjid_bank_acc_number :''}}</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="col-md-4 col-sm-12 col-12">
-                            <div class="mosqueProfileInfo">
-                                <div class="mosqueProfileInfoInner">
-                                    <div class="infoItem mb-3">
-                                        <label><b>ব্যাংকের নাম</b></label>
-                                        <div class="infoData form-control">{{isset($masjid_info->masjid_bank_name)? $masjid_info->masjid_bank_name :''}}</div>
+                            <div class="col-md-4 col-sm-12 col-12">
+                                <div class="mosqueProfileInfo">
+                                    <div class="mosqueProfileInfoInner">
+                                        <div class="infoItem mb-3">
+                                            <label><b>ব্যাংকের নাম</b></label>
+                                            <div class="infoData form-control">{{isset($masjid_info->masjid_bank_name)? $masjid_info->masjid_bank_name :''}}</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="col-md-4 col-sm-12 col-12">
-                            <div class="mosqueProfileInfo">
-                                <div class="mosqueProfileInfoInner">
-                                    <div class="infoItem mb-3">
-                                        <label><b>ব্যাংকের শাখার নাম</b></label>
-                                        <div class="infoData form-control">{{isset($masjid_info->masjid_bank_branch_name)? $masjid_info->masjid_bank_branch_name :''}}</div>
+                            <div class="col-md-4 col-sm-12 col-12">
+                                <div class="mosqueProfileInfo">
+                                    <div class="mosqueProfileInfoInner">
+                                        <div class="infoItem mb-3">
+                                            <label><b>ব্যাংকের শাখার নাম</b></label>
+                                            <div class="infoData form-control">{{isset($masjid_info->masjid_bank_branch_name)? $masjid_info->masjid_bank_branch_name :''}}</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
+
+
                         </div>
-
-
                     </div>
                 </div>
             </div>
-        </div>
+        @endif
+
 
         {{-- Informer Information--}}
-        <div class="secPad bgGray">
+        <div class="secPad {{isset($masjid_info->is_masjid_bank_acc)&&($masjid_info->is_masjid_bank_acc ==1)? 'bgGray':''}} ">
             <div class="mosqueMainBody">
                 <div class="container">
                     <div class="row">

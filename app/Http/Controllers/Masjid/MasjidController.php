@@ -794,7 +794,12 @@ class MasjidController extends Controller
 
             $validator = Validator::make($request->all(), [
                 'masjid_info_provider_name' => 'required',
-                'masjid_info_provider_address' => 'required'
+                'masjid_info_provider_mobile' => 'required|numeric',
+                'masjid_info_provider_nid' => 'numeric',
+                'masjid_bank_acc_name' => 'required_if:is_masjid_bank_acc,1',
+                'masjid_bank_acc_number' => 'required_if:is_masjid_bank_acc,1',
+                'masjid_bank_name' => 'required_if:is_masjid_bank_acc,1',
+                'masjid_bank_branch_name' => 'required_if:is_masjid_bank_acc,1',
             ]);
 
             if ($validator->fails()) {
@@ -813,10 +818,14 @@ class MasjidController extends Controller
             $masjid_profile['masjid_info_provider_nid'] = $request->input('masjid_info_provider_nid');
             $masjid_profile['masjid_info_provider_address'] = $request->input('masjid_info_provider_address');
 
-            $masjid_profile['masjid_bank_acc_name'] = $request->input('masjid_bank_acc_name');
-            $masjid_profile['masjid_bank_acc_number'] = $request->input('masjid_bank_acc_number');
-            $masjid_profile['masjid_bank_name'] = $request->input('masjid_bank_name');
-            $masjid_profile['masjid_bank_branch_name'] = $request->input('masjid_bank_branch_name');
+            if($request->input('is_masjid_bank_acc')==1){
+                $masjid_profile['is_masjid_bank_acc'] = $request->input('is_masjid_bank_acc');
+                $masjid_profile['masjid_bank_acc_name'] = $request->input('masjid_bank_acc_name');
+                $masjid_profile['masjid_bank_acc_number'] = $request->input('masjid_bank_acc_number');
+                $masjid_profile['masjid_bank_name'] = $request->input('masjid_bank_name');
+                $masjid_profile['masjid_bank_branch_name'] = $request->input('masjid_bank_branch_name');
+            }
+
 
             $profile_update = MasjidProfile::where('id', $masjid_id)->update($masjid_profile);
 
@@ -901,12 +910,12 @@ class MasjidController extends Controller
                 return redirect()->back()->with('message','Content Position Updated Successfully');
 
             }catch (\Exception $e){
-                
+
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
                 return redirect()->back()->with('errormessage','Something wrong happend content update');
             }
-            
+
         }else return redirect()->back()->withErrors($v)->withInput();
     }
 
@@ -983,19 +992,19 @@ class MasjidController extends Controller
                             'survey_questions_option_position' =>$key+1,
                             'updated_at' => $now
                         ));
-                        
+
                 }
 
                 \App\System::EventLogWrite('update,masjid_survey_question_options',json_encode($all_id));
                 return redirect()->back()->with('message','Content Position Updated Successfully');
 
             }catch (\Exception $e){
-                
+
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
                 return redirect()->back()->with('errormessage','Something wrong happend content update');
             }
-            
+
         }else return redirect()->back()->withErrors($v)->withInput();
     }
 

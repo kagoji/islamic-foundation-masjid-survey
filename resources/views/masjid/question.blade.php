@@ -709,6 +709,22 @@
                                     <div class="col-md-10">
 
                                         <div class="form-group">
+                                            <label for="form-field"># মসজিদের ব্যাংক অ্যাকাউন্ট আছে কি না ? : </label>
+                                            <label class="radio-inline">
+                                                <input type="radio" class="green"
+                                                       name="is_masjid_bank_acc"
+                                                       value="1" {{isset($masjid_info->is_masjid_bank_acc) && ($masjid_info->is_masjid_bank_acc==1)?'checked':''}} >
+                                                       হ্যা
+                                            </label>
+                                            <label class="radio-inline">
+                                                <input type="radio" class="green"
+                                                       name="is_masjid_bank_acc"
+                                                       value="0" {{isset($masjid_info->is_masjid_bank_acc) && ($masjid_info->is_masjid_bank_acc==0)?'checked':''}} >
+                                                       না
+                                            </label>
+                                        </div>
+
+                                        <div class="form-group">
                                             <label for="form-field">ব্যাংক হিসাব নাম : </label>
                                             <input type="text" id="form-field-3" class="form-control" name="masjid_bank_acc_name" value="{{isset($masjid_info->masjid_bank_acc_name)? $masjid_info->masjid_bank_acc_name :''}}">
                                         </div>
@@ -727,7 +743,7 @@
                                             <label for="form-field">ব্যাংকের শাখার নাম : </label>
                                             <input type="text" id="form-field-3" class="form-control" name="masjid_bank_branch_name" value="{{isset($masjid_info->masjid_bank_branch_name)? $masjid_info->masjid_bank_branch_name :''}}">
                                         </div>
-                                        
+
                                         <div class="form-group">
                                             <label for="form-field">তথ্য প্রদানকারীর নাম : </label>
                                             <input type="text" id="form-field-3" class="form-control" name="masjid_info_provider_name" value="{{isset($masjid_info->masjid_info_provider_name)? $masjid_info->masjid_info_provider_name :''}}">
