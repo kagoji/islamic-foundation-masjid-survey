@@ -795,7 +795,6 @@ class MasjidController extends Controller
             $validator = Validator::make($request->all(), [
                 'masjid_info_provider_name' => 'required',
                 'masjid_info_provider_mobile' => 'required|numeric',
-                'masjid_info_provider_nid' => 'numeric',
                 'masjid_bank_acc_name' => 'required_if:is_masjid_bank_acc,1',
                 'masjid_bank_acc_number' => 'required_if:is_masjid_bank_acc,1',
                 'masjid_bank_name' => 'required_if:is_masjid_bank_acc,1',
