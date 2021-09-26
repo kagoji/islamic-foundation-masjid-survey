@@ -1189,7 +1189,7 @@
                                     <div class="mosqueProfileInfoInner">
                                         <div class="infoItem mb-3">
                                             <label><b>মসজিদের ব্যাংক অ্যাকাউন্ট আছে কি না ?</b></label>
-                                            <div class="infoData form-control">{{isset($masjid_info->is_masjid_bank_acc)&&($masjid_info->is_masjid_bank_acc==1)? 'হ্যা' :'না'}}</div>
+                                            <div class="infoData form-control">{{(isset($masjid_info->is_masjid_bank_acc)&&($masjid_info->is_masjid_bank_acc==1))? 'হ্যা' :'না'}}</div>
                                         </div>
                                     </div>
                                 </div>
