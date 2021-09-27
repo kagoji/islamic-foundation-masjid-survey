@@ -179,7 +179,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::get('/question/position/update', array('as' => 'Question Position Update', 'task' => 'view', 'uses' => 'Masjid\MasjidController@PositionUpdate'));
 
         Route::get('/question/option/position', array('as' => 'Question Option Position', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidQuestionOptionPosition'));
-        
+
         Route::get('/question/option/position/update', array('as' => 'Question Option Position Update', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidQuestionOptionPositionUpdate'));
 
 
@@ -299,6 +299,23 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
 
     });
 //});
+
+#############################
+## Survey-staff APP Middleware
+#############################
+Route::group(['prefix' => 'app/survey-app'], function () {
+
+    #Login
+    Route::get('/', array('as' => 'app-signin-page', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppController@AppLoginPage'));
+    Route::get('/login', array('as' => 'app-signin-page', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppController@AppLoginPage'));
+    Route::post('/login', array('as' => 'app-signin-page', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppController@AppAuthentication'));
+
+    Route::group(['channel' => 'survey-staff', 'middleware' => ['survey_app_auth','is_role', 'is_permission']], function () {
+        Route::get('/profile', array('as' => 'App Profile', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppController@AppProfilePage'));
+        Route::get('/auth/logout/{email}', array('as' => 'App Signout', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppController@AppAuthLogout'));
+    });
+
+});
 
 
 

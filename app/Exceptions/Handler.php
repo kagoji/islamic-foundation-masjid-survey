@@ -2,9 +2,11 @@
 
 namespace App\Exceptions;
 
-use App\System;
 use Exception;
+use App\System;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class Handler extends ExceptionHandler
 {
@@ -47,7 +49,14 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        return parent::render($request, $exception);
+        //return parent::render($request, $exception);
+        if ($exception instanceof NotFoundHttpException) {
+
+            if(strpos(\Request::fullUrl(),'/app/survey-app') !== false)
+                return redirect()->guest('/app/survey-app/login');
+            else return redirect('/');
+
+        }
         if(!empty($exception->getMessage())){
 
             $message = "Message : ".$exception->getMessage().", File : ".$exception->getFile().", Line : ".$exception->getLine();

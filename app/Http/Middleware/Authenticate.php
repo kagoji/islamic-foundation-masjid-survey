@@ -16,7 +16,7 @@ class Authenticate extends Middleware
     protected function redirectTo($request)
     {
         if (! $request->expectsJson()) {
-            Log::debug('Prefix '.$request->route()->getPrefix());
+            Log::debug('Prefix1 '.$request->route()->getPrefix());
 
             /*if(in_array($request->route()->getPrefix(),['/admin','/admin-staff','/survey-staff'])){
                 Log::debug('PrefixPath '.url('/'));
