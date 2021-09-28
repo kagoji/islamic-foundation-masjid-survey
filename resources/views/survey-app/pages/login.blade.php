@@ -3,7 +3,7 @@
     <div class="loginBody">
         <div class="topImg">
             <div class="imgWrap">
-                <img src="{{asset('survey-app/img/decorative_ramadan_kareem_background_in_gold_and_white_0104.jpg')}}" alt="img" class="img-fluid">
+                <img src="{{asset('survey-app/img/islami-foundation-logo.png')}}" alt="img" class="img-fluid">
             </div>
         </div>
         <div class="loginFormWrap">
