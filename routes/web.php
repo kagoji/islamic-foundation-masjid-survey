@@ -316,8 +316,19 @@ Route::group(['prefix' => 'app/survey-app'], function () {
 
         #MasjidRegostration
         #MasjidAdd
-        Route::get('/masjid/registration', array('as' => 'Masjid Registration', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppMasjidController@AppMasjidRegistrationPage'));
-        Route::post('/masjid/registration', array('as' => 'Masjid Registration', 'task' => 'create', 'uses' => 'SurveyApp\SurveyAppMasjidController@AppMasjidRegistrationPage'));
+        Route::get('/masjid/registration', array('as' => 'App Masjid Registration', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppMasjidController@AppMasjidRegistrationPage'));
+        Route::post('/masjid/registration', array('as' => 'App Masjid Registration', 'task' => 'create', 'uses' => 'SurveyApp\SurveyAppMasjidController@AppMasjidRegistrationSubmit'));
+        Route::get('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'App Masjid Survey Questions', 'task' => 'create', 'uses' => 'SurveyApp\SurveyAppMasjidController@AppMasjidSurveyQuestionPage'));
+        Route::post('/masjid/survey/questions/{encrypt_masjid_id}', array('as' => 'App Masjid Survey Questions', 'task' => 'create', 'uses' => 'SurveyApp\SurveyAppMasjidController@AppMasjidSurveyQuestionSubmit'));
+        Route::post('/masjid/provider/info/save/{encrypt_masjid_id}', array('as' => 'App Masjid Provider Info', 'task' => 'create', 'uses' => 'SurveyApp\SurveyAppMasjidController@AppMasjidProviderInfoSubmit'));
+
+        #Masjid Detail
+        Route::get('/masjid/details/information/{encrypt_masjid_id}', array('as' => 'App Masjid Details Information', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppMasjidController@AppMasjidInformationDetails'));
+
+        #AjaxUpazilaList
+        Route::get('/get-district/by-division-{division_id}', array('as' => 'App Get District List', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppMasjidController@getDistrictListByDivison'));
+        Route::get('/get-upazila/by-district-{district_id}', array('as' => 'App Get Upazila List', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppMasjidController@getUpazilaListByDistrict'));
+        Route::get('/get-union/by-upazila-{upazila_id}', array('as' => 'App Get Union List', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppMasjidController@getUnionListByUpazila'));
 
     });
 

@@ -11,6 +11,7 @@
 /*Base font*/
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css");
+@import url("https://masjid.apigate.pro/assets/plugins/iCheck/skins/minimal/_all.css");
 * {
   margin: 0;
   padding: 0; }
@@ -19,105 +20,120 @@ body {
   max-width: 414px;
   width: 100%;
   margin: 0 auto;
-  font-family: 'Poppins', sans-serif;
-  position: relative;
-  overflow-x: hidden; }
+  font-family: 'solaimanlipinormal', 'Poppins', sans-serif;
+  position: relative; }
 
-.loginBody {
+.goBack {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 40px;
+  height: 40px;
+  padding-right: 5px;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  height: 100vh; }
-  .loginBody .topImg {
-    margin-bottom: 30px;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  font-size: 30px;
+  background: #fff;
+  -webkit-box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
+  border-radius: 50%; }
+
+.loginBody .topImg {
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 1; }
+  .loginBody .topImg .homeImg {
+    max-width: 300px;
+    width: 100%;
+    padding-top: 50px;
+    margin: 0 auto; }
+  .loginBody .topImg .profileImg {
+    padding-top: 40px;
     position: relative;
-    z-index: 1; }
-    .loginBody .topImg .profileImg {
-      padding-top: 40px;
-      position: relative; }
-      .loginBody .topImg .profileImg .profileImgWrap {
-        width: 200px;
-        height: 200px;
-        overflow: hidden;
-        border-radius: 50%;
-        display: -webkit-box;
-        display: -ms-flexbox;
-        display: flex;
-        -webkit-box-align: center;
-        -ms-flex-align: center;
-        align-items: center;
-        -webkit-box-pack: center;
-        -ms-flex-pack: center;
-        justify-content: center;
-        background: #ccc;
-        padding: 5px; }
-        .loginBody .topImg .profileImg .profileImgWrap img {
-          width: 100%; }
-      .loginBody .topImg .profileImg .uploadImg {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        background: #fff;
-        display: -webkit-box;
-        display: -ms-flexbox;
-        display: flex;
-        -webkit-box-align: center;
-        -ms-flex-align: center;
-        align-items: center;
-        -webkit-box-pack: center;
-        -ms-flex-pack: center;
-        justify-content: center;
-        -webkit-box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
-        box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
-        color: #999; }
-        .loginBody .topImg .profileImg .uploadImg label {
-          margin: 0; }
-          .loginBody .topImg .profileImg .uploadImg label input[type="file"] {
-            display: none; }
-      .loginBody .topImg .profileImg.mosqImg .profileImgWrap {
-        border-radius: 10px; }
+    text-align: center; }
+    .loginBody .topImg .profileImg .profileImgWrap {
+      width: 200px;
+      height: 200px;
+      overflow: hidden;
+      border-radius: 50%;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      justify-content: center;
+      background: #ccc;
+      padding: 5px;
+      margin: 0 auto; }
+      .loginBody .topImg .profileImg .profileImgWrap img {
+        width: 100%; }
+    .loginBody .topImg .profileImg .uploadImg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #fff;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      justify-content: center;
+      -webkit-box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+      color: #999; }
+      .loginBody .topImg .profileImg .uploadImg label {
+        margin: 0; }
+        .loginBody .topImg .profileImg .uploadImg label input[type="file"] {
+          display: none; }
+    .loginBody .topImg .profileImg.mosqImg .profileImgWrap {
+      border-radius: 10px; }
 
 .profileBody {
-  background: #28a745; }
-  .profileBody:before {
-    position: absolute;
-    content: "";
-    top: -10px;
-    left: 20px;
-    width: 200px;
-    height: 200px;
-    background: #fff;
-    border-radius: 50%;
-    -webkit-transform: translate(-50%, -50%);
-    -ms-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-    opacity: .15; }
-  .profileBody:after {
-    position: absolute;
-    content: "";
-    top: -60px;
-    right: 90px;
-    width: 200px;
-    height: 200px;
-    background: #fff;
-    border-radius: 50%;
-    -webkit-transform: translate(50%, -50%);
-    -ms-transform: translate(50%, -50%);
-    transform: translate(50%, -50%);
-    opacity: 0.1; }
+  background: #28a745;
+  background: url("../img/bgShape.png") no-repeat scroll top center/100%;
+  /*
+  &:before {
+      position: absolute;
+      content: "";
+      top: -10px;
+      left: 20px;
+      width: 200px;
+      height: 200px;
+      background: #fff;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      opacity: .15;
+    }
+
+    &:after {
+      position: absolute;
+      content: "";
+      top: -60px;
+      right: 90px;
+      width: 200px;
+      height: 200px;
+      background: #fff;
+      border-radius: 50%;
+      transform: translate(50%, -50%);
+      opacity: 0.1;
+    }
+    */ }
 
 .regBtn {
   padding-top: 20px;
@@ -130,8 +146,9 @@ body {
   padding: 30px 50px;
   width: 100%;
   background: #fff;
-  position: relative; }
-  .loginFormWrap:after {
+  position: relative;
+  min-height: 450px;
+  /*&:after {
     position: absolute;
     content: "";
     top: 0;
@@ -140,15 +157,23 @@ body {
     height: 150px;
     background: #fff;
     border-radius: 50%;
-    -webkit-transform: translate(50%, -50%);
-    -ms-transform: translate(50%, -50%);
     transform: translate(50%, -50%);
-    opacity: 0.1; }
+    opacity: 0.1;
+  }*/ }
   .loginFormWrap .loginTitle {
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 400;
     margin-bottom: 30px;
-    color: #107842; }
+    color: #107842;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between; }
   .loginFormWrap .loginForm .form-group {
     margin-bottom: 30px; }
     .loginFormWrap .loginForm .form-group .loginInput {
@@ -195,20 +220,26 @@ body {
     padding: 230px 15px 30px;
     margin-top: -200px;
     font-size: 13px; }
-    .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr th, .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr td {
-      padding: 5px 0;
-      vertical-align: middle; }
-      .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr th .dropdown .dropdown-menu, .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr td .dropdown .dropdown-menu {
-        padding: 5px;
-        min-width: 110px;
-        margin: 0; }
-        .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr th .dropdown .dropdown-menu .dropdown-item, .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr td .dropdown .dropdown-menu .dropdown-item {
-          padding: 5px 10px;
-          font-size: 13px; }
-          .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr th .dropdown .dropdown-menu .dropdown-item i, .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr td .dropdown .dropdown-menu .dropdown-item i {
-            margin-right: 5px; }
-      .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr th:last-child, .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr td:last-child {
-        text-align: right; }
+    .loginFormWrap.mosqListWrap .mosqList .table-responsive .table {
+      margin: 0; }
+      .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr th, .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr td {
+        padding: 5px 0;
+        vertical-align: middle; }
+        .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr th .dropdown .dropdown-menu, .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr td .dropdown .dropdown-menu {
+          padding: 5px;
+          min-width: 110px;
+          margin: 0; }
+          .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr th .dropdown .dropdown-menu .dropdown-item, .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr td .dropdown .dropdown-menu .dropdown-item {
+            padding: 5px 10px;
+            font-size: 13px; }
+            .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr th .dropdown .dropdown-menu .dropdown-item i, .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr td .dropdown .dropdown-menu .dropdown-item i {
+              margin-right: 5px; }
+        .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr th:last-child, .loginFormWrap.mosqListWrap .mosqList .table-responsive .table tr td:last-child {
+          text-align: right; }
+    .loginFormWrap.mosqListWrap .mosqList.mosqListTable .table-responsive {
+      height: 250px;
+      overflow-x: hidden;
+      overflow-y: auto; }
 
 .regForm .formTitle {
   font-size: 18px;
@@ -270,11 +301,11 @@ body {
     .uploadMosqPic .mosqImg .profileImgWrap {
       overflow: hidden;
       border-radius: 10px;
-      background: #28a745;
-      padding: 5px;
+      -webkit-box-shadow: 0 0 0 5px #28a745;
+      box-shadow: 0 0 0 5px #28a745;
+      max-height: 260px;
       margin-bottom: 20px; }
       .uploadMosqPic .mosqImg .profileImgWrap img {
-        border: 2px solid #fff;
         border-radius: 5px; }
     .uploadMosqPic .mosqImg .uploadImg label {
       background: #28a745;
@@ -300,3 +331,177 @@ body {
 
 .submitForm {
   padding-top: 20px; }
+
+.regNo {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: auto auto auto auto auto auto auto auto auto auto auto auto;
+  grid-template-columns: auto auto auto auto auto auto auto auto auto auto auto auto;
+  grid-gap: 5px; }
+  .regNo .noBox {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    background: #28a745;
+    color: #fff;
+    height: 30px;
+    font-weight: 500;
+    font-size: 16px;
+    border-radius: 5px; }
+
+.editAccordion .card {
+  margin-bottom: 10px; }
+  .editAccordion .card .card-header {
+    border: none;
+    position: relative;
+    font-weight: 600;
+    color: #787878;
+    -webkit-transition: all 0.3s;
+    -o-transition: all 0.3s;
+    transition: all 0.3s; }
+    .editAccordion .card .card-header[aria-expanded="true"] {
+      background: #28a745;
+      color: #fff; }
+      .editAccordion .card .card-header[aria-expanded="true"] .icon i {
+        -webkit-transform: rotate(90deg);
+        -ms-transform: rotate(90deg);
+        transform: rotate(90deg); }
+    .editAccordion .card .card-header .icon {
+      position: absolute;
+      top: 0;
+      right: 0;
+      font-size: 26px;
+      width: 40px;
+      height: 100%;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      justify-content: center; }
+      .editAccordion .card .card-header .icon i {
+        -webkit-transition: all 0.3s;
+        -o-transition: all 0.3s;
+        transition: all 0.3s; }
+
+.mosqHeader {
+  padding: 20px 0; }
+
+.mosqHeaderLog {
+  max-width: 550px;
+  width: 100%;
+  margin: 0 auto; }
+
+.container {
+  max-width: 1000px; }
+
+label {
+  font-size: 18px;
+  color: #666;
+  font-weight: 500; }
+
+label b {
+  font-weight: inherit; }
+
+.infoData {
+  background: #f6f6f6;
+  font-size: 18px;
+  font-weight: 700; }
+
+.mosqueProfileInfo {
+  margin-top: 10px; }
+
+.mosqueProfileImgInner {
+  position: relative;
+  border: 3px solid #fff; }
+
+.mosqueProfileImgInner:before {
+  position: absolute;
+  content: "";
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: #107842;
+  z-index: -1; }
+
+.infoInner {
+  padding-left: 30px; }
+
+.infoInner p {
+  /*display: flex;*/
+  padding-left: 30px;
+  position: relative; }
+
+.infoInner p i {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  color: #a9a9a9;
+  font-size: 14px; }
+
+.secPad {
+  padding: 50px 0;
+  position: relative; }
+
+.bgGray {
+  position: relative;
+  z-index: 1;
+  background: #fbfbfb;
+  /*background: #f5faf7 ;*/ }
+
+.bgGray:before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  content: "";
+  width: 100%;
+  height: 100%;
+  background: url("../img/Vintage_Pattern.png");
+  z-index: -1;
+  opacity: 0.04; }
+
+.mosqName {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 20px; }
+
+.infoInner p {
+  font-size: 18px;
+  line-height: 26px;
+  margin-bottom: 10px;
+  color: #333; }
+
+.secTitle {
+  font-size: 30px;
+  font-weight: 600;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px; }
+
+.mosqueInfoTop {
+  margin-bottom: 70px; }
+
+@media (max-width: 767px) {
+  .mosqueProfileImg {
+    margin-bottom: 40px; }
+  .infoInner {
+    padding-left: 0; } }
+
+.editFormInner .form-group .radio-inline {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center; }
+  .editFormInner .form-group .radio-inline .iradio_minimal-green {
+    margin-right: 10px; }

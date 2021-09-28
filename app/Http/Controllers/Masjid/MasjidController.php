@@ -231,7 +231,7 @@ class MasjidController extends Controller
     }
 
     /**
-     * Masjid Survey Question Submit Submit
+     * Masjid Survey Question Submit
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
 

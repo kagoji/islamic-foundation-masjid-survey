@@ -16,8 +16,36 @@
             @endif
 
         </div>
+        <div class="row">
+            <div class="col-md-12">
+                @if ($errors->count() > 0 )
+                    <div class="alert alert-danger">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                        <h6>The following errors have occurred:</h6>
+                        <ul>
+                            @foreach( $errors->all() as $message )
+                                <li>{{ $message }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+                @if (Session::has('message'))
+                    <div class="alert alert-success" role="alert">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                        {{ Session::get('message') }}
+                    </div>
+                @endif
+                @if (Session::has('errormessage'))
+                    <div class="alert alert-danger" role="alert">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                        {{ Session::get('errormessage') }}
+                    </div>
+                @endif
+            </div>
+        </div>
         <div class="loginFormWrap mosqListWrap">
-            <h2 class="loginTitle">Masjid List</h2>
+            <h2 class="loginTitle">Masjid List <span class="addBtn">
+                <a href="{{url('/app/survey-app/masjid/registration')}}" class="btn btn-success ">+ add new</a></span></h2>
             <div class="mosqList">
                 <div class="table-responsive">
                     <table class="table">
@@ -40,8 +68,8 @@
                                                 <i class="fa fa-cog"></i>
                                             </button>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                <a class="dropdown-item" href="#"><i class="fa fa-pencil "></i> Edit</a>
-                                                <a class="dropdown-item" href="#"><i class="fa fa-file-text-o"></i>  View Details</a>
+                                                <a class="dropdown-item" href="{{url($prefix.'/masjid/survey/questions',base64_encode($masjid->id))}}" ><i class="fa fa-pencil "></i> Edit</a>
+                                                <a class="dropdown-item" href="{{url($prefix.'/masjid/details/information',base64_encode($masjid->id))}}" ><i class="fa fa-file-text-o"></i>  View Details</a>
                                             </div>
                                         </div>
                                     </td>

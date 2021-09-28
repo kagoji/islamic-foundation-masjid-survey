@@ -19,6 +19,8 @@
         <!-- end: META -->
         <!-- start: MAIN CSS -->
         <link rel="stylesheet" href="{{ asset('survey-app/css/bootstrap.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('survey-app/css/font-awesome.css') }}">
+        <link rel="stylesheet" href="{{ asset('survey-app/fonts/stylesheet.css') }}">
         <link rel="stylesheet" href="{{ asset('survey-app/css/style.css') }}">
 
         <!-- end: MAIN CSS -->
@@ -36,6 +38,8 @@
             <script src="{{ asset('survey-app/js/jquery-3.2.1.slim.min.js') }}"></script>
             <script src="{{ asset('survey-app/js/popper.min.js') }}"></script>
             <script src="{{ asset('survey-app/js/bootstrap.min.js') }}"></script>
+            <script src="{{ asset('survey-app/js/jquery.min.js') }}"></script>
+            <script src="{{ asset('survey-app/js/main.js') }}"></script>
             <!-- end: MAIN JAVASCRIPTS -->
 
 
