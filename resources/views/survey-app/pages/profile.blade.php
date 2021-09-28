@@ -4,7 +4,7 @@
         <div class="topImg">
             <div class="profileImg">
                 <div class="profileImgWrap">
-                    <img src="{{asset('survey-app/img/user.png')}}" alt="img" class="img-fluid">
+                    <img src="{{ \Auth::check() && !empty(\Auth::user()->user_profile_image)? asset(\Auth::user()->user_profile_image):  asset('survey-app/img/user.png')}}" alt="img" class="img-fluid">
                 </div>
             </div>
             @if(\Auth::check())
@@ -22,146 +22,37 @@
                 <div class="table-responsive">
                     <table class="table">
                         <tr>
+
                             <th>Reg No.</th>
                             <th>Name</th>
                             <th>Action</th>
                         </tr>
-                        <tr>
-                            <td>060301020002</td>
-                            <td>Palong Bazar Jame Masjid</td>
-                            <td>
-                                <div class="dropdown">
-                                    <button class="btn btn-success dropdown-toggle" type="button" id="dropdownMenuButton"
-                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fa fa-cog"></i>
-                                    </button>
-                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                        <a class="dropdown-item" href="#"><i class="fa fa-pencil "></i> Edit</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-trash-o "></i> Delete</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-file-text-o"></i>  View Details</a>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>060301020002</td>
-                            <td>Palong Bazar Jame Masjid</td>
-                            <td>
-                                <div class="dropdown">
-                                    <button class="btn btn-success dropdown-toggle" type="button" id="dropdownMenuButton"
-                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fa fa-cog"></i>
-                                    </button>
-                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                        <a class="dropdown-item" href="#"><i class="fa fa-pencil "></i> Edit</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-trash-o "></i> Delete</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-file-text-o"></i>  View Details</a>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>060301020002</td>
-                            <td>Palong Bazar Jame Masjid</td>
-                            <td>
-                                <div class="dropdown">
-                                    <button class="btn btn-success dropdown-toggle" type="button" id="dropdownMenuButton"
-                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fa fa-cog"></i>
-                                    </button>
-                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                        <a class="dropdown-item" href="#"><i class="fa fa-pencil "></i> Edit</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-trash-o "></i> Delete</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-file-text-o"></i>  View Details</a>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>060301020002</td>
-                            <td>Palong Bazar Jame Masjid</td>
-                            <td>
-                                <div class="dropdown">
-                                    <button class="btn btn-success dropdown-toggle" type="button" id="dropdownMenuButton"
-                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fa fa-cog"></i>
-                                    </button>
-                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                        <a class="dropdown-item" href="#"><i class="fa fa-pencil "></i> Edit</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-trash-o "></i> Delete</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-file-text-o"></i>  View Details</a>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>060301020002</td>
-                            <td>Palong Bazar Jame Masjid</td>
-                            <td>
-                                <div class="dropdown">
-                                    <button class="btn btn-success dropdown-toggle" type="button" id="dropdownMenuButton"
-                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fa fa-cog"></i>
-                                    </button>
-                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                        <a class="dropdown-item" href="#"><i class="fa fa-pencil "></i> Edit</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-trash-o "></i> Delete</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-file-text-o"></i>  View Details</a>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>060301020002</td>
-                            <td>Palong Bazar Jame Masjid</td>
-                            <td>
-                                <div class="dropdown">
-                                    <button class="btn btn-success dropdown-toggle" type="button" id="dropdownMenuButton"
-                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fa fa-cog"></i>
-                                    </button>
-                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                        <a class="dropdown-item" href="#"><i class="fa fa-pencil "></i> Edit</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-trash-o "></i> Delete</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-file-text-o"></i>  View Details</a>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>060301020002</td>
-                            <td>Palong Bazar Jame Masjid</td>
-                            <td>
-                                <div class="dropdown">
-                                    <button class="btn btn-success dropdown-toggle" type="button" id="dropdownMenuButton"
-                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fa fa-cog"></i>
-                                    </button>
-                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                        <a class="dropdown-item" href="#"><i class="fa fa-pencil "></i> Edit</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-trash-o "></i> Delete</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-file-text-o"></i>  View Details</a>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>060301020002</td>
-                            <td>Palong Bazar Jame Masjid</td>
-                            <td>
-                                <div class="dropdown">
-                                    <button class="btn btn-success dropdown-toggle" type="button" id="dropdownMenuButton"
-                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fa fa-cog"></i>
-                                    </button>
-                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                        <a class="dropdown-item" href="#"><i class="fa fa-pencil "></i> Edit</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-trash-o "></i> Delete</a>
-                                        <a class="dropdown-item" href="#"><i class="fa fa-file-text-o"></i>  View Details</a>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
+                        @if(isset($all_masjid_list) && count($all_masjid_list)>0)
+                            @foreach ($all_masjid_list as $key => $masjid )
+                                <tr>
+
+                                    <td>{{$masjid->masjid_registration_no}}</td>
+                                    <td>{{Str::limit($masjid->masjid_name,20,'..')}}</td>
+                                    <td>
+                                        <div class="dropdown">
+                                            <button class="btn btn-success dropdown-toggle" type="button" id="dropdownMenuButton"
+                                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                <i class="fa fa-cog"></i>
+                                            </button>
+                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                <a class="dropdown-item" href="#"><i class="fa fa-pencil "></i> Edit</a>
+                                                <a class="dropdown-item" href="#"><i class="fa fa-file-text-o"></i>  View Details</a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            @endforeach
+                        @else
+                            <tr>
+                                <td colspan="3">No data vailable</td>
+                            </tr>
+                        @endif
                     </table>
                 </div>
             </div>

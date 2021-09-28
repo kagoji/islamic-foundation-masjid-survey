@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\SurveyApp;
 
+use App\Model\MasjidProfile;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Traits\HasRoleAndPermission;
@@ -50,8 +51,7 @@ class SurveyAppController extends Controller
 
         }else{
             $getPrefix= Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
-            $data['prefix'] = $prefix;
+            $data['prefix'] = $getPrefix;
             $data['page_title'] = $this->page_title;
 
             return view('survey-app.pages.login', $data);
@@ -132,8 +132,8 @@ class SurveyAppController extends Controller
     public function AppProfilePage()
     {
         $getPrefix= Request()->route()->getPrefix();
-        $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
-        $data['prefix'] = $prefix;
+        $data['all_masjid_list'] = MasjidProfile::where('profile_created_by',\Auth::user()->id)->orderBy('updated_at', 'DESC')->get();
+        $data['prefix'] = $getPrefix;
         $data['page_title'] = $this->page_title;
 
         return view('survey-app.pages.profile', $data);
