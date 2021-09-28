@@ -11,12 +11,12 @@
             <div class="uploadMosqPic">
                 <div class="mosqImg">
                     <div class="profileImgWrap">
-                        <img src="{{asset('survey-app/img/mosq.jpg')}}" alt="img" class="img-fluid" id="uploadedImg">
+                        <img src="{{asset('survey-app/img/mosq.png')}}" alt="img" class="img-fluid" id="uploadedImg">
                     </div>
                     <div class="uploadImg">
                         <label for="upload">
                             <input type="file" id="upload" name="masjid_image">
-                            <i class="fa fa-camera"></i> Select Or Drag Image
+                            <i class="fa fa-camera"></i> Select Image
                         </label>
                     </div>
                 </div>
@@ -160,7 +160,7 @@
             </div>
             <div class="submitForm">
                 <div class="submitBtnWrap">
-                    <button class="btn btnSubmit btn-success" type="submit"> Submit </button>
+                    <button class="btn btnSubmit btn-success form-control" type="submit"> Submit </button>
                 </div>
             </div>
         </form>

@@ -19,7 +19,7 @@
         <!-- end: META -->
         <!-- start: MAIN CSS -->
         <link rel="stylesheet" href="{{ asset('survey-app/css/bootstrap.min.css') }}">
-        <link rel="stylesheet" href="{{ asset('survey-app/css/font-awesome.css') }}">
+        <link rel="stylesheet" href="{{asset('survey-app/css/font-awesome.css') }}">
         <link rel="stylesheet" href="{{ asset('survey-app/fonts/stylesheet.css') }}">
         <link rel="stylesheet" href="{{ asset('survey-app/css/style.css') }}">
 

@@ -44,35 +44,35 @@
 
                                         $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_profile_answer_list);
 
-                                        $questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : '';
-                                        $questions_option = isset($question->survey_questions_option)?$question->survey_questions_option:'';
+                                        $questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : 'তথ্য সংযোজিত হয় নাই';
+                                        $questions_option = isset($question->survey_questions_option)?$question->survey_questions_option: 'তথ্য সংযোজিত হয় নাই';
 
                                         if($questions_title == "মসজিদের নাম"){
-                                            $mosjid_name = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                            $mosjid_name = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                         }
 
                                         if($questions_title == "মসজিদ প্রতিষ্ঠার সন"){
-                                            $foundation_year = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                            $foundation_year = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                         }
 
                                         if(($questions_title == "মসজিদের ঠিকানা") && ($questions_option == "গ্রামঃ")){
-                                            $village = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                            $village = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                         }
 
                                         if(($questions_title == "মসজিদের ঠিকানা") && ($questions_option == "ডাকঘরঃ")){
-                                            $post = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                            $post = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                         }
 
                                         if(($questions_title == "মসজিদের ঠিকানা") && ($questions_option == "ইউনিয়ন/ওয়ার্ডঃ")){
-                                            $union = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                            $union = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                         }
 
                                         if(($questions_title == "মসজিদের ঠিকানা") && ($questions_option == "উপজেলাঃ")){
-                                            $upazila = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                            $upazila = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                         }
 
                                         if(($questions_title == "মসজিদের ঠিকানা") && ($questions_option == "জেলাঃ")){
-                                            $district = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                            $district = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                         }
 
                                     @endphp
@@ -85,10 +85,10 @@
 
                         <div class="mosqueInfo col-md-8">
                             <div class="infoInner">
-                                <h3 class="mosqName">{{isset($mosjid_name)? ($mosjid_name) :''}}</h3>
-                                <p><i class="fa fa-map-marker"></i>গ্রামঃ - {{isset($village)? ($village) :''}}, ইউনিয়ন/ওয়ার্ড - {{isset($union)? ($union) :''}},  ডাকঘরঃ- {{isset($post)? ($post) :''}}, উপজেলাঃ - {{isset($upazila)? ($upazila) :''}}, জেলাঃ - {{isset($district)? ($district) :''}} </p>
-                                <p><i class="fa fa-book"></i>মসজিদের রেজিস্ট্রেশন নম্বরঃ - <b>{{isset($masjid_info->masjid_registration_no)? ($masjid_info->masjid_registration_no) :''}}</b></p>
-                                <p><i class="fa fa-address-book"></i> মসজিদ প্রতিষ্ঠার সনঃ - <b>{{isset($foundation_year)? ($foundation_year) :''}}</b></p>
+                                <h3 class="mosqName">{{isset($mosjid_name)? ($mosjid_name) : 'তথ্য সংযোজিত হয় নাই'}}</h3>
+                                <p><i class="fa fa-map-marker"></i>গ্রামঃ - {{isset($village)? ($village) : 'তথ্য সংযোজিত হয় নাই'}}, ইউনিয়ন/ওয়ার্ড - {{isset($union)? ($union) : 'তথ্য সংযোজিত হয় নাই'}},  ডাকঘরঃ- {{isset($post)? ($post) : 'তথ্য সংযোজিত হয় নাই'}}, উপজেলাঃ - {{isset($upazila)? ($upazila) : 'তথ্য সংযোজিত হয় নাই'}}, জেলাঃ - {{isset($district)? ($district) : 'তথ্য সংযোজিত হয় নাই'}} </p>
+                                <p><i class="fa fa-book"></i>মসজিদের রেজিস্ট্রেশন নম্বরঃ - <b>{{isset($masjid_info->masjid_registration_no)? ($masjid_info->masjid_registration_no) : 'তথ্য সংযোজিত হয় নাই'}}</b></p>
+                                <p><i class="fa fa-address-book"></i> মসজিদ প্রতিষ্ঠার সনঃ - <b>{{isset($foundation_year)? ($foundation_year) : 'তথ্য সংযোজিত হয় নাই'}}</b></p>
                             </div>
                         </div>
                     </div>
@@ -127,7 +127,7 @@
                             @php
 
                                 $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_profile_answer_list);
-                                $survey_questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : '';
+                                $survey_questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : 'তথ্য সংযোজিত হয় নাই';
 
                             @endphp
 
@@ -144,7 +144,7 @@
                                             <div class="mosqueProfileInfoInner">
                                                 <div class="infoItem mb-3">
                                                     <label>{{$question->survey_questions_title}}</label>
-                                                    <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                    <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -159,14 +159,14 @@
 
                                     @if(($multi>1) && in_array($question->question_id,$multi_set))
                                         @php
-                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                         $multi_set[]=$question->question_id;
                                         @endphp
 
                                     @else
                                         @if($multi==1 &&empty($multi_set))
                                             @php
-                                            $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                            $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                                 $multi++;
                                                 $multi_set[]=$question->question_id;
                                             @endphp
@@ -197,8 +197,8 @@
                                             <div class="mosqueProfileInfo">
                                                 <div class="mosqueProfileInfoInner">
                                                     <div class="infoItem mb-3">
-                                                        <label>{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</label>
-                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                        <label>{{isset($question->survey_questions_option)?$question->survey_questions_option: 'তথ্য সংযোজিত হয় নাই'}}</label>
+                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -214,7 +214,7 @@
                                                     <div class="mosqueProfileInfoInner">
                                                         <div class="infoItem mb-3">
                                                             <label>{{$question->survey_questions_title}}</label>
-                                                            <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                            <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -231,7 +231,7 @@
                                                     <div class="mosqueProfileInfoInner">
                                                         <div class="infoItem mb-3">
                                                             <label>{{$question->survey_questions_title}}</label>
-                                                            <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                            <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -296,7 +296,7 @@
                             @php
 
                                 $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_staff_answer_list);
-                                $survey_questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : '';
+                                $survey_questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : 'তথ্য সংযোজিত হয় নাই';
 
                             @endphp
 
@@ -309,7 +309,7 @@
                                         <div class="mosqueProfileInfoInner">
                                             <div class="infoItem mb-3">
                                                 <label>{{$question->survey_questions_title}}</label>
-                                                <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                             </div>
                                         </div>
                                     </div>
@@ -324,14 +324,14 @@
 
                                 @if(($multi>1) && in_array($question->question_id,$multi_set))
                                     @php
-                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                     $multi_set[]=$question->question_id;
                                     @endphp
 
                                 @else
                                     @if($multi==1 &&empty($multi_set))
                                         @php
-                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                             $multi++;
                                             $multi_set[]=$question->question_id;
                                         @endphp
@@ -362,8 +362,8 @@
                                         <div class="mosqueProfileInfo">
                                             <div class="mosqueProfileInfoInner">
                                                 <div class="infoItem mb-3">
-                                                    <label>{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</label>
-                                                    <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                    <label>{{isset($question->survey_questions_option)?$question->survey_questions_option: 'তথ্য সংযোজিত হয় নাই'}}</label>
+                                                    <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -379,7 +379,7 @@
                                                 <div class="mosqueProfileInfoInner">
                                                     <div class="infoItem mb-3">
                                                         <label>{{$question->survey_questions_title}}</label>
-                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -396,7 +396,7 @@
                                                 <div class="mosqueProfileInfoInner">
                                                     <div class="infoItem mb-3">
                                                         <label>{{$question->survey_questions_title}}</label>
-                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_staff_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_staff_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -458,7 +458,7 @@
                             @php
 
                                 $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_khatib_answer_list);
-                                $survey_questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : '';
+                                $survey_questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : 'তথ্য সংযোজিত হয় নাই';
 
                             @endphp
 
@@ -471,7 +471,7 @@
                                         <div class="mosqueProfileInfoInner">
                                             <div class="infoItem mb-3">
                                                 <label>{{$question->survey_questions_title}}</label>
-                                                <div class="infoData form-control">{{($answered_option_id!=-1) && isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                <div class="infoData form-control">{{($answered_option_id!=-1) && isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                             </div>
                                         </div>
                                     </div>
@@ -486,14 +486,14 @@
 
                                 @if(($multi>1) && in_array($question->question_id,$multi_set))
                                     @php
-                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                     $multi_set[]=$question->question_id;
                                     @endphp
 
                                 @else
                                     @if($multi==1 &&empty($multi_set))
                                         @php
-                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                             $multi++;
                                             $multi_set[]=$question->question_id;
                                         @endphp
@@ -524,8 +524,8 @@
                                         <div class="mosqueProfileInfo">
                                             <div class="mosqueProfileInfoInner">
                                                 <div class="infoItem mb-3">
-                                                    <label>{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</label>
-                                                    <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                    <label>{{isset($question->survey_questions_option)?$question->survey_questions_option: 'তথ্য সংযোজিত হয় নাই'}}</label>
+                                                    <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -541,7 +541,7 @@
                                                 <div class="mosqueProfileInfoInner">
                                                     <div class="infoItem mb-3">
                                                         <label>{{$question->survey_questions_title}}</label>
-                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -558,7 +558,7 @@
                                                 <div class="mosqueProfileInfoInner">
                                                     <div class="infoItem mb-3">
                                                         <label>{{$question->survey_questions_title}}</label>
-                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_khatib_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_khatib_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -620,7 +620,7 @@
                             @php
 
                                 $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_imam_answer_list);
-                                $survey_questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : '';
+                                $survey_questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : 'তথ্য সংযোজিত হয় নাই';
 
                             @endphp
 
@@ -633,7 +633,7 @@
                                         <div class="mosqueProfileInfoInner">
                                             <div class="infoItem mb-3">
                                                 <label>{{$question->survey_questions_title}}</label>
-                                                <div class="infoData form-control">{{($answered_option_id!=-1) && isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                <div class="infoData form-control">{{($answered_option_id!=-1) && isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                             </div>
                                         </div>
                                     </div>
@@ -648,14 +648,14 @@
 
                                 @if(($multi>1) && in_array($question->question_id,$multi_set))
                                     @php
-                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                     $multi_set[]=$question->question_id;
                                     @endphp
 
                                 @else
                                     @if($multi==1 &&empty($multi_set))
                                         @php
-                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                             $multi++;
                                             $multi_set[]=$question->question_id;
                                         @endphp
@@ -686,8 +686,8 @@
                                         <div class="mosqueProfileInfo">
                                             <div class="mosqueProfileInfoInner">
                                                 <div class="infoItem mb-3">
-                                                    <label>{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</label>
-                                                    <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                    <label>{{isset($question->survey_questions_option)?$question->survey_questions_option: 'তথ্য সংযোজিত হয় নাই'}}</label>
+                                                    <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -703,7 +703,7 @@
                                                 <div class="mosqueProfileInfoInner">
                                                     <div class="infoItem mb-3">
                                                         <label>{{$question->survey_questions_title}}</label>
-                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -720,7 +720,7 @@
                                                 <div class="mosqueProfileInfoInner">
                                                     <div class="infoItem mb-3">
                                                         <label>{{$question->survey_questions_title}}</label>
-                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_imam_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_imam_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -783,7 +783,7 @@
                             @php
 
                                 $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_muazzin_answer_list);
-                                $survey_questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : '';
+                                $survey_questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : 'তথ্য সংযোজিত হয় নাই';
 
                             @endphp
 
@@ -796,7 +796,7 @@
                                         <div class="mosqueProfileInfoInner">
                                             <div class="infoItem mb-3">
                                                 <label>{{$question->survey_questions_title}}</label>
-                                                <div class="infoData form-control">{{($answered_option_id!=-1) && isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                <div class="infoData form-control">{{($answered_option_id!=-1) && isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                             </div>
                                         </div>
                                     </div>
@@ -811,14 +811,14 @@
 
                                 @if(($multi>1) && in_array($question->question_id,$multi_set))
                                     @php
-                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                     $multi_set[]=$question->question_id;
                                     @endphp
 
                                 @else
                                     @if($multi==1 &&empty($multi_set))
                                         @php
-                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                             $multi++;
                                             $multi_set[]=$question->question_id;
                                         @endphp
@@ -849,8 +849,8 @@
                                         <div class="mosqueProfileInfo">
                                             <div class="mosqueProfileInfoInner">
                                                 <div class="infoItem mb-3">
-                                                    <label>{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</label>
-                                                    <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                    <label>{{isset($question->survey_questions_option)?$question->survey_questions_option: 'তথ্য সংযোজিত হয় নাই'}}</label>
+                                                    <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -866,7 +866,7 @@
                                                 <div class="mosqueProfileInfoInner">
                                                     <div class="infoItem mb-3">
                                                         <label>{{$question->survey_questions_title}}</label>
-                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -883,7 +883,7 @@
                                                 <div class="mosqueProfileInfoInner">
                                                     <div class="infoItem mb-3">
                                                         <label>{{$question->survey_questions_title}}</label>
-                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_muazzin_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -946,7 +946,7 @@
                             @php
 
                                 $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'answer_option_id',$masjid_committee_answer_list);
-                                $survey_questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : '';
+                                $survey_questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : 'তথ্য সংযোজিত হয় নাই';
 
                             @endphp
 
@@ -959,7 +959,7 @@
                                         <div class="mosqueProfileInfoInner">
                                             <div class="infoItem mb-3">
                                                 <label>{{$question->survey_questions_title}}</label>
-                                                <div class="infoData form-control">{{($answered_option_id!=-1) && isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                <div class="infoData form-control">{{($answered_option_id!=-1) && isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                             </div>
                                         </div>
                                     </div>
@@ -974,14 +974,14 @@
 
                                 @if(($multi>1) && in_array($question->question_id,$multi_set))
                                     @php
-                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                    $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                     $multi_set[]=$question->question_id;
                                     @endphp
 
                                 @else
                                     @if($multi==1 &&empty($multi_set))
                                         @php
-                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                        $multi_ans_list[]= ($answered_option_id!=-1) && isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer']) ?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই';
                                             $multi++;
                                             $multi_set[]=$question->question_id;
                                         @endphp
@@ -1012,8 +1012,8 @@
                                         <div class="mosqueProfileInfo">
                                             <div class="mosqueProfileInfoInner">
                                                 <div class="infoItem mb-3">
-                                                    <label>{{isset($question->survey_questions_option)?$question->survey_questions_option:''}}</label>
-                                                    <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                    <label>{{isset($question->survey_questions_option)?$question->survey_questions_option: 'তথ্য সংযোজিত হয় নাই'}}</label>
+                                                    <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1029,7 +1029,7 @@
                                                 <div class="mosqueProfileInfoInner">
                                                     <div class="infoItem mb-3">
                                                         <label>{{$question->survey_questions_title}}</label>
-                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1046,7 +1046,7 @@
                                                 <div class="mosqueProfileInfoInner">
                                                     <div class="infoItem mb-3">
                                                         <label>{{$question->survey_questions_title}}</label>
-                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']:''}}</div>
+                                                        <div class="infoData form-control">{{($answered_option_id!=-1)&&isset($masjid_committee_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_committee_answer_list[$answered_option_id]['survey_question_answer']: 'তথ্য সংযোজিত হয় নাই'}}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1070,7 +1070,7 @@
                         <div class="mosqueProfileInfoInner">
                             <div class="infoItem mb-3">
                                 <label><b>ব্যাংক হিসাব নাম</b></label>
-                                <div class="infoData form-control">{{isset($masjid_info->masjid_bank_acc_name)? $masjid_info->masjid_bank_acc_name :''}}</div>
+                                <div class="infoData form-control">{{isset($masjid_info->masjid_bank_acc_name)? $masjid_info->masjid_bank_acc_name : 'তথ্য সংযোজিত হয় নাই'}}</div>
                             </div>
                         </div>
                     </div>
@@ -1081,7 +1081,7 @@
                         <div class="mosqueProfileInfoInner">
                             <div class="infoItem mb-3">
                                 <label><b>ব্যাংক হিসাব নম্বর</b></label>
-                                <div class="infoData form-control">{{isset($masjid_info->masjid_bank_acc_number)? $masjid_info->masjid_bank_acc_number :''}}</div>
+                                <div class="infoData form-control">{{isset($masjid_info->masjid_bank_acc_number)? $masjid_info->masjid_bank_acc_number : 'তথ্য সংযোজিত হয় নাই'}}</div>
                             </div>
                         </div>
                     </div>
@@ -1092,7 +1092,7 @@
                         <div class="mosqueProfileInfoInner">
                             <div class="infoItem mb-3">
                                 <label><b>ব্যাংকের নাম</b></label>
-                                <div class="infoData form-control">{{isset($masjid_info->masjid_bank_name)? $masjid_info->masjid_bank_name :''}}</div>
+                                <div class="infoData form-control">{{isset($masjid_info->masjid_bank_name)? $masjid_info->masjid_bank_name : 'তথ্য সংযোজিত হয় নাই'}}</div>
                             </div>
                         </div>
                     </div>
@@ -1103,7 +1103,7 @@
                         <div class="mosqueProfileInfoInner">
                             <div class="infoItem mb-3">
                                 <label><b>ব্যাংকের শাখার নাম</b></label>
-                                <div class="infoData form-control">{{isset($masjid_info->masjid_bank_branch_name)? $masjid_info->masjid_bank_branch_name :''}}</div>
+                                <div class="infoData form-control">{{isset($masjid_info->masjid_bank_branch_name)? $masjid_info->masjid_bank_branch_name : 'তথ্য সংযোজিত হয় নাই'}}</div>
                             </div>
                         </div>
                     </div>
@@ -1114,7 +1114,7 @@
                         <div class="mosqueProfileInfoInner">
                             <div class="infoItem mb-3">
                                 <label><b>তথ্য প্রদানকারীর নাম</b></label>
-                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_name)? $masjid_info->masjid_info_provider_name :''}}</div>
+                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_name)? $masjid_info->masjid_info_provider_name : 'তথ্য সংযোজিত হয় নাই'}}</div>
                             </div>
                         </div>
                     </div>
@@ -1125,7 +1125,7 @@
                         <div class="mosqueProfileInfoInner">
                             <div class="infoItem mb-3">
                                 <label><b>তথ্য প্রদানকারীর পরিচিতি নাম্বার</b></label>
-                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_nid)? $masjid_info->masjid_info_provider_nid :''}}</div>
+                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_nid)? $masjid_info->masjid_info_provider_nid : 'তথ্য সংযোজিত হয় নাই'}}</div>
                             </div>
                         </div>
                     </div>
@@ -1136,7 +1136,7 @@
                         <div class="mosqueProfileInfoInner">
                             <div class="infoItem mb-3">
                                 <label><b>তথ্য প্রদানকারীর মোবাইল ফোন নম্বর</b></label>
-                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_mobile)? $masjid_info->masjid_info_provider_mobile :''}}</div>
+                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_mobile)? $masjid_info->masjid_info_provider_mobile : 'তথ্য সংযোজিত হয় নাই'}}</div>
                             </div>
                         </div>
                     </div>
@@ -1147,7 +1147,7 @@
                         <div class="mosqueProfileInfoInner">
                             <div class="infoItem mb-3">
                                 <label><b>তথ্য প্রদানকারীর ঠিকানা</b></label>
-                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_address)? $masjid_info->masjid_info_provider_address :''}}</div>
+                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_address)? $masjid_info->masjid_info_provider_address : 'তথ্য সংযোজিত হয় নাই'}}</div>
                             </div>
                         </div>
                     </div>
@@ -1189,7 +1189,7 @@
                                 <div class="mosqueProfileInfoInner">
                                     <div class="infoItem mb-3">
                                         <label><b>ব্যাংক হিসাব নাম</b></label>
-                                        <div class="infoData form-control">{{isset($masjid_info->masjid_bank_acc_name)? $masjid_info->masjid_bank_acc_name :''}}</div>
+                                        <div class="infoData form-control">{{isset($masjid_info->masjid_bank_acc_name)? $masjid_info->masjid_bank_acc_name : 'তথ্য সংযোজিত হয় নাই'}}</div>
                                     </div>
                                 </div>
                             </div>
@@ -1200,7 +1200,7 @@
                                 <div class="mosqueProfileInfoInner">
                                     <div class="infoItem mb-3">
                                         <label><b>ব্যাংক হিসাব নম্বর</b></label>
-                                        <div class="infoData form-control">{{isset($masjid_info->masjid_bank_acc_number)? $masjid_info->masjid_bank_acc_number :''}}</div>
+                                        <div class="infoData form-control">{{isset($masjid_info->masjid_bank_acc_number)? $masjid_info->masjid_bank_acc_number : 'তথ্য সংযোজিত হয় নাই'}}</div>
                                     </div>
                                 </div>
                             </div>
@@ -1211,7 +1211,7 @@
                                 <div class="mosqueProfileInfoInner">
                                     <div class="infoItem mb-3">
                                         <label><b>ব্যাংকের নাম</b></label>
-                                        <div class="infoData form-control">{{isset($masjid_info->masjid_bank_name)? $masjid_info->masjid_bank_name :''}}</div>
+                                        <div class="infoData form-control">{{isset($masjid_info->masjid_bank_name)? $masjid_info->masjid_bank_name : 'তথ্য সংযোজিত হয় নাই'}}</div>
                                     </div>
                                 </div>
                             </div>
@@ -1222,7 +1222,7 @@
                                 <div class="mosqueProfileInfoInner">
                                     <div class="infoItem mb-3">
                                         <label><b>ব্যাংকের শাখার নাম</b></label>
-                                        <div class="infoData form-control">{{isset($masjid_info->masjid_bank_branch_name)? $masjid_info->masjid_bank_branch_name :''}}</div>
+                                        <div class="infoData form-control">{{isset($masjid_info->masjid_bank_branch_name)? $masjid_info->masjid_bank_branch_name : 'তথ্য সংযোজিত হয় নাই'}}</div>
                                     </div>
                                 </div>
                             </div>
@@ -1252,7 +1252,7 @@
                         <div class="mosqueProfileInfoInner">
                             <div class="infoItem mb-3">
                                 <label><b>তথ্য প্রদানকারীর নাম</b></label>
-                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_name)? $masjid_info->masjid_info_provider_name :''}}</div>
+                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_name)? $masjid_info->masjid_info_provider_name : 'তথ্য সংযোজিত হয় নাই'}}</div>
                             </div>
                         </div>
                     </div>
@@ -1263,7 +1263,7 @@
                         <div class="mosqueProfileInfoInner">
                             <div class="infoItem mb-3">
                                 <label><b>তথ্য প্রদানকারীর পরিচিতি নাম্বার</b></label>
-                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_nid)? $masjid_info->masjid_info_provider_nid :''}}</div>
+                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_nid)? $masjid_info->masjid_info_provider_nid : 'তথ্য সংযোজিত হয় নাই'}}</div>
                             </div>
                         </div>
                     </div>
@@ -1274,7 +1274,7 @@
                         <div class="mosqueProfileInfoInner">
                             <div class="infoItem mb-3">
                                 <label><b>তথ্য প্রদানকারীর মোবাইল ফোন নম্বর</b></label>
-                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_mobile)? $masjid_info->masjid_info_provider_mobile :''}}</div>
+                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_mobile)? $masjid_info->masjid_info_provider_mobile : 'তথ্য সংযোজিত হয় নাই'}}</div>
                             </div>
                         </div>
                     </div>
@@ -1285,7 +1285,7 @@
                         <div class="mosqueProfileInfoInner">
                             <div class="infoItem mb-3">
                                 <label><b>তথ্য প্রদানকারীর ঠিকানা</b></label>
-                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_address)? $masjid_info->masjid_info_provider_address :''}}</div>
+                                <div class="infoData form-control">{{isset($masjid_info->masjid_info_provider_address)? $masjid_info->masjid_info_provider_address : 'তথ্য সংযোজিত হয় নাই'}}</div>
                             </div>
                         </div>
                     </div>

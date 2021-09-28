@@ -20,7 +20,7 @@ body {
   max-width: 414px;
   width: 100%;
   margin: 0 auto;
-  font-family: 'solaimanlipinormal', 'Poppins', sans-serif;
+  font-family: 'Poppins','solaimanlipinormal',sans-serif;
   position: relative; }
 
 .goBack {
@@ -43,6 +43,7 @@ body {
   background: #fff;
   -webkit-box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
   box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
+  z-index: 2;
   border-radius: 50%; }
 
 .loginBody .topImg {
@@ -503,5 +504,6 @@ label b {
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center; }
-  .editFormInner .form-group .radio-inline .iradio_minimal-green {
-    margin-right: 10px; }
+  .editFormInner .form-group .radio-inline input[type="radio"],
+    .editFormInner .form-group .radio-inline input[type="checkbox"] {
+        margin-right: 10px; }

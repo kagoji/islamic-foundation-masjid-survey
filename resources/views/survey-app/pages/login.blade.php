@@ -24,8 +24,7 @@
                 </div>
                 <div class="form-group">
                     <div class="loginBtnWrap">
-                        <button class="btn loginBtn btn-success" type="submit">Login</button>
-                        <p><a href="#">Forgot password?</a></p>
+                        <button class="btn loginBtn btn-success form-control" type="submit">Login</button>
                     </div>
                 </div>
             </form>
