@@ -313,6 +313,12 @@ Route::group(['prefix' => 'app/survey-app'], function () {
     Route::group(['channel' => 'survey-staff', 'middleware' => ['survey_app_auth','is_role', 'is_permission']], function () {
         Route::get('/profile', array('as' => 'App Profile', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppController@AppProfilePage'));
         Route::get('/auth/logout/{email}', array('as' => 'App Signout', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppController@AppAuthLogout'));
+
+        #MasjidRegostration
+        #MasjidAdd
+        Route::get('/masjid/registration', array('as' => 'Masjid Registration', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppMasjidController@AppMasjidRegistrationPage'));
+        Route::post('/masjid/registration', array('as' => 'Masjid Registration', 'task' => 'create', 'uses' => 'SurveyApp\SurveyAppMasjidController@AppMasjidRegistrationPage'));
+
     });
 
 });
