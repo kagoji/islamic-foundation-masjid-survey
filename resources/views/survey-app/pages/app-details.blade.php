@@ -1,6 +1,10 @@
 @extends('survey-app.layout.app')
 @section('content')
+<div class="goBack" onclick="location.href='{{url('/app/survey-app/profile')}}';" >
+    <i class="fa fa-angle-left"></i>
+</div>
 <div class="mosqHeader border-bottom">
+
     <div class="container">
         <div class="row">
 
