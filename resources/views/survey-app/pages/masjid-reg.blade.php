@@ -15,7 +15,7 @@
                     </div>
                     <div class="uploadImg">
                         <label for="upload">
-                            <input type="file" id="upload" name="masjid_image">
+                            <input type="file" id="upload" name="masjid_image" required>
                             <i class="fa fa-camera"></i> Select Image
                         </label>
                     </div>
@@ -78,9 +78,9 @@
                             <div class="col-6">
                                 <div class="selectBoxItem mb-4">
 
-                                    <select id="form-field-select-33" class="division_change form-control search-select" name="division">
+                                    <select id="form-field-select-33" class="division_change form-control search-select" name="division" required>
                                         @if(isset($all_divisions) && !empty($all_divisions) && count($all_divisions)>0)
-                                            <option value="0">বিভাগ</option>
+                                            <option value="">বিভাগ</option>
                                             @foreach($all_divisions as $key =>$divisions)
                                                 <option data-code="{{$divisions->division_code}}"  value="{{$divisions->id}}">{{$divisions->division_bn_name}}</option>
                                             @endforeach
@@ -100,8 +100,8 @@
                             <div class="col-6">
                                 <div class="selectBoxItem mb-4">
                                     <select id="form-field-select-34" class="district_change form-control district_list"
-                                                        name="district">
-                                        <option value="0">জেলা </option>
+                                                        name="district" required>
+                                        <option value="">জেলা </option>
 
                                     </select>
                                     <div class="selectCodeWrap">
@@ -117,8 +117,8 @@
                             <div class="col-6">
                                 <div class="selectBoxItem">
                                     <select id="form-field-select-35" class="upazila_change form-control  upazila_list"
-                                                        name="upazila">
-                                        <option value="0">উপজেলা </option>
+                                                        name="upazila" required>
+                                        <option value="">উপজেলা </option>
                                     </select>
                                     <div class="selectCodeWrap">
                                         <div class="codeItem">
@@ -133,8 +133,8 @@
                             <div class="col-6">
                                 <div class="selectBoxItem">
                                     <select id="form-field-select-36" class="union_change form-control union_list"
-                                                        name="union">
-                                        <option value="0">ইউনিয়ন </option>
+                                                        name="union" required>
+                                        <option value="">ইউনিয়ন </option>
                                     </select>
                                     <div class="selectCodeWrap">
                                         <div class="codeItem">
@@ -161,8 +161,7 @@
             </div>
             <div class="submitForm">
                 <div class="submitBtnWrap">
-                    <button class="btn btnSubmit btn-success form-control" type="submit"> Submit </button>
-                </div>
+                    <input class="btn btnSubmit btn-success form-control" type="submit" value="Submit">
             </div>
         </form>
     </div>

@@ -466,7 +466,7 @@ class SurveyAppMasjidController extends Controller
     {
 
         try {
-            $list_option = "<option value='0'>জেলা </option>";
+            $list_option = "<option value=''>জেলা </option>";
             $districts_list = District::where('division_id',$division_id)->orderBy('district_code','asc')->get();
 
             if(count($districts_list)>0){
@@ -494,7 +494,7 @@ class SurveyAppMasjidController extends Controller
     {
 
         try {
-            $list_option = "<option value='0'>উপজেলা </option>";
+            $list_option = "<option value=''>উপজেলা </option>";
             $upazilas_list = Upazila::where('district_id',$district_id)->orderBy('upazila_code','asc')->get();
 
             if(count($upazilas_list)>0){
@@ -522,7 +522,7 @@ class SurveyAppMasjidController extends Controller
     {
 
         try {
-            $list_option = "<option value='0'>ইউনিয়ন </option>";
+            $list_option = "<option value=''>ইউনিয়ন </option>";
             $union_list = Union::where('upazilla_id',$upazila_id)->orderBy('unions_code','asc')->get();
 
             if(count($union_list)>0){
