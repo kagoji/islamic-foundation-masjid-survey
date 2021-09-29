@@ -41,7 +41,7 @@ class SurveyAppController extends Controller
                     return redirect('/app/survey-app/profile');
                 }else {
                     \Auth::logout();
-                    return redirect('/app/survey-app/')->with('errormessage', 'Authorization gateway eror!.');
+                    return redirect('/app/survey-app/')->with('errormessage', 'Incorrect combinations.Please try again!.');
                 }
             } else {
                 //Log::debug('AuthPage Empty User type');
@@ -91,7 +91,7 @@ class SurveyAppController extends Controller
                 return redirect(Request()->route()->getPrefix().'/profile');
             }else {
                 \Auth::logout();
-                return redirect(Request()->route()->getPrefix().'/login')->with('errormessage', 'Authorization  eror!.');
+                return redirect(Request()->route()->getPrefix().'/login')->with('errormessage', 'Incorrect combinations.Please try again!.');
             }
         } else {
             return redirect(Request()->route()->getPrefix().'/login')
