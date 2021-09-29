@@ -7,13 +7,13 @@
                     <img src="{{ \Auth::check() && !empty(\Auth::user()->user_profile_image)? asset(\Auth::user()->user_profile_image):  asset('survey-app/img/user.png')}}" alt="img" class="img-fluid">
                 </div>
             </div>
-            @if(\Auth::check())
+            {{-- @if(\Auth::check())
 
                 <div class="regBtn">
                     <a  href="{{url('/app/survey-app/auth/logout',isset(\Auth::user()->email) ? \Auth::user()->email : '')}}" class="btn btn-success">Logout</a>
                 </div>
 
-            @endif
+            @endif --}}
 
         </div>
         <div class="container">
