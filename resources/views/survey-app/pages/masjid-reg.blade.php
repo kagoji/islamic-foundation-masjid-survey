@@ -60,7 +60,7 @@
                         </div>
                         <div class="col-6">
                             <div class="location">
-                                <p>Lat</p>
+                                <p>Long</p>
                                 <input type="text" id="majid_lon" class="form-control" name="majid_longitude" value="" readonly>
                             </div>
                         </div>
