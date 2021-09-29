@@ -1,6 +1,6 @@
 @extends('survey-app.layout.app')
 @section('content')
-<div class="loginBody profileBody pt-5">
+<div class="loginBody profileBody questionBody">
     <div class="goBack" onclick="location.href='{{url('/app/survey-app/profile')}}';" >
         <i class="fa fa-angle-left"></i>
     </div>

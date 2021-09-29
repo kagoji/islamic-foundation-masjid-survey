@@ -10,7 +10,7 @@
 
             <div class="col-12">
                 <div class="mosqHeaderLog text-center">
-                    <img src="{{asset('img/logo.png')}}" alt="logo" class="img-fluid">
+                    <img src="{{asset('survey-app/img/logo.png')}}" alt="logo" class="img-fluid">
                 </div>
             </div>
         </div>

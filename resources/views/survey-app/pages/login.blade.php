@@ -2,7 +2,7 @@
 @section('content')
     <div class="loginBody">
         <div class="topImg">
-            <div class="imgWrap">
+            <div class="imgWrap loginImg">
                 <img src="{{asset('survey-app/img/islami-foundation-logo.png')}}" alt="img" class="img-fluid">
             </div>
         </div>

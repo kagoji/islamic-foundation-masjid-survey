@@ -24,9 +24,9 @@ body {
   position: relative; }
 
 .goBack {
-  position: absolute;
-  top: 10px;
-  left: 10px;
+  position: fixed;
+  top: 30px;
+  left: 20px;
   width: 40px;
   height: 40px;
   padding-right: 5px;
@@ -45,6 +45,10 @@ body {
   box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
   z-index: 2;
   border-radius: 50%; }
+.profileBody {
+    padding-top: 20px;}
+.questionBody {
+    padding-top: 100px;}
 
 .loginBody .topImg {
   margin-bottom: 50px;
@@ -507,3 +511,9 @@ label b {
   .editFormInner .form-group .radio-inline input[type="radio"],
     .editFormInner .form-group .radio-inline input[type="checkbox"] {
         margin-right: 10px; }
+
+        .loginImg {
+            max-width: 250px;
+            width: 100%;
+            margin: 50px auto -20px;
+        }
