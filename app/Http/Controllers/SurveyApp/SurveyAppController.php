@@ -38,15 +38,15 @@ class SurveyAppController extends Controller
             if (!empty(\Auth::user()->user_type)) {
                 if ((\Auth::user()->user_type=='survey-staff')) {
                     \App\User::LogInStatusUpdate("login");
-                    return redirect(Request()->route()->getPrefix().'/profile');
+                    return redirect('/app/survey-app/profile');
                 }else {
                     \Auth::logout();
-                    return redirect(Request()->route()->getPrefix().'/')->with('errormessage', 'Authorization gateway eror!.');
+                    return redirect('/app/survey-app/')->with('errormessage', 'Authorization gateway eror!.');
                 }
             } else {
                 //Log::debug('AuthPage Empty User type');
                 \Auth::logout();
-                return redirect(Request()->route()->getPrefix().'/')->with('errormessage', 'Whoops, looks like something went wrong!.');
+                return redirect('/app/survey-app/')->with('errormessage', 'Whoops, looks like something went wrong!.');
             }
 
         }else{
