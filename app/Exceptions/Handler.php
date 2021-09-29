@@ -64,7 +64,9 @@ class Handler extends ExceptionHandler
         }
 
         if(app()->environment() === 'production') {
-            return view('auth.404');
+            if(strpos(\Request::fullUrl(),'/app/survey-app') !== false)
+                return redirect()->guest('/app/survey-app/login');
+            else return view('auth.404');
         } else {
             return parent::render($request, $exception);
         }
