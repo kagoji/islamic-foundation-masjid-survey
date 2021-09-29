@@ -48,7 +48,7 @@
 
         <div class="loginFormWrap mosqListWrap">
             <h2 class="loginTitle">Masjid List <span class="addBtn">
-                <a href="{{url('/app/survey-app/masjid/registration')}}" class="btn btn-success ">+ add new</a></span></h2>
+                <a href="{{url('/app/survey-app/masjid/registration')}}" class="btn btn-success ">+ Add new</a></span></h2>
             <div class="mosqList">
                 <div class="table-responsive">
                     <table class="table">
