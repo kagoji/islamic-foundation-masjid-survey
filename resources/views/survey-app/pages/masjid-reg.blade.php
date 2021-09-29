@@ -50,6 +50,28 @@
                     </div>
                 </div>
                 <div class="formSingleItem">
+                    <h3 class="formTitle">মসজিদের অবস্থান </h3>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="location">
+                                <p>Lat</p>
+                                <input type="text" id="majid_lat" class="form-control " name="majid_latitude" value="" readonly>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="location">
+                                <p>Lat</p>
+                                <input type="text" id="majid_lon" class="form-control" name="majid_longitude" value="" readonly>
+                            </div>
+                        </div>
+                        {{-- <div class="col-6">
+                            <div class="location">
+                                <button type="button" class="btn btn-success" onclick="showPosition();">Get Location</button>
+                            </div>
+                        </div> --}}
+                    </div>
+                </div>
+                <div class="formSingleItem">
                     <h3 class="formTitle">মসজিদের রেজিস্ট্রেশন নম্বরঃ</h3>
                     <div class="regFormInner">
                         <div class="row">
@@ -135,28 +157,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="formSingleItem">
-                    <h3 class="formTitle">মসজিদের অবস্থান </h3>
-                    <div class="row">
-                        <div class="col-6">
-                            <div class="location">
-                                <p>Lat</p>
-                                <input type="text" id="majid_lat" class="form-control " name="majid_latitude" value="" required>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="location">
-                                <p>Lat</p>
-                                <input type="text" id="majid_lon" class="form-control" name="majid_longitude" value="" required>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="location">
-                                <button type="button" class="btn btn-success" onclick="showPosition();">Get Location</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
             </div>
             <div class="submitForm">
                 <div class="submitBtnWrap">
@@ -291,7 +292,7 @@
     </script>
     <script>
 
-        function showPosition() {
+        $( document ).ready(function() {
             if(navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(function(position) {
                     var positionInfo = "Your current position is (" + "Latitude: " + position.coords.latitude + ", " + "Longitude: " + position.coords.longitude + ")";
@@ -300,6 +301,18 @@
                 });
             } else {
                 alert("Sorry, your browser does not support HTML5 geolocation.");
+            }
+        });
+
+        function showPosition() {
+            if(navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    var positionInfo = "Your current position is (" + "Latitude: " + position.coords.latitude + ", " + "Longitude: " + position.coords.longitude + ")";
+                    document.getElementById("majid_lat").value = position.coords.latitude;
+                    document.getElementById("majid_lon").value = position.coords.longitude;
+                });
+            } else {
+                alert("Please,Allow your location in browser.");
             }
         }
     </script>
