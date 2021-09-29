@@ -70,6 +70,12 @@
                             </div>
                         </div> --}}
                     </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <iframe id="masjidLocation"  width="360" height="270" frameborder="0" style="border:0"></iframe>
+                        </div>
+
+                    </div>
                 </div>
                 <div class="formSingleItem">
                     <h3 class="formTitle">মসজিদের রেজিস্ট্রেশন নম্বরঃ</h3>
@@ -297,6 +303,9 @@
                     var positionInfo = "Your current position is (" + "Latitude: " + position.coords.latitude + ", " + "Longitude: " + position.coords.longitude + ")";
                     document.getElementById("majid_lat").value = position.coords.latitude;
                     document.getElementById("majid_lon").value = position.coords.longitude;
+                    var srcUrl="https://maps.google.com/maps?q="+position.coords.latitude+","+position.coords.longitude+"&z=17&output=embed";
+                    $("#masjidLocation").attr("src", srcUrl);
+
                 });
             } else {
                 alert("Sorry, your browser does not support HTML5 geolocation.");
@@ -315,4 +324,5 @@
             }
         }
     </script>
+
 @endsection
