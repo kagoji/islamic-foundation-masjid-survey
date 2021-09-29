@@ -40,16 +40,43 @@
         <h2 class="loginTitle">Profile</h2>
         <ul class="nav nav-tabs userTab" id="myTab" role="tablist">
             <li class="nav-item">
-                <a class="nav-link active" id="home-tab" data-toggle="tab" href="#Overview" role="tab"
+                <a class="nav-link {{isset($tab) && ($tab=='overview_tab') ? 'active' : ''}}" id="home-tab" data-toggle="tab" href="#Overview" role="tab"
                    aria-controls="Overview" aria-selected="true">Overview</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" id="profile-tab" data-toggle="tab" href="#ChangePassword" role="tab"
+                <a class="nav-link {{isset($tab) && ($tab=='password_tab') ? 'active' : ''}}" id="profile-tab" data-toggle="tab" href="#ChangePassword" role="tab"
                    aria-controls="ChangePassword" aria-selected="false">Change Password</a>
             </li>
         </ul>
+        <div class="row">
+            <div class="col-md-12">
+                @if ($errors->count() > 0 )
+                    <div class="alert alert-danger">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                        <h6>The following errors have occurred:</h6>
+                        <ul>
+                            @foreach( $errors->all() as $message )
+                                <li>{{ $message }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+                @if (Session::has('message'))
+                    <div class="alert alert-success" role="alert">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                        {{ Session::get('message') }}
+                    </div>
+                @endif
+                @if (Session::has('errormessage'))
+                    <div class="alert alert-danger" role="alert">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                        {{ Session::get('errormessage') }}
+                    </div>
+                @endif
+            </div>
+        </div>
         <div class="tab-content" id="myTabContent">
-            <div class="tab-pane fade show active" id="Overview" role="tabpanel" aria-labelledby="home-tab">
+            <div class="tab-pane fade {{isset($tab) && ($tab=='overview_tab') ? 'show active' : ''}}" id="Overview" role="tabpanel" aria-labelledby="home-tab">
                 <form action="{{url('/app/survey-app/profile/image/update')}}" method="post" enctype="multipart/form-data">
                     <input type="hidden" name="_token" value="{{csrf_token()}}" >
                     <div class="uploadMosqPic">
@@ -127,8 +154,8 @@
                     </div>
                 </form>
             </div>
-            <div class="tab-pane fade" id="ChangePassword" role="tabpanel" aria-labelledby="profile-tab">
-                <form action="{{url('/app/survey-app/profile/image/update')}}" method="post" enctype="multipart/form-data">
+            <div class="tab-pane fade {{isset($tab) && ($tab=='password_tab') ? 'show active' : ''}}" id="ChangePassword" role="tabpanel" aria-labelledby="profile-tab">
+                <form action="{{url('/app/survey-app/profile/change/password')}}" method="post" enctype="multipart/form-data">
                     <input type="hidden" name="_token" value="{{csrf_token()}}" >
                     <div class="uploadMosqPic">
                         <div class="mosqImg editprofile-round">
@@ -142,18 +169,18 @@
                         <div class="row">
                             <div class="col-md-12 form-group">
                                 <p>Current Password</p>
-                                <input type="password" name="Current_Password" placeholder="Current Password"
-                                       class="form-control" value="">
+                                <input type="password" name="current_password" placeholder="Current Password"
+                                       class="form-control" value="" required>
                             </div>
                             <div class="col-md-12 form-group">
                                 <p>New Password</p>
                                 <input type="password" name="new_password" placeholder="New Password"
-                                       class="form-control" value="">
+                                       class="form-control" value="" required>
                             </div>
                             <div class="col-md-12 form-group">
                                 <p>Confirm Password</p>
                                 <input type="password" name="confirm_password" placeholder="Confirm Password"
-                                       class="form-control" value="">
+                                       class="form-control" value="" required>
                             </div>
                         </div>
                     </div>

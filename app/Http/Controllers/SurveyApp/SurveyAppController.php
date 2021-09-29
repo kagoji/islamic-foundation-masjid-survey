@@ -146,6 +146,13 @@ class SurveyAppController extends Controller
 
     public function AppProfileEditPage()
     {
+        if (isset($_REQUEST['tab']) && !empty($_REQUEST['tab'])) {
+            $tab = $_REQUEST['tab'];
+        } else {
+            $tab = 'overview_tab';
+        }
+        $data['tab'] = $tab;
+
         $getPrefix= Request()->route()->getPrefix();
         $data['prefix'] = $getPrefix;
         $data['page_title'] = $this->page_title;
@@ -204,7 +211,7 @@ class SurveyAppController extends Controller
         $v = \Validator::make(\Request::all(), $rules);
 
         if ($v->fails()) {
-            return redirect('/app/survey-app/edit-profile')
+            return redirect('/app/survey-app/edit-profile?tab=password_tab')
                 ->withErrors($v)
                 ->withInput();
         }
@@ -228,18 +235,18 @@ class SurveyAppController extends Controller
                     #eventLog
                     \App\System::EventLogWrite('update,users-password-change',json_encode($update_password));
 
-                    return redirect('/app/survey-app/edit-profile')->with('message',"Password updated successfully !");
+                    return redirect('/app/survey-app/edit-profile?tab=password_tab')->with('message',"Password updated successfully !");
 
                 } catch(\Exception $e) {
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                     \App\System::ErrorLogWrite($message);
-                    return redirect('/app/survey-app/edit-profile')->with('errormessage',"Password update failed !");
+                    return redirect('/app/survey-app/edit-profile?tab=password_tab')->with('errormessage',"Password update failed !");
                 }
             } else {
-                return redirect('/app/survey-app/edit-profile')->with('errormessage',"Current Password Doesn't Match !");
+                return redirect('/app/survey-app/edit-profile?tab=password_tab')->with('errormessage',"Current Password Doesn't Match !");
             }
         } else {
-            return redirect('/app/survey-app/edit-profile')->with('errormessage',"Password Combination Doesn't Match !");
+            return redirect('/app/survey-app/edit-profile?tab=password_tab')->with('errormessage',"Password Combination Doesn't Match !");
         }
     }
 

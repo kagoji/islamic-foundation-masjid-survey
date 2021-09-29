@@ -315,7 +315,7 @@ Route::group(['prefix' => 'app/survey-app'], function () {
         Route::get('/auth/logout/{email}', array('as' => 'App Signout', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppController@AppAuthLogout'));
         Route::get('/edit-profile', array('as' => 'App Edit Profile', 'task' => 'view', 'uses' => 'SurveyApp\SurveyAppController@AppProfileEditPage'));
         Route::post('/profile/image/update', array('as' => 'App Profile Image Update', 'task' => 'edit', 'uses' => 'SurveyApp\SurveyAppController@AppProfileImageUpdate'));
-        Route::post('/profile/change/password', array('as' => 'User Change Password', 'task' => 'edit', 'uses' => 'AdminController@UserChangePassword'));
+        Route::post('/profile/change/password', array('as' => 'User Change Password', 'task' => 'edit', 'uses' => 'SurveyApp\SurveyAppController@AppUserChangePassword'));
 
         #MasjidRegostration
         #MasjidAdd
