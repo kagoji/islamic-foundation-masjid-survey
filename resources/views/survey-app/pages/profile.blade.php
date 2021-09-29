@@ -7,13 +7,13 @@
                     <img src="{{ \Auth::check() && !empty(\Auth::user()->user_profile_image)? asset(\Auth::user()->user_profile_image):  asset('survey-app/img/user.png')}}" alt="img" class="img-fluid">
                 </div>
             </div>
-            {{-- @if(\Auth::check())
+            @if(\Auth::check())
 
                 <div class="regBtn">
-                    <a  href="{{url('/app/survey-app/auth/logout',isset(\Auth::user()->email) ? \Auth::user()->email : '')}}" class="btn btn-success">Logout</a>
+                    <div onclick="location.href='{{url('/app/survey-app/edit-profile')}}';" class="btn btn-success"><span class="fa fa-pencil"></span> Edit Profile</div>
                 </div>
 
-            @endif --}}
+            @endif
 
         </div>
         <div class="container">
@@ -48,7 +48,7 @@
 
         <div class="loginFormWrap mosqListWrap">
             <h2 class="loginTitle">Masjid List <span class="addBtn">
-                <a href="{{url('/app/survey-app/masjid/registration')}}" class="btn btn-success ">+ Add new</a></span></h2>
+                <div onclick="location.href='{{url('/app/survey-app/masjid/registration')}}';" class="btn btn-success "><span class="fa fa-plus"></span> Add new</div></span></h2>
             <div class="mosqList">
                 <div class="table-responsive">
                     <table class="table">
@@ -71,8 +71,8 @@
                                                 <i class="fa fa-cog"></i>
                                             </button>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                <a class="dropdown-item" href="{{url($prefix.'/masjid/survey/questions',base64_encode($masjid->id))}}" ><i class="fa fa-pencil "></i> Edit</a>
-                                                <a class="dropdown-item" href="{{url($prefix.'/masjid/details/information',base64_encode($masjid->id))}}" ><i class="fa fa-file-text-o"></i>  View Details</a>
+                                                <div class="dropdown-item" onclick="location.href='{{url($prefix.'/masjid/survey/questions',base64_encode($masjid->id))}}';" ><i class="fa fa-pencil "></i> Edit</div>
+                                                <div class="dropdown-item" onclick="location.href='{{url($prefix.'/masjid/details/information',base64_encode($masjid->id))}}';" ><i class="fa fa-file-text-o"></i>  View Details</div>
                                             </div>
                                         </div>
                                     </td>

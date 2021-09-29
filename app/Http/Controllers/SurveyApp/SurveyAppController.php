@@ -139,4 +139,108 @@ class SurveyAppController extends Controller
         return view('survey-app.pages.profile', $data);
     }
 
+    /**
+     * App Profile Edit Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+    public function AppProfileEditPage()
+    {
+        $getPrefix= Request()->route()->getPrefix();
+        $data['prefix'] = $getPrefix;
+        $data['page_title'] = $this->page_title;
+
+        return view('survey-app.pages.edit-profile', $data);
+    }
+
+    /**
+     * App Profile Image Update
+     * @param Request $request
+     * @return mixed
+     */
+    public function AppProfileImageUpdate(Request $request)
+    {
+        if (!empty($request->file('image_url'))) {
+            $email=\Auth::user()->email;
+            $image = $request->file('image_url');
+            $img_location=$image->getRealPath();
+            $img_ext=$image->getClientOriginalExtension();
+            $user_profile_image= \App\Admin::UserImageUpload($img_location, $email, $img_ext);
+            //$user_profile_image = \App\AwsS3storage::uploadImageAwsS3($image,'profile');
+            $user_new_img = array(
+                'user_profile_image' => $user_profile_image,
+            );
+            try {
+                \DB::table('users')
+                    ->where('id', \Auth::user()->id)
+                    ->update($user_new_img);
+                return redirect('/app/survey-app/edit-profile')->with('message',"Profile updated successfully");
+            } catch (\Exception $e) {
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                return redirect('/app/survey-app/edit-profile')->with('errormessage', 'Network error!');
+
+            }
+        }
+        return redirect(Request()->route()->getPrefix().'/my/profile');
+    }
+
+     /**
+     * App Update password for specific user
+     * checked validation, if failed redirect with error message.
+     *
+     * @param Request $request
+     * @return Response.
+     */
+    public function AppUserChangePassword(Request $request)
+    {
+        $now = date('Y-m-d H:i:s');
+
+        $rules = array(
+            'new_password' => 'required',
+            'confirm_password' => 'required|same:new_password',
+            'current_password' => 'required',
+        );
+
+        $v = \Validator::make(\Request::all(), $rules);
+
+        if ($v->fails()) {
+            return redirect('/app/survey-app/edit-profile')
+                ->withErrors($v)
+                ->withInput();
+        }
+
+        $new_password = $request->input('new_password');
+        $confirm_password = $request->input('confirm_password');
+
+        if ($new_password == $confirm_password) {
+            if (\Hash::check($request->input('current_password'),
+                \Auth::user()->password)) {
+                $update_password=array(
+                    'password' => bcrypt($request->input('new_password')),
+                    'updated_at' => $now
+                );
+                try {
+                    \DB::table('users')
+                        ->where('id', \Auth::user()->id)
+                        ->update($update_password);
+
+
+                    #eventLog
+                    \App\System::EventLogWrite('update,users-password-change',json_encode($update_password));
+
+                    return redirect('/app/survey-app/edit-profile')->with('message',"Password updated successfully !");
+
+                } catch(\Exception $e) {
+                    $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                    \App\System::ErrorLogWrite($message);
+                    return redirect('/app/survey-app/edit-profile')->with('errormessage',"Password update failed !");
+                }
+            } else {
+                return redirect('/app/survey-app/edit-profile')->with('errormessage',"Current Password Doesn't Match !");
+            }
+        } else {
+            return redirect('/app/survey-app/edit-profile')->with('errormessage',"Password Combination Doesn't Match !");
+        }
+    }
+
 }
