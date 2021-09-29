@@ -1,9 +1,9 @@
 @extends('survey-app.layout.app')
 @section('content')
 <div class="loginBody profileBody questionBody">
-    <div class="goBack" onclick="location.href='{{url('/app/survey-app/profile')}}';" >
+    {{-- <div class="goBack" onclick="location.href='{{url('/app/survey-app/profile')}}';" >
         <i class="fa fa-angle-left"></i>
-    </div>
+    </div> --}}
     <div class="loginFormWrap mosqListWrap pt-5 mt-5">
         <h2 class="loginTitle">Masjid Registration</h2>
         <div class="uploadMosqPic">
