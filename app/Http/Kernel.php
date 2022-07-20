@@ -72,6 +72,8 @@ class Kernel extends HttpKernel
         'auth.jwt'  =>  \Tymon\JWTAuth\Http\Middleware\Authenticate::class,
         'customer_auth'=>\App\Http\Middleware\CustomerAuth::class,
         'survey_app_auth'=>\App\Http\Middleware\SurveyAppAuth::class,
+        'appToken'=> \App\Http\Middleware\AppToken::class,
+        'accessToken'=> \App\Http\Middleware\AccessToken::class,
     ];
 
     /**

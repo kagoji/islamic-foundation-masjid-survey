@@ -7,6 +7,7 @@ trait APIResponse
 {
     public function successResponse($data,$message,$statusCode,$serverReferenceCode, $paginationData  = []){
         $response_data = [
+                'status'=>true,
                 'message'=>$message,
                 'serverReferenceCode'=>$serverReferenceCode,
                 'data' => $data,
@@ -20,6 +21,7 @@ trait APIResponse
 
     public function errorResponse($message,$statusCode,$serverReferenceCode){
         return response()->json([
+            'status'=>false,
             'message'=>$message,
             'serverReferenceCode'=>$serverReferenceCode
         ], $statusCode,[], JSON_UNESCAPED_SLASHES|JSON_PRETTY_PRINT);

@@ -12,10 +12,11 @@
 */
 
 
-use App\Exports\MasjidExport;
 use App\Model\MasjidProfile;
-use App\Model\MasjidSurveyQuestionAnswer;
+use App\Exports\MasjidExport;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Route;
+use App\Model\MasjidSurveyQuestionAnswer;
 
 
 Route::get('/wwe', function () {
@@ -335,6 +336,17 @@ Route::group(['prefix' => 'app/survey-app'], function () {
 
     });
 
+});
+
+Route::get('/redis-check', function () {
+    //echo System::RandomStringNum(18);
+    $format = \App\System::RandomStringNum(18)."|IslamiFoundationSurvey2022|".date('YmdHis');
+    $encrypToken = \App\System::EncryptData($format);
+    $decrypToken = \App\System::DecryptData($encrypToken);
+
+    echo "$encrypToken";
+    echo "<br>";
+    echo "$decrypToken";
 });
 
 
