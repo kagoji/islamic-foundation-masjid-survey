@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Model\District;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class LocationListCollection extends JsonResource
@@ -16,13 +17,10 @@ class LocationListCollection extends JsonResource
     {
         return [
             "id"=> strval($this->id),
-            "type" => "Ad Location",
-            "attributes" => [
-				"name" 			=> $this->name,
-                "details" 		=> $this->page_title,
-                'maximum_ad_no' => $this->total_ad_number,
-            ],
-          // "Ads" => AdListCollection::collection(\App\Ad::with('plan','image','partner','createdBy','parentAd')->where('id',$this->id)->where('status','active')->orderBy('created_at','desc')->get())
+            "division_name" => $this->division_name, 
+            "division_bn_name" => $this->division_bn_name, 
+            "division_code" => $this->division_code,
+            //"districts" => DistrictListListCollection::collection(District::where('division_id',$this->id)->orderBy('district_code','asc')->get()),
         ];
     }
 }

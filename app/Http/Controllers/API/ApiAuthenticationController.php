@@ -58,14 +58,16 @@ class ApiAuthenticationController extends Controller
         if (Auth::attempt($credentials)) {
 
             if ( Auth::user()->user_type=='survey-staff') {
+
                 \App\User::LogInStatusUpdate("login");
                 #Profile
+                $secretKey = Config('app.appToken');
                 $profile['id'] = Auth::user()->id;
                 $profile['user_type'] =  Auth::user()->user_type;
                 $profile['mobile_number'] = Auth::user()->mobile_number;
                 $profile['email'] = Auth::user()->email;
                 $profile['user_profile_image'] = !empty(Auth::user()->user_profile_image)?url(Auth::user()->user_profile_image):'';
-                $format = date('YmdHis')."::".Auth::user()->id."::".System::RandomStringNum(24);
+                $format = date('YmdHis')."|".$secretKey."|".Auth::user()->id."|".System::RandomStringNum(24);
                 $encrypToken = System::EncryptData($format);
                 $profile['access_token'] = $encrypToken;
 

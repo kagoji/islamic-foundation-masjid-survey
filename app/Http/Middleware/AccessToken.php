@@ -22,35 +22,42 @@ class AccessToken
         try{
 
             $now= date('Y-m-d H:i:s');
+            $secretKey = Config('app.appToken');
             $encrypToken = request()->bearerToken();
 
             if(empty($encrypToken ))
                 throw new \Exception('Authorization needed');
 
             $decrypToken = System::DecryptData($encrypToken);
-            $token = explode('::',$decrypToken);
+            $token = explode('|',$decrypToken);
 
             if(!is_array($token))
                 throw new \Exception('Invalid Token');
 
-            elseif(isset($token[1]) && !empty($token[1]) ){
-                $user = User::find($token[1]);
+            elseif(isset($token[1]) && !empty($token[1]) && ($token[1]==trim($secretKey))){
 
-                if(!isset($user->id))
-                    throw new \Exception('Access Token Invalid');
+                if(isset($token[2]) && !empty($token[2]) ){
+                    $user = User::find($token[2]);
 
-                #UserAdd
-                #Profile
-                $profile['id'] = $user->id;
-                $profile['user_type'] =  $user->user_type;
-                $profile['mobile_number'] = $user->mobile_number;
-                $profile['email'] = $user->email;
-                $profile['user_profile_image'] = !empty($user->user_profile_image)?url($user->user_profile_image):'';
-                $request->merge(['user' => $profile]);
-                return $next($request);
+                    if(!isset($user->id))
+                        throw new \Exception('Access Token Invalid');
+
+                        #UserAdd
+                        #Profile
+                        $profile['id'] = $user->id;
+                        $profile['name'] =  $user->name;
+                        $profile['user_type'] =  $user->user_type;
+                        $profile['mobile_number'] = $user->mobile_number;
+                        $profile['email'] = $user->email;
+                        $profile['user_profile_image'] = !empty($user->user_profile_image)?url($user->user_profile_image):'';
+                        $request->merge(['user' => $profile]);
+                        return $next($request);
+                }else{
+                    throw new \Exception('Access Token required');
+                }
 
             }else{
-                throw new \Exception('Authorization failed');
+                throw new \Exception('Access Token required');
             }
 
         } catch (\Exception $e) {

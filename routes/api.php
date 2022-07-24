@@ -22,8 +22,16 @@ use Illuminate\Support\Facades\Route;
 Route::group(['prefix' => '/v1', 'middleware' => ['api','appToken']], function () {
 
     Route::post('/login', array('as' => 'Login', 'uses' => 'API\ApiAuthenticationController@SurveyerLoginAuthentication'));
+    Route::group(['middleware' => ['accessToken']], function () {
+        Route::post('/profile', array('as' => 'Login', 'uses' => 'API\ApiAuthenticationController@SurveyerProfile'));
+
+        #LocationList
+        Route::post('/get-division-list', array('as' => 'API Get Division List', 'uses' => 'API\ApiMasjidLocationController@allDivisionList'));
+        Route::post('/get-district-list/by-division-{division_id}', array('as' => 'API Get District List', 'task' => 'view', 'uses' => 'API\ApiMasjidLocationController@allDistrcitList'));
+        Route::post('/get-upazila-list/by-district-{district_id}', array('as' => 'API Get Upazila List', 'task' => 'view', 'uses' => 'API\ApiMasjidLocationController@allUpazilaList'));
+        Route::post('/get-union-list/by-upazila-{upazila_id}', array('as' => 'API Get Union List', 'task' => 'view', 'uses' => 'API\ApiMasjidLocationController@allUnionList'));
+
+    });
 });
 
-Route::group(['prefix' => '/v1', 'middleware' => ['api','accessToken']], function () {
-    Route::post('/profile', array('as' => 'Login', 'uses' => 'API\ApiAuthenticationController@SurveyerProfile'));
-});
+

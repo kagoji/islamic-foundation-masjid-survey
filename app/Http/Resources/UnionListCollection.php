@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class CouponServiceListCollection extends JsonResource
+class UnionListCollection extends JsonResource
 {
     /**
      * Transform the resource collection into an array.
@@ -14,13 +14,11 @@ class CouponServiceListCollection extends JsonResource
      */
     public function toArray($request)
     {
-         $arrayData = [
-            "id"=> strval($this->service_id),
-            "type" => "Coupon Service",
-            "attributes" => [
-				'name' => $this->service->category_name
-			],
+        return [
+            "id"=> strval($this->id),
+            "union_name" => $this->union_name, 
+            "unions_bn_name" => $this->unions_bn_name, 
+            "unions_code" => str_pad($this->unions_code, 3, '0', STR_PAD_LEFT),
         ];
-		return $arrayData;
     }
-} 
+}
