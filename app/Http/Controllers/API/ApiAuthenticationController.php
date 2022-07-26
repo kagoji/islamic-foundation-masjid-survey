@@ -24,7 +24,7 @@ class ApiAuthenticationController extends Controller
     {
         //dd($request);
         $this->page_title = $request->route()->getName();
-        $description = \Request::route()->getAction();
+        $description = $request->route()->getAction();
         $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
         \App\System::AccessLogWrite();
 
@@ -44,7 +44,7 @@ class ApiAuthenticationController extends Controller
         ]);
 
         if ($validator->fails()) {
-            \App\System::APILogWrite(\Request::all(),$this->errorResponse($validator->errors(),400,$now));
+            \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
             return $this->errorResponse($validator->errors(),400,$now);
         }
 

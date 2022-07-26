@@ -1,0 +1,209 @@
+<?php
+
+namespace App\Http\Controllers\API;
+
+use App\System;
+use App\Model\Union;
+use App\Model\Upazila;
+use App\Model\District;
+use App\Model\Division;
+use App\Traits\APIResponse;
+use App\Model\MasjidProfile;
+use Illuminate\Http\Request;
+use App\Model\MasjidSurveyQuestion;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use App\Model\MasjidSurveyQuestionAnswer;
+use Illuminate\Support\Facades\Validator;
+
+class ApiMasjidSurveyController extends Controller
+{
+    use  APIResponse;
+    /**
+     * Class constructor.
+     * get current route name for page title
+     *
+     * @param Request $request ;
+     */
+    public function __construct(Request $request)
+    {
+        //dd($request);
+        $this->page_title = $request->route()->getName();
+        $description = $request->route()->getAction();
+        $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
+        \App\System::AccessLogWrite();
+
+    }
+
+    /**
+     * Masjid Registration Submit
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+    public function MasjidRegistrationSubmit(Request $request)
+    {
+        try {
+
+            $now = date('Y-m-d H:i:s');
+            $validator = Validator::make($request->all(), [
+                'digits' => 'required|numeric|digits_between:0,9',
+                'division_id' => 'required',
+                'district_id' => 'required',
+                'upazila_id' => 'required',
+                'union_id' => 'required',
+                'masjid_image' => 'required|image|mimes:jpeg,png,jpg|max:3072',
+                'majid_latitude' => 'required',
+                'majid_longitude' => 'required',
+            ]);
+            if ($validator->fails()) {
+                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
+                return $this->errorResponse($validator->errors(),400,$now);
+            }
+
+            $masjid_registration = $request->digits;
+
+            $existiing_count = MasjidProfile::where('masjid_division_id',$request->division_id)
+            ->where('masjid_district_id',$request->district_id)
+            ->where('masjid_upazila_id',$request->upazila_id)
+            ->where('masjid_union_id',$request->union_id)->count();
+
+            $masjid_number = str_pad(($existiing_count+1), 4, '0', STR_PAD_LEFT);
+            $masjid_registration = $masjid_registration.$masjid_number;
+
+
+            #DistrcitAndUpzila
+            $district = substr($masjid_registration, 0, 2);
+            $upazila = substr($masjid_registration, 2, 3);
+
+            $division_info = Division::where('id', 'LIKE', $request->division_id)->first();
+            $district_info = District::where('id', 'LIKE', $request->district_id)->first();
+            $upazila_info = Upazila::where('id', 'LIKE', $request->upazila_id)->first();
+            $union_info = Union::where('id', 'LIKE', $request->union_id)->first();
+
+            #MasjidImageUpload
+            $image = $request->file('masjid_image');
+            $img_location = $image->getRealPath();
+            $img_ext = $image->getClientOriginalExtension();
+            $masjid_image = MasjidProfile::uploadMasjidImage($img_location, $img_ext);
+
+            if($masjid_image){
+                System::EventLogWrite('Add Masjid Image By:' . $request->user->id . '|Role:' . $request->user->user_type, asset($masjid_image));
+            }else{
+                throw new \Exception('Masjid Image Upload failed');
+            }
+
+
+            $masjid_profile['masjid_registration_no'] = $masjid_registration;
+            $masjid_profile['masjid_division_id'] = $division_info->id;
+            $masjid_profile['masjid_division_name'] = $division_info->division_bn_name;
+            $masjid_profile['masjid_district_id'] = $district_info->id;
+            $masjid_profile['masjid_district_name'] = $district_info->district_bn_name;
+            $masjid_profile['masjid_upazila_id'] = $upazila_info->id;
+            $masjid_profile['masjid_upazila_name'] = $upazila_info->upazila_bn_name;
+            $masjid_profile['masjid_union_id'] = $union_info->id;
+            $masjid_profile['masjid_union_name'] = $union_info->unions_bn_name;
+            $masjid_profile['masjid_lat'] = $request->majid_latitude;
+            $masjid_profile['masjid_lon'] = $request->majid_longitude;
+            $masjid_profile['masjid_image'] = $masjid_image;
+            $masjid_profile['profile_created_by'] = $request->user->id;
+            $masjid_profile['profile_creator_name'] = $request->user->name;
+
+            $masjid_profile_insert = MasjidProfile::firstOrCreate(
+                [
+                    'masjid_registration_no' => $masjid_profile['masjid_registration_no']
+                ],
+                $masjid_profile
+            );
+
+            $masjid_profile_insert->masjid_image = asset($masjid_profile_insert->masjid_image);
+
+            \App\System::APILogWrite($request->all(),$this->successResponse($masjid_profile_insert,"Masjid Registration successfully completed",200,$now));
+            return $this->successResponse($masjid_profile_insert,'Masjid Registration successfully completed',200,$now);
+
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,401,$now));
+            return $this->errorResponse($e->getMessage(),401,$now);
+        }
+    }
+
+    /**
+     * Masjid Survey Question And Answer
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function MasjidSurveyQuestionAndAnswer(Request $request,$masjid_id)
+    {
+        try {
+           
+            #Checking
+            $now = date('Y-m-d H:i:s');
+            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
+            if (!isset($masjid_info->id))
+                throw new \Exception('Invalid Masjid Info');
+
+            if (isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && $request->user->user_type == 'survey-staff' && $masjid_info->profile_created_by != $request->user->id))
+                throw new \Exception('You are not entry this information');
+
+            $masjid_code = str_split($masjid_info->masjid_registration_no);
+
+            $survey_question_with_option = MasjidSurveyQuestion::where('masjid_survey_questions_status', 1)
+                ->join('masjid_survey_question_options', 'masjid_survey_questions.id', '=', 'masjid_survey_question_options.survey_questions_id')
+                ->select('masjid_survey_questions.*', 'masjid_survey_questions.id as question_id', 'masjid_survey_question_options.*', 'masjid_survey_question_options.id as question_option_id')
+                ->orderBy('masjid_survey_questions.id','ASC')
+                ->get();
+
+            $question_collection = collect($survey_question_with_option)->groupBy('survey_questions_type');
+            $masjid_profile_collection = collect($question_collection['masjid_profile'])->groupBy('survey_questions_id');
+            if (isset($question_collection['masjid_staff']))
+                $data['masjid_staff_collection'] = collect($question_collection['masjid_staff'])->groupBy('survey_questions_id');
+            if (isset($question_collection['masjid_committee']))
+                $data['masjid_committee_collection'] = collect($question_collection['masjid_committee'])->groupBy('survey_questions_id');
+
+            #17-08-2021
+            if (isset($question_collection['masjid_imam']))
+                $data['masjid_imam_collection'] = collect($question_collection['masjid_imam'])->groupBy('survey_questions_id');
+            if (isset($question_collection['masjid_muazzin']))
+                $data['masjid_muazzin_collection'] = collect($question_collection['masjid_muazzin'])->groupBy('survey_questions_id');
+            if (isset($question_collection['masjid_khatib']))
+                $data['masjid_khatib_collection'] = collect($question_collection['masjid_khatib'])->groupBy('survey_questions_id');
+            #17-08-2021
+
+
+
+            #AllAbswered_question
+            $masjid_profile_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_profile')->get()->toArray();
+            $masjid_staff_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_staff')->get()->toArray();
+            $masjid_committee_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_committee')->get()->toArray();
+            $masjid_khatib_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_khatib')->get()->toArray();
+            $masjid_imam_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_imam')->get()->toArray();
+            $masjid_muazzin_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_muazzin')->get()->toArray();
+
+
+            $data['masjid_info'] = $masjid_info;
+            $data['masjid_code'] = $masjid_code;
+            $data['masjid_id'] = $masjid_id;
+            //$data['question_collection'] = $question_collection;
+            $data['masjid_profile_collection'] = $masjid_profile_collection;
+            //$data['masjid_profile_answer_list'] = $masjid_profile_answer_list;
+            //$data['masjid_staff_answer_list'] = $masjid_staff_answer_list;
+            //$data['masjid_committee_answer_list'] = $masjid_committee_answer_list;
+            //$data['masjid_khatib_answer_list'] = $masjid_khatib_answer_list;
+            //$data['masjid_imam_answer_list'] = $masjid_imam_answer_list;
+            //$data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
+
+            echo "<pre>";
+            print_r($masjid_profile_collection);
+            echo "</pre>";
+            
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,401,$now));
+            return $this->errorResponse($e->getMessage(),401,$now);
+        }
+    }
+
+}
