@@ -12,6 +12,7 @@ use App\Model\MasjidProfile;
 use Illuminate\Http\Request;
 use App\Model\MasjidSurveyQuestion;
 use App\Http\Controllers\Controller;
+use App\Masjid;
 use Illuminate\Support\Facades\Auth;
 use App\Model\MasjidSurveyQuestionAnswer;
 use Illuminate\Support\Facades\Validator;
@@ -154,21 +155,15 @@ class ApiMasjidSurveyController extends Controller
                 ->orderBy('masjid_survey_questions.id','ASC')
                 ->get();
 
+            #QuestionByTab
             $question_collection = collect($survey_question_with_option)->groupBy('survey_questions_type');
-            $masjid_profile_collection = collect($question_collection['masjid_profile'])->groupBy('survey_questions_id');
-            if (isset($question_collection['masjid_staff']))
-                $data['masjid_staff_collection'] = collect($question_collection['masjid_staff'])->groupBy('survey_questions_id');
-            if (isset($question_collection['masjid_committee']))
-                $data['masjid_committee_collection'] = collect($question_collection['masjid_committee'])->groupBy('survey_questions_id');
-
-            #17-08-2021
-            if (isset($question_collection['masjid_imam']))
-                $data['masjid_imam_collection'] = collect($question_collection['masjid_imam'])->groupBy('survey_questions_id');
-            if (isset($question_collection['masjid_muazzin']))
-                $data['masjid_muazzin_collection'] = collect($question_collection['masjid_muazzin'])->groupBy('survey_questions_id');
-            if (isset($question_collection['masjid_khatib']))
-                $data['masjid_khatib_collection'] = collect($question_collection['masjid_khatib'])->groupBy('survey_questions_id');
-            #17-08-2021
+            $masjid_profile_collection = isset($question_collection['masjid_profile'])?collect($question_collection['masjid_profile'])->groupBy('survey_questions_id'):[];
+            $masjid_staff_collection = isset($question_collection['masjid_staff'])?collect($question_collection['masjid_staff'])->groupBy('survey_questions_id'):[];
+            $masjid_committee_collection = isset($question_collection['masjid_committee'])? collect($question_collection['masjid_committee'])->groupBy('survey_questions_id'):[];
+            $masjid_imam_collection = isset($question_collection['masjid_imam'])?collect($question_collection['masjid_imam'])->groupBy('survey_questions_id'):[];
+            $masjid_muazzin_collection = isset($question_collection['masjid_muazzin'])? collect($question_collection['masjid_muazzin'])->groupBy('survey_questions_id'):[];
+            $masjid_khatib_collection = isset($question_collection['masjid_khatib'])?collect($question_collection['masjid_khatib'])->groupBy('survey_questions_id'):[];
+    
 
 
 
@@ -182,21 +177,15 @@ class ApiMasjidSurveyController extends Controller
 
 
             $data['masjid_info'] = $masjid_info;
-            $data['masjid_code'] = $masjid_code;
-            $data['masjid_id'] = $masjid_id;
-            //$data['question_collection'] = $question_collection;
-            $data['masjid_profile_collection'] = $masjid_profile_collection;
-            //$data['masjid_profile_answer_list'] = $masjid_profile_answer_list;
-            //$data['masjid_staff_answer_list'] = $masjid_staff_answer_list;
-            //$data['masjid_committee_answer_list'] = $masjid_committee_answer_list;
-            //$data['masjid_khatib_answer_list'] = $masjid_khatib_answer_list;
-            //$data['masjid_imam_answer_list'] = $masjid_imam_answer_list;
-            //$data['masjid_muazzin_answer_list'] = $masjid_muazzin_answer_list;
+            $data['masjid_profile']=Masjid::masjidQuestionAndAnswerCollection($masjid_profile_collection,$masjid_profile_answer_list);
+            $data['masjid_staff']=Masjid::masjidQuestionAndAnswerCollection($masjid_staff_collection,$masjid_staff_answer_list);
+            $data['masjid_committee']=Masjid::masjidQuestionAndAnswerCollection($masjid_committee_collection,$masjid_committee_answer_list);
+            $data['masjid_khatib']=Masjid::masjidQuestionAndAnswerCollection($masjid_khatib_collection,$masjid_khatib_answer_list);
+            $data['masjid_imam']=Masjid::masjidQuestionAndAnswerCollection($masjid_imam_collection,$masjid_imam_answer_list);
+            $data['masjid_muazzin']=Masjid::masjidQuestionAndAnswerCollection($masjid_muazzin_collection,$masjid_muazzin_answer_list);
 
-            echo "<pre>";
-            print_r($masjid_profile_collection);
-            echo "</pre>";
-            
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,"Masjid Survey Question and Answer",200,$now));
+            return $this->successResponse($data,'Masjid Survey Question and Answer',200,$now);
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
