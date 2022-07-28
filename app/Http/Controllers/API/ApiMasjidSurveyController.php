@@ -12,7 +12,7 @@ use App\Model\MasjidProfile;
 use Illuminate\Http\Request;
 use App\Model\MasjidSurveyQuestion;
 use App\Http\Controllers\Controller;
-use App\Masjid;
+use App\Model\Masjid;
 use Illuminate\Support\Facades\Auth;
 use App\Model\MasjidSurveyQuestionAnswer;
 use Illuminate\Support\Facades\Validator;
@@ -147,7 +147,6 @@ class ApiMasjidSurveyController extends Controller
             if (isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && $request->user->user_type == 'survey-staff' && $masjid_info->profile_created_by != $request->user->id))
                 throw new \Exception('You are not entry this information');
 
-            $masjid_code = str_split($masjid_info->masjid_registration_no);
 
             $survey_question_with_option = MasjidSurveyQuestion::where('masjid_survey_questions_status', 1)
                 ->join('masjid_survey_question_options', 'masjid_survey_questions.id', '=', 'masjid_survey_question_options.survey_questions_id')
@@ -165,8 +164,6 @@ class ApiMasjidSurveyController extends Controller
             $masjid_khatib_collection = isset($question_collection['masjid_khatib'])?collect($question_collection['masjid_khatib'])->groupBy('survey_questions_id'):[];
     
 
-
-
             #AllAbswered_question
             $masjid_profile_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_profile')->get()->toArray();
             $masjid_staff_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_staff')->get()->toArray();
@@ -183,9 +180,63 @@ class ApiMasjidSurveyController extends Controller
             $data['masjid_khatib']=Masjid::masjidQuestionAndAnswerCollection($masjid_khatib_collection,$masjid_khatib_answer_list);
             $data['masjid_imam']=Masjid::masjidQuestionAndAnswerCollection($masjid_imam_collection,$masjid_imam_answer_list);
             $data['masjid_muazzin']=Masjid::masjidQuestionAndAnswerCollection($masjid_muazzin_collection,$masjid_muazzin_answer_list);
+            $data['masjid_bank']['is_masjid_bank_acc']= $masjid_info->is_masjid_bank_acc;
+            $data['masjid_bank']['masjid_bank_acc_name']= $masjid_info->masjid_bank_acc_name;
+            $data['masjid_bank']['masjid_bank_acc_number']= $masjid_info->masjid_bank_acc_number;
+            $data['masjid_bank']['masjid_bank_name']= $masjid_info->masjid_bank_name;
+            $data['masjid_bank']['masjid_bank_branch_name']= $masjid_info->masjid_bank_branch_name;
+            $data['masjid_bank']['masjid_info_provider_name']= $masjid_info->masjid_info_provider_name;
+            $data['masjid_bank']['masjid_info_provider_mobile']= $masjid_info->masjid_info_provider_mobile;
+            $data['masjid_bank']['masjid_info_provider_nid']= $masjid_info->masjid_info_provider_nid;
+            $data['masjid_bank']['masjid_info_provider_address']= $masjid_info->masjid_info_provider_address;
 
             \App\System::APILogWrite($request->all(),$this->successResponse($data,"Masjid Survey Question and Answer",200,$now));
             return $this->successResponse($data,'Masjid Survey Question and Answer',200,$now);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,401,$now));
+            return $this->errorResponse($e->getMessage(),401,$now);
+        }
+    }
+
+    /**
+     * Masjid Survey Question Answer Submit
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function MasjidSurveyQuestionAnswerSubmit(Request $request,$masjid_id)
+    {
+        try{
+            $now = date('Y-m-d H:i:s');
+
+
+            $validator = Validator::make($request->all(), [
+                'masjid_question_type' => 'required|in:masjid_profile,masjid_staff,masjid_committee,masjid_khatib,masjid_imam,masjid_muazzin',
+            ]);
+
+            if ($validator->fails()) {
+                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
+                return $this->errorResponse($validator->errors(),400,$now);
+            }
+
+
+            #Checking
+            
+            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
+            if (!isset($masjid_info->id))
+                throw new \Exception('Invalid Masjid Info');
+
+            if (isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && $request->user->user_type == 'survey-staff' && $masjid_info->profile_created_by != $request->user->id))
+                throw new \Exception('You are not entry this information');
+            if(count($request->masjid_question_answer)>0){
+                $get_all_data = Masjid::masjidQuestionAnswerInsert($request->masjid_question_type,$request->masjid_question_answer, $masjid_info);
+                \App\System::APILogWrite($request->all(),$this->successResponse([],"Masjid Survey Answer successfully completed",200,$now));
+                return $this->successResponse([],'Masjid Survey Answer successfully completed',200,$now);
+            }else{
+                return $this->errorResponse('Masjid Survey Answer data required',401,$now);
+            }
+            
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();

@@ -26,6 +26,7 @@ Route::group(['prefix' => '/v1', 'middleware' => ['api','appToken']], function (
         Route::post('/profile', array('as' => 'API Profile', 'uses' => 'API\ApiAuthenticationController@SurveyerProfile'));
         Route::post('/masjid-registration', array('as' => 'API Masjid Registration', 'uses' => 'API\ApiMasjidSurveyController@MasjidRegistrationSubmit'));
         Route::post('/masjid-survey/questions/{masjid_id}', array('as' => 'API Masjid Survey Question', 'uses' => 'API\ApiMasjidSurveyController@MasjidSurveyQuestionAndAnswer'));
+        Route::post('/masjid-survey/answer-submit/{masjid_id}', array('as' => 'API Masjid Survey Question Answer submit', 'uses' => 'API\ApiMasjidSurveyController@MasjidSurveyQuestionAnswerSubmit'));
 
         #LocationList
         Route::post('/get-division-list', array('as' => 'API Get Division List', 'uses' => 'API\ApiMasjidLocationController@allDivisionList'));
