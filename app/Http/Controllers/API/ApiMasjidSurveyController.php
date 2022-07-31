@@ -250,57 +250,38 @@ class ApiMasjidSurveyController extends Controller
      * Masjid Survey Question Answer Submit
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function MasjidSurveyBankAndOthersAnswerSubmit(Request $request,$masjid_id)
+    public function SurveyerHomePage(Request $request)
     {
         try{
             $now = date('Y-m-d H:i:s');
+            $data['profile']= $request->user;
 
+            $to_date = date('Y-m-d');
+            $from_date=date('Y-m-d',strtotime('-6 days', strtotime($to_date)));
 
-            $validator = Validator::make($request->all(), [
-                'is_masjid_bank_acc' => 'required',
-                'masjid_info_provider_name' => 'required',
-                'masjid_info_provider_mobile' => 'required|numeric|min:11',
-                'masjid_info_provider_nid' => 'required|numeric',
-                'masjid_info_provider_address' => 'required',
-                'masjid_bank_acc_name' => 'required_if:is_masjid_bank_acc,1',
-                'masjid_bank_acc_number' => 'required_if:is_masjid_bank_acc,1',
-                'masjid_bank_name' => 'required_if:is_masjid_bank_acc,1',
-                'masjid_bank_branch_name' => 'required_if:is_masjid_bank_acc,1',
-            ]);
+            $data['total_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+                                        ->where('profile_created_by',$request->user->id)->count();
 
-            if ($validator->fails()) {
-                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
-                return $this->errorResponse($validator->errors(),400,$now);
-            }
+            $data['today_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+                ->whereDate('created_at','>=', date('Y-m-d',strtotime('-1 days', strtotime($to_date))))
+                ->whereDate('created_at','<=', $to_date)
+                ->where('profile_created_by',$request->user->id)
+                ->count();
 
+            $data['weekly_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+                ->whereDate('created_at','>=', date('Y-m-d',strtotime('-6 days', strtotime($to_date))))
+                ->whereDate('created_at','<=', $to_date)
+                ->where('profile_created_by',$request->user->id)
+                ->count();
 
-            #Checking
-            
-            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
-            if (!isset($masjid_info->id))
-                throw new \Exception('Invalid Masjid Info');
+            $data['monthly_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
+                ->whereDate('created_at','>=', date('Y-m-d',strtotime('-29 days', strtotime($to_date))))
+                ->whereDate('created_at','<=', $to_date)
+                ->where('profile_created_by',$request->user->id)
+                ->count();
 
-            if (isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && $request->user->user_type == 'survey-staff' && $masjid_info->profile_created_by != $request->user->id))
-                throw new \Exception('You are not entry this information');
-
-            
-            $masjid_info->masjid_info_provider_name = $request->masjid_info_provider_name;
-            $masjid_info->masjid_info_provider_mobile = $request->masjid_info_provider_mobile;
-            $masjid_info->masjid_info_provider_nid = $request->masjid_info_provider_nid;
-            $masjid_info->masjid_info_provider_address = $request->masjid_info_provider_address;
-
-            if($request->is_masjid_bank_acc==1){
-                $masjid_info->is_masjid_bank_acc = 1;
-                $masjid_info->masjid_bank_acc_name = $request->masjid_bank_acc_name;
-                $masjid_info->masjid_bank_acc_number = $request->masjid_bank_acc_number;
-                $masjid_info->masjid_bank_name = $request->masjid_bank_name;
-                $masjid_info->masjid_bank_branch_name = $request->masjid_bank_branch_name;
-            }
-
-            $masjid_info->save();
-
-            \App\System::APILogWrite($request->all(),$this->successResponse($masjid_info,"Masjid Survey Bank and others answer successfully completed",200,$now));
-            return $this->successResponse([],'Masjid Survey Bank and others answer successfully completed',200,$now);
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,"Masjid Survey home page",200,$now));
+            return $this->successResponse($data,'Masjid Survey home page',200,$now);
         
 
         } catch (\Exception $e) {
@@ -310,5 +291,7 @@ class ApiMasjidSurveyController extends Controller
             return $this->errorResponse($e->getMessage(),401,$now);
         }
     }
+
+    
 
 }
