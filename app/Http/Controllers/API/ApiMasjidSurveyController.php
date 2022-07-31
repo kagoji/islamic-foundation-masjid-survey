@@ -12,6 +12,7 @@ use App\Model\MasjidProfile;
 use Illuminate\Http\Request;
 use App\Model\MasjidSurveyQuestion;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\MasjidListCollection;
 use App\Model\Masjid;
 use Illuminate\Support\Facades\Auth;
 use App\Model\MasjidSurveyQuestionAnswer;
@@ -257,8 +258,6 @@ class ApiMasjidSurveyController extends Controller
             $data['profile']= $request->user;
 
             $to_date = date('Y-m-d');
-            $from_date=date('Y-m-d',strtotime('-6 days', strtotime($to_date)));
-
             $data['total_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
                                         ->where('profile_created_by',$request->user->id)->count();
 
@@ -291,6 +290,34 @@ class ApiMasjidSurveyController extends Controller
             return $this->errorResponse($e->getMessage(),401,$now);
         }
     }
+
+    /**
+     * Masjid Survey Question Answer Submit
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function SurveyerMasjidList(Request $request)
+    {
+        try{
+            $now = date('Y-m-d H:i:s');
+            
+            $limit = isset($_REQUEST['limit']) && !empty($_REQUEST['limit'])?$_REQUEST['limit']:8;
+            
+            $all_masjid_list = MasjidProfile::where('profile_created_by',$request->user->id)->orderBy('updated_at', 'DESC')->paginate($limit);
+            $data['total_survey_list'] = $all_masjid_list->total();
+            $data['survey_masjid_list']= MasjidListCollection::collection($all_masjid_list);
+            
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,"Masjid Survey list",200,$now));
+            return $this->successResponse($data,'Masjid Survey list',200,$now);
+        
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,401,$now));
+            return $this->errorResponse($e->getMessage(),401,$now);
+        }
+    }
+
 
     
 
