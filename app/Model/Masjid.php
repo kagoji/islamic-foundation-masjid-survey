@@ -44,6 +44,7 @@ class Masjid extends Model
                     $option['question_option_id']=$question->question_option_id;
                     $option['option_value_type']=$question->option_value_type;
                     $option['questions_option']=$question->survey_questions_option;
+                    $option['is_others']=$question->is_others;
                     $option_data[]= $option;
                     
                   
