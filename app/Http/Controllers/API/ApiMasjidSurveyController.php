@@ -294,9 +294,10 @@ class ApiMasjidSurveyController extends Controller
                 $masjid_profile['masjid_bank_name'] = $request->input('masjid_bank_name');
                 $masjid_profile['masjid_bank_branch_name'] = $request->input('masjid_bank_branch_name');
             }
+            $profile_update = MasjidProfile::where('id', $masjid_id)->update($masjid_profile);
 
             \App\System::APILogWrite($request->all(),$this->successResponse($masjid_profile,"Masjid Bank Account and others information added",200,$now));
-            return $this->successResponse($masjid_profile,'information added',200,$now);
+            return $this->successResponse($masjid_profile,'Masjid Bank Account and others information added',200,$now);
 
 
         } catch (\Exception $e) {
