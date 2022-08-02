@@ -248,6 +248,66 @@ class ApiMasjidSurveyController extends Controller
     }
 
     /**
+     * Masjid Survey BankAndOthersAnswer Submit
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+    public function MasjidSurveyBankAndOthersAnswerSubmit(Request $request, $masjid_id)
+    {
+        try {
+
+            $now = date('Y-m-d H:i:s');
+            $validator = Validator::make($request->all(), [
+                'is_masjid_bank_acc' => 'required',
+                'masjid_info_provider_name' => 'required',
+                'masjid_info_provider_mobile' => 'required|numeric',
+                'masjid_info_provider_nid' => 'required|numeric',
+                'masjid_info_provider_address' => 'required',
+                'masjid_bank_acc_name' => 'required_if:is_masjid_bank_acc,1',
+                'masjid_bank_acc_number' => 'required_if:is_masjid_bank_acc,1',
+                'masjid_bank_name' => 'required_if:is_masjid_bank_acc,1',
+                'masjid_bank_branch_name' => 'required_if:is_masjid_bank_acc,1',
+            ]);
+
+            if ($validator->fails()) {
+                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
+                return $this->errorResponse($validator->errors(),400,$now);
+            }
+
+            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
+            if (!isset($masjid_info->id))
+                throw new \Exception('Invalid Masjid Info');
+
+            if (isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && $request->user->user_type == 'survey-staff' && $masjid_info->profile_created_by != $request->user->id))
+                throw new \Exception('You are not entry this information');
+
+
+            $masjid_profile['masjid_info_provider_name'] = $request->input('masjid_info_provider_name');
+            $masjid_profile['masjid_info_provider_mobile'] = $request->input('masjid_info_provider_mobile');
+            $masjid_profile['masjid_info_provider_nid'] = $request->input('masjid_info_provider_nid');
+            $masjid_profile['masjid_info_provider_address'] = $request->input('masjid_info_provider_address');
+
+            if($request->input('is_masjid_bank_acc')==1){
+                $masjid_profile['is_masjid_bank_acc'] = $request->input('is_masjid_bank_acc');
+                $masjid_profile['masjid_bank_acc_name'] = $request->input('masjid_bank_acc_name');
+                $masjid_profile['masjid_bank_acc_number'] = $request->input('masjid_bank_acc_number');
+                $masjid_profile['masjid_bank_name'] = $request->input('masjid_bank_name');
+                $masjid_profile['masjid_bank_branch_name'] = $request->input('masjid_bank_branch_name');
+            }
+
+            \App\System::APILogWrite($request->all(),$this->successResponse($masjid_profile,"Masjid Bank Account and others information added",200,$now));
+            return $this->successResponse($masjid_profile,'information added',200,$now);
+
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,401,$now));
+            return $this->errorResponse($e->getMessage(),401,$now);
+        }
+    }
+
+    /**
      * Masjid Survey Question Answer Submit
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
