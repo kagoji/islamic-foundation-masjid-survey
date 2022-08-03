@@ -363,7 +363,17 @@ class ApiMasjidSurveyController extends Controller
             
             $limit = isset($_REQUEST['limit']) && !empty($_REQUEST['limit'])?$_REQUEST['limit']:8;
             
-            $all_masjid_list = MasjidProfile::where('profile_created_by',$request->user->id)->orderBy('updated_at', 'DESC')->paginate($limit);
+            if(isset($_REQUEST['search']) && !empty($_REQUEST['search'])){
+                
+                $all_masjid_list = MasjidProfile::where(function ($query) {
+                    $search= $_REQUEST['search'];
+                    $query->where('masjid_name', 'LIKE', "%$search%");
+                    $query->orWhere('masjid_registration_no', 'LIKE', "%$search%");
+                })->where('profile_created_by',$request->user->id)->orderBy('updated_at', 'DESC')->paginate($limit);
+            }else{
+                $all_masjid_list = MasjidProfile::where('profile_created_by',$request->user->id)->orderBy('updated_at', 'DESC')->paginate($limit);
+            }
+            
             $data['total_survey_list'] = $all_masjid_list->total();
             $data['survey_masjid_list']= MasjidListCollection::collection($all_masjid_list);
             

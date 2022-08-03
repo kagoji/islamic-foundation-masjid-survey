@@ -48,6 +48,7 @@ class AccessToken
                         $profile->id = $user->id;
                         $profile->name =  $user->name;
                         $profile->user_type =  $user->user_type;
+                        $profile->user_type_bn =  'সার্ভেয়ার স্টাফ';
                         $profile->mobile_number = $user->mobile_number;
                         $profile->email = $user->email;
                         $profile->user_address = $user->user_address;
