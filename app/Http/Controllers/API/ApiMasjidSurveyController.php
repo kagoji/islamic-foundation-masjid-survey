@@ -53,7 +53,7 @@ class ApiMasjidSurveyController extends Controller
                 'district_id' => 'required',
                 'upazila_id' => 'required',
                 'union_id' => 'required',
-                'masjid_image' => 'required|image|mimes:jpeg,png,jpg|max:3072',
+                'masjid_image' => 'required|image|mimes:jpeg,png,jpg|max:5072',
                 'majid_latitude' => 'required',
                 'majid_longitude' => 'required',
             ]);
@@ -118,6 +118,8 @@ class ApiMasjidSurveyController extends Controller
             );
 
             $masjid_profile_insert->masjid_image = asset($masjid_profile_insert->masjid_image);
+            #MasjidBasicInfoInsert
+            Masjid::masjidBasicLocationUpdate($masjid_profile_insert);
 
             \App\System::APILogWrite($request->all(),$this->successResponse($masjid_profile_insert,"Masjid Registration successfully completed",200,$now));
             return $this->successResponse($masjid_profile_insert,'Masjid Registration successfully completed',200,$now);
@@ -380,6 +382,64 @@ class ApiMasjidSurveyController extends Controller
             \App\System::APILogWrite($request->all(),$this->successResponse($data,"Masjid Survey list",200,$now));
             return $this->successResponse($data,'Masjid Survey list',200,$now);
         
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,401,$now));
+            return $this->errorResponse($e->getMessage(),401,$now);
+        }
+    }
+
+    /**
+     * Masjid Profile Image Change
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+    public function MasjidProfileImageUpdateSubmit(Request $request,$masjid_id)
+    {
+        try {
+
+            $now = date('Y-m-d H:i:s');
+            $validator = Validator::make($request->all(), [
+                'masjid_image' => 'required|image|mimes:jpeg,png,jpg|max:5072',
+            ]);
+
+            if ($validator->fails()) {
+                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
+                return $this->errorResponse($validator->errors(),400,$now);
+            }
+
+            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
+            if (!isset($masjid_info->id))
+                throw new \Exception('Invalid Masjid Info');
+
+            if (isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && $request->user->user_type == 'survey-staff' && $masjid_info->profile_created_by != $request->user->id))
+                throw new \Exception('You are not entry this information');
+
+
+
+            #MasjidImageUpload
+            $image = $request->file('masjid_image');
+            $img_location = $image->getRealPath();
+            $img_ext = $image->getClientOriginalExtension();
+            $masjid_image = MasjidProfile::uploadMasjidImage($img_location, $img_ext);
+
+            if($masjid_image){
+                System::EventLogWrite('Add Masjid Image By:' . $request->user->id . '|Role:' . $request->user->user_type, asset($masjid_image));
+            }else{
+                throw new \Exception('Masjid Image Upload failed');
+            }
+
+            $masjid_info->masjid_image = $masjid_image;
+            $masjid_info->save();
+
+            $data['masjid_image'] = asset($masjid_image);
+        
+        
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,"Masjid Image updated successfully completed",200,$now));
+            return $this->successResponse($data,'Masjid Image updated successfully completed',200,$now);
+
 
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();

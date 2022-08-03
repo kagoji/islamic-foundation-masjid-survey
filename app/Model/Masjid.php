@@ -227,4 +227,57 @@ class Masjid extends Model
             return $message;
         }
     }
+
+    /**
+    * Masjid BasicLocationUpdate
+    *
+    * @param string $img_location, $slug, $img_ext
+    * @return user profile image.
+    */
+    public static function masjidBasicLocationUpdate($masjid_info){
+        try{
+        
+            #UnionUpdate
+            $masjid_question_answer = new MasjidSurveyQuestionAnswer (); 
+            $masjid_question_answer->answer_masjid_profile_id=$masjid_info->id;
+            $masjid_question_answer->answer_masjid_reg_no=$masjid_info->masjid_registration_no;
+            $masjid_question_answer->answer_question_id=2;
+            $masjid_question_answer->answer_question_title="মসজিদের ঠিকানা";
+            $masjid_question_answer->answer_questions_type="masjid_profile";
+            $masjid_question_answer->answer_option_name="ইউনিয়ন/ওয়ার্ডঃ";
+            $masjid_question_answer->survey_question_answer=$masjid_info->masjid_union_name;
+            $masjid_question_answer->save();
+
+
+            #UpazilaUpdate
+            $masjid_question_answer = new MasjidSurveyQuestionAnswer (); 
+            $masjid_question_answer->answer_masjid_profile_id=$masjid_info->id;
+            $masjid_question_answer->answer_masjid_reg_no=$masjid_info->masjid_registration_no;
+            $masjid_question_answer->answer_question_id=2;
+            $masjid_question_answer->answer_question_title="মসজিদের ঠিকানা";
+            $masjid_question_answer->answer_questions_type="masjid_profile";
+            $masjid_question_answer->answer_option_name="উপজেলাঃ";
+            $masjid_question_answer->survey_question_answer=$masjid_info->masjid_upazila_name;
+            $masjid_question_answer->save();
+
+            #UDistrictUpdate
+            $masjid_question_answer = new MasjidSurveyQuestionAnswer (); 
+            $masjid_question_answer->answer_masjid_profile_id=$masjid_info->id;
+            $masjid_question_answer->answer_masjid_reg_no=$masjid_info->masjid_registration_no;
+            $masjid_question_answer->answer_question_id=2;
+            $masjid_question_answer->answer_question_title="মসজিদের ঠিকানা";
+            $masjid_question_answer->answer_questions_type="masjid_profile";
+            $masjid_question_answer->answer_option_name="জেলাঃ";
+            $masjid_question_answer->survey_question_answer=$masjid_info->masjid_district_name;
+            $masjid_question_answer->save();
+
+            System::EventLogWrite('Masjid Basic Location Add in Answer',json_encode($masjid_question_answer));
+
+
+        }catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return $message;
+        }
+    }
 }
