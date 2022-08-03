@@ -20,6 +20,7 @@ class MasjidListCollection extends JsonResource
             "masjid_division_name" => $this->masjid_division_name, 
             "masjid_district_name" => $this->masjid_district_name, 
             "masjid_upazila_name" => $this->masjid_upazila_name, 
+            "masjid_union_name" => $this->masjid_union_name, 
             "masjid_name" => $this->masjid_name, 
             "masjid_lat" => $this->masjid_lat, 
             "masjid_lon" => $this->masjid_lon, 
