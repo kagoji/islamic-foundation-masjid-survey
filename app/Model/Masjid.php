@@ -244,6 +244,7 @@ class Masjid extends Model
             $masjid_question_answer->answer_question_id=2;
             $masjid_question_answer->answer_question_title="মসজিদের ঠিকানা";
             $masjid_question_answer->answer_questions_type="masjid_profile";
+            $masjid_question_answer->answer_option_id=4;
             $masjid_question_answer->answer_option_name="ইউনিয়ন/ওয়ার্ডঃ";
             $masjid_question_answer->survey_question_answer=$masjid_info->masjid_union_name;
             $masjid_question_answer->save();
@@ -256,6 +257,7 @@ class Masjid extends Model
             $masjid_question_answer->answer_question_id=2;
             $masjid_question_answer->answer_question_title="মসজিদের ঠিকানা";
             $masjid_question_answer->answer_questions_type="masjid_profile";
+            $masjid_question_answer->answer_option_id=5;
             $masjid_question_answer->answer_option_name="উপজেলাঃ";
             $masjid_question_answer->survey_question_answer=$masjid_info->masjid_upazila_name;
             $masjid_question_answer->save();
@@ -267,6 +269,7 @@ class Masjid extends Model
             $masjid_question_answer->answer_question_id=2;
             $masjid_question_answer->answer_question_title="মসজিদের ঠিকানা";
             $masjid_question_answer->answer_questions_type="masjid_profile";
+            $masjid_question_answer->answer_option_id=6;
             $masjid_question_answer->answer_option_name="জেলাঃ";
             $masjid_question_answer->survey_question_answer=$masjid_info->masjid_district_name;
             $masjid_question_answer->save();
