@@ -83,7 +83,7 @@ class Masjid extends Model
                         
                         #Answer With Plain With Only Plain Text
                         $answer_data['answer_masjid_profile_id']=isset($masjid_info->id)&&!empty($masjid_info->id)?$masjid_info->id:'';
-                        $question_answer_data['answer_masjid_reg_no']=isset($masjid_info->masjid_registration_no)&&!empty($masjid_info->masjid_registration_no)?$masjid_info->masjid_registration_no:'';
+                        $answer_data['answer_masjid_reg_no']=isset($masjid_info->masjid_registration_no)&&!empty($masjid_info->masjid_registration_no)?$masjid_info->masjid_registration_no:'';
 
 
                         $answer_data['answer_question_id']=isset($question_answer['survey_questions_id'])&&!empty($question_answer['survey_questions_id'])?$question_answer['survey_questions_id']:'';
@@ -115,6 +115,14 @@ class Masjid extends Model
                                     MasjidSurveyQuestionAnswer::insert($answer_data);
                                     System::EventLogWrite('Insert QuestionAnswer',json_encode($answer_data));
                                 }
+
+                                #Masjid Name
+                                if($answer_data['answer_question_title']=='মসজিদের নাম'){
+                                    $update_data['masjid_name'] = $answer_data['survey_question_answer'];
+                                    $update_majid_profile = MasjidProfile::where('id', $masjid_info->id)->update($update_data);
+                                    System::EventLogWrite('Update Masjid Profile :', json_encode($update_data));
+                                }
+
                             }
 
                             
