@@ -464,6 +464,111 @@ class ApiMasjidSurveyController extends Controller
         }
     }
 
+    /**
+     * Masjid Survey Status Update
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+    public function MasjidSurveyStatusUpdate(Request $request,$masjid_id)
+    {
+        try {
+
+            $now = date('Y-m-d H:i:s');
+
+            $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
+            if (!isset($masjid_info->id))
+                throw new \Exception('Invalid Masjid Info');
+
+            if (isset($masjid_info->id) && (!empty($masjid_info->profile_created_by) && $request->user->user_type == 'survey-staff' && $masjid_info->profile_created_by != $request->user->id))
+                throw new \Exception('You are not entry this information');
+
+            #AllAbswered_question
+            $masjid_profile_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_profile')->count();
+            $masjid_staff_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_staff')->count();
+            $masjid_committee_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_committee')->count();
+            $masjid_khatib_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_khatib')->count();
+            $masjid_imam_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_imam')->count();
+            $masjid_muazzin_answer_list = MasjidSurveyQuestionAnswer::where('answer_masjid_profile_id', $masjid_info->id)->where('answer_questions_type', 'masjid_muazzin')->count();
+            
+            $survey_complete_status=0;
+            #BankInfo count
+            $bankCount=0;
+            !empty($masjid_info->is_masjid_bank_acc)?$bankCount++:'';
+            !empty($masjid_info->masjid_info_provider_name)?$bankCount++:'';
+            !empty($masjid_info->masjid_info_provider_mobile)?$bankCount++:'';
+            !empty($masjid_info->masjid_info_provider_nid)?$bankCount++:'';
+            !empty($masjid_info->masjid_info_provider_address)?$bankCount++:'';
+        
+
+            if($masjid_profile_answer_list>=43){
+                $data['survey_complete_status']['masjid_profile']=1;
+                $survey_complete_status++;
+            }else{
+                $data['survey_complete_status']['masjid_profile']=0;
+            }
+
+            if($masjid_staff_answer_list==6){
+                $data['survey_complete_status']['masjid_staff']=1;
+                $survey_complete_status++;
+            }else{
+                $data['survey_complete_status']['masjid_staff']=0;
+            }
+            if($masjid_khatib_answer_list>=11){
+                $data['survey_complete_status']['masjid_khatib']=1;
+                $survey_complete_status++;
+            }else{
+                $data['survey_complete_status']['masjid_khatib']=0;
+            }
+            if($masjid_imam_answer_list>=12){
+                $data['survey_complete_status']['masjid_imam']=1;
+                $survey_complete_status++;
+            }else{
+                $data['survey_complete_status']['masjid_imam']=0;
+            }
+            if($masjid_muazzin_answer_list>=12){
+                $data['survey_complete_status']['masjid_muazzin']=1;
+                $survey_complete_status++;
+            }else{
+                $data['survey_complete_status']['masjid_muazzin']=0;
+            }
+            if($masjid_committee_answer_list>=13){
+                $data['survey_complete_status']['masjid_committee']=1;
+                $survey_complete_status++;
+            }else{
+                $data['survey_complete_status']['masjid_committee']=0;
+            }
+
+
+            if($bankCount>=5){
+                $data['survey_complete_status']['masjid_bank']=1;
+                $survey_complete_status++;
+            }else{
+                $data['survey_complete_status']['masjid_bank']=0;
+            }
+
+
+            #MasjidImageUpload
+            
+            if($survey_complete_status==7){
+                System::EventLogWrite('Add Masjid Survey Completed By:' . $request->user->id . '|Role:' . $request->user->user_type, $survey_complete_status);
+                $masjid_info->is_survey_complete = 1;
+                $masjid_info->save();
+                \App\System::APILogWrite($request->all(),$this->successResponse($data,"Masjid Survey Question and Answer",200,$now));
+                return $this->successResponse($data,'Masjid Survey Question and Answer',200,$now);
+            }else{
+                System::APILogWrite($request->all(),$this->errorResponse($data,401,$now));
+                return $this->errorResponse($data,401,$now);
+            }
+
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,401,$now));
+            return $this->errorResponse($e->getMessage(),401,$now);
+        }
+    }
+
 
     
 
