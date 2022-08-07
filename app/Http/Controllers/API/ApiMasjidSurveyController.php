@@ -192,12 +192,12 @@ class ApiMasjidSurveyController extends Controller
             $data['masjid_bank']['masjid_info_provider_mobile']= $masjid_info->masjid_info_provider_mobile;
             $data['masjid_bank']['masjid_info_provider_nid']= $masjid_info->masjid_info_provider_nid;
             $data['masjid_bank']['masjid_info_provider_address']= $masjid_info->masjid_info_provider_address;
-            $data['survey_complete_status']['masjid_profile']= count($data['masjid_profile'])>=43 ? 1:0;
-            $data['survey_complete_status']['masjid_staff']= count($data['masjid_staff'])==6 ? 1:0;
-            $data['survey_complete_status']['masjid_khatib']= count($data['masjid_khatib'])>=11 ? 1:0;
-            $data['survey_complete_status']['masjid_imam']= count($data['masjid_imam'])>=12 ? 1:0;
-            $data['survey_complete_status']['masjid_muazzin']= count($data['masjid_muazzin'])>=12 ? 1:0;
-            $data['survey_complete_status']['masjid_committee']= count($data['masjid_committee'])>=13 ? 1:0;
+            $data['survey_complete_status']['masjid_profile']= count($masjid_profile_answer_list)>=43 ? 1:0;
+            $data['survey_complete_status']['masjid_staff']= count($masjid_staff_answer_list)==6 ? 1:0;
+            $data['survey_complete_status']['masjid_khatib']= count($masjid_khatib_answer_list)>=11 ? 1:0;
+            $data['survey_complete_status']['masjid_imam']= count($masjid_imam_answer_list)>=12 ? 1:0;
+            $data['survey_complete_status']['masjid_muazzin']= count($masjid_muazzin_answer_list)>=12 ? 1:0;
+            $data['survey_complete_status']['masjid_committee']= count($masjid_committee_answer_list)>=13 ? 1:0;
 
             #BankInfo count
             $bankCount=0;
