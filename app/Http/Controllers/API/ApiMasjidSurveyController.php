@@ -192,6 +192,21 @@ class ApiMasjidSurveyController extends Controller
             $data['masjid_bank']['masjid_info_provider_mobile']= $masjid_info->masjid_info_provider_mobile;
             $data['masjid_bank']['masjid_info_provider_nid']= $masjid_info->masjid_info_provider_nid;
             $data['masjid_bank']['masjid_info_provider_address']= $masjid_info->masjid_info_provider_address;
+            $data['survey_complete_status']['masjid_profile']= count($data['masjid_profile'])>=43 ? 1:0;
+            $data['survey_complete_status']['masjid_staff']= count($data['masjid_staff'])==6 ? 1:0;
+            $data['survey_complete_status']['masjid_khatib']= count($data['masjid_khatib'])>=11 ? 1:0;
+            $data['survey_complete_status']['masjid_imam']= count($data['masjid_imam'])>=12 ? 1:0;
+            $data['survey_complete_status']['masjid_muazzin']= count($data['masjid_muazzin'])>=12 ? 1:0;
+            $data['survey_complete_status']['masjid_committee']= count($data['masjid_committee'])>=13 ? 1:0;
+
+            #BankInfo count
+            $bankCount=0;
+            !empty($data['masjid_bank']['is_masjid_bank_acc'])?$bankCount++:'';
+            !empty($data['masjid_bank']['masjid_info_provider_name'])?$bankCount++:'';
+            !empty($data['masjid_bank']['masjid_info_provider_mobile'])?$bankCount++:'';
+            !empty($data['masjid_bank']['masjid_info_provider_nid'])?$bankCount++:'';
+            !empty($data['masjid_bank']['masjid_info_provider_address'])?$bankCount++:'';
+            $data['survey_complete_status']['masjid_bank']= $bankCount>=5 ? 1:0;
 
             \App\System::APILogWrite($request->all(),$this->successResponse($data,"Masjid Survey Question and Answer",200,$now));
             return $this->successResponse($data,'Masjid Survey Question and Answer',200,$now);
