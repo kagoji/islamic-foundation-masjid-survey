@@ -40,8 +40,7 @@
                 <div class="row pc-40">
                     <div class="col-xs-12 pc-40">
                         <h2 class="Title">Summary Reports</h1>
-<!--                             <h3 class="secTitle"></h3>
- -->                    </div>
+                  </div>
                 </div>
                 <div class="row m-35 pc-40">
                     <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
@@ -98,6 +97,69 @@
                 <div class="row m-35 pc-40">
 
                 </div>
+                {{-- Draft Start --}}
+                <div class="row pc-40">
+                    <div class="col-xs-12 pc-40">
+                        <h2 class="Title">Draft Summary Reports</h1>
+                  </div>
+                </div>
+                <div class="row m-35 pc-40">
+                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12 col-xs-12">
+                                <div class="singleBox bgGray br20 p20">
+                                    <h1 class="singleBoxTitle">{{isset($total_registered_draft)? $total_registered_draft : 0}}</h1>
+                                    <!-- <h5 class="singleBoxSubTitle">Response Rate</h5> -->
+                                    <h5 class="singleBoxSubTitle">Total Registered</h5>
+                                    <div class="icon">
+                                        <img src="{{asset('assets/images/sustainability.png')}}" alt="icon"
+                                             class="img-responsive">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12 col-xs-12">
+                                {{-- <div class="singleBox bgGray br20 p20">
+                                    <h1 class="singleBoxTitle">{{isset($total_surveyor)? $total_surveyor : 0}}</h1>
+                                    <h5 class="singleBoxSubTitle">Number of Surveyor</h5>
+                                    <div class="icon">
+                                        <img src="{{asset('assets/images/Paticipatation.png')}}" alt="icon"
+                                             class="img-responsive">
+                                    </div>
+                                </div> --}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                        <div class="singleBox bgGray br20 SurveyorCountBoxContent">
+                            <div class="SurveyorCountBox">
+                                <h3 class="SurveyorTitle text-center">{{isset($total_district_draft)? $total_district_draft : 0}}</h3>
+                                <p class="SurveyorType text-center">Total District</p>
+                            </div>
+                            <div class="SurveyorCountBox">
+                                <h3 class="SurveyorTitle text-center">{{isset($total_upazila_draft)? $total_upazila_draft : 0}}</h3>
+                                <p class="SurveyorType text-center">Total Upazila</p>
+                            </div>
+                            <div class="SurveyorCountBox">
+                                <h3 class="SurveyorTitle text-center">{{isset($today_registered_draft)? $today_registered_draft : 0}}</h3>
+                                <p class="SurveyorType text-center">Today Total Registry</p>
+                            </div>
+                            <div class="SurveyorCountBox">
+                                <h3 class="SurveyorTitle text-center">{{isset($weekly_registered_draft)? $weekly_registered_draft : 0}}</h3>
+                                <p class="SurveyorType text-center">Weekly Total Registry</p>
+                            </div>
+                            <div class="SurveyorCountBox">
+                                <h3 class="SurveyorTitle text-center">{{isset($monthly_registered_draft)? $monthly_registered_draft : 0}}</h3>
+                                <p class="SurveyorType text-center">Monthly Total Registry</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row m-35 pc-40">
+
+                </div>
+                {{-- Draft Start --}}
+
                 <div class="row m-35 pc-40">
                     <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                         <h3 class="secTitle">Survey Report: Masjid Registration Summary</h3>
