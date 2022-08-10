@@ -160,7 +160,7 @@ class Masjid extends Model
                          
                             #Answer With Plain With Option && Plain Text
                             #Answer Option with Plain Text
-                            if(isset($answer['option_value_type']) && ($answer['option_value_type']=='plain')&& (!isset($answer['is_others']))){
+                            if(isset($answer['option_value_type']) && ($answer['option_value_type']=='plain')&& (isset($answer['is_others']) && ($answer['is_others']==0) )){
 
 
                                 #Existence Check Answer IN DB
