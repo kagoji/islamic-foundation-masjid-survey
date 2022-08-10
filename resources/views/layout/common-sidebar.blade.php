@@ -12,12 +12,12 @@
                 <span class="selected"></span>
             </a>
         </li>
-        <li class="{{isset($page_title) && ($page_title=='Masjid Registration') ? 'active' : ''}} ">
+        {{-- <li class="{{isset($page_title) && ($page_title=='Masjid Registration') ? 'active' : ''}} ">
             <a href="{{url($prefix.'/masjid/registration')}}"><i class="clip-data"></i>
                 <span class="title"> Masjid Registration </span>
                 <span class="selected"></span>
             </a>
-        </li>
+        </li> --}}
         <li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
             <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-list-5"></i>
                 <span class="title"> All Masjid List </span>
@@ -182,12 +182,12 @@
                 <span class="selected"></span>
             </a>
         </li>
-        <li class="{{isset($page_title) && ($page_title=='Masjid Registration') ? 'active' : ''}} ">
+        {{-- <li class="{{isset($page_title) && ($page_title=='Masjid Registration') ? 'active' : ''}} ">
             <a href="{{url($prefix.'/masjid/registration')}}"><i class="clip-data"></i>
                 <span class="title"> Masjid Registration </span>
                 <span class="selected"></span>
             </a>
-        </li>
+        </li> --}}
         <li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
             <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-list-5"></i>
                 <span class="title"> All Masjid List </span>
