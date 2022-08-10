@@ -395,9 +395,8 @@ class MasjidController extends Controller
             $data['question_list'] = $question_list;
 
 
-            #StaticReporting
+            #StaticReportingComplete
             $to_date = date('Y-m-d');
-            $from_date=date('Y-m-d',strtotime('-6 days', strtotime($to_date)));
 
             $data['total_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->count();
             $data['total_surveyor']= User::where('user_type','survey-staff')->where('status','active')->count();
