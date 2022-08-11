@@ -2,20 +2,20 @@
 
 namespace App\Http\Controllers\Masjid;
 
-use App\Http\Controllers\Controller;
+use App\User;
+use App\System;
+use App\Model\Union;
+use App\Model\Upazila;
+use Stripe\Collection;
 use App\Model\District;
 use App\Model\Division;
 use App\Model\MasjidProfile;
-use App\Model\MasjidSurveyQuestion;
-use App\Model\MasjidSurveyQuestionAnswer;
-use App\Model\Union;
-use App\Model\Upazila;
-use App\System;
-use App\Traits\HasRoleAndPermission;
-use App\User;
 use Illuminate\Http\Request;
-use Stripe\Collection;
-use Validator;
+use App\Model\MasjidSurveyQuestion;
+use App\Http\Controllers\Controller;
+use App\Traits\HasRoleAndPermission;
+use App\Model\MasjidSurveyQuestionAnswer;
+use Illuminate\Support\Facades\Validator;
 
 class MasjidController extends Controller
 {
@@ -731,7 +731,7 @@ class MasjidController extends Controller
     {
 
         try {
-            $list_option = "<option value='0'>জেলা </option>";
+            $list_option = "<option value=''>জেলা </option>";
             $districts_list = District::where('division_id',$division_id)->orderBy('district_code','asc')->get();
 
             if(count($districts_list)>0){
@@ -760,7 +760,7 @@ class MasjidController extends Controller
     {
 
         try {
-            $list_option = "<option value='0'>উপজেলা </option>";
+            $list_option = "<option value=''>উপজেলা </option>";
             $upazilas_list = Upazila::where('district_id',$district_id)->orderBy('upazila_code','asc')->get();
 
             if(count($upazilas_list)>0){
@@ -789,7 +789,7 @@ class MasjidController extends Controller
     {
 
         try {
-            $list_option = "<option value='0'>ইউনিয়ন </option>";
+            $list_option = "<option value=''>ইউনিয়ন </option>";
             $union_list = Union::where('upazilla_id',$upazila_id)->orderBy('unions_code','asc')->get();
 
             if(count($union_list)>0){

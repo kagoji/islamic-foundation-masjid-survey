@@ -39,9 +39,26 @@
                             Create User
                         </a>
                     </li>
-                    <li class="{{$tab=='active_user' ? 'active':''}}">
-                        <a data-toggle="tab" href="#active_user">
-                            Active User
+                    @if(\Auth::user()->user_type=='admin')
+                        <li class="{{$tab=='admin_user' ? 'active':''}}">
+                            <a data-toggle="tab" href="#admin_user">
+                                Admin User
+                            </a>
+                        </li>
+                    @endif
+                    <li class="{{$tab=='district_supervisor' ? 'active':''}}">
+                        <a data-toggle="tab" href="#district_supervisor">
+                            District Supervisor
+                        </a>
+                    </li>
+                    <li class="{{$tab=='upzila_supervisor' ? 'active':''}}">
+                        <a data-toggle="tab" href="#upzila_supervisor">
+                            Upazila Supervisor
+                        </a>
+                    </li>
+                    <li class="{{$tab=='surveyor_staff' ? 'active':''}}">
+                        <a data-toggle="tab" href="#surveyor_staff">
+                            Surveyor
                         </a>
                     </li>
                     <li class="{{($tab=='blocked_user') ? 'active' : ''}}">
@@ -110,7 +127,8 @@
                                                     Select role
                                                     <span class="symbol" aria-required="true"></span>
                                                 </label>
-                                                <select multiple="multiple" class="form-control search-select" name="roles[]" required>
+                                                <select  class="form-control search-select" name="roles" required>
+                                                    <option value="">Roles </option>
                                                     @if(isset($roles)&&count($roles)>0)
                                                         @foreach($roles as $role)
                                                             {{--  @if($role->name !='customer') --}}
@@ -120,21 +138,47 @@
                                                     @endif
                                                 </select>
                                             </div>
-                                            <div class="form-group">
+                                            {{-- <div class="form-group">
                                                 <label for="form-field-select-4">
                                                     Select permissions
                                                 </label>
                                                 <select multiple="multiple" id="form-field-select-4" class="form-control search-select" name="permissions[]" required>
+                                                    <option value="">Permissions</option>
                                                     @if(isset($permissions) && count($permissions))
                                                         @foreach($permissions as $permis)
                                                             <option value="{{ $permis->id }}">{{ucfirst($permis->name)}}</option>
                                                         @endforeach
                                                     @endif
                                                 </select>
-                                            </div>
+                                            </div> --}}
+                                            
                                         </div>
                                         <div class="col-md-6">
-
+                                            
+                                            <div class="form-group">
+                                                <label class="control-label">
+                                                    Select District
+                                                    <span class="symbol" aria-required="true"></span>
+                                                </label>
+                                                <select  class="form-control search-select district_change district_list" name="user_district_id" >
+                                                    <option value="">জেলা </option>
+                                                    @if(isset($all_districts) && !empty($all_districts) && count($all_districts)>0)
+                                                        @foreach($all_districts as $key =>$districts)
+                                                            <option data-code="{{$districts->district_code}}"  value="{{$districts->id}}">{{$districts->district_bn_name}} / {{$districts->district_name}}
+                                                                -{{$districts->district_code}}</option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="form-field-select-4">
+                                                    Select Upazila
+                                                </label>
+                                                <select  class="upazila_change form-control  upazila_list"
+                                                    name="user_upazila_id">
+                                                    <option value="">উপজেলা </option>
+                                                </select>
+                                            </div>
                                             <div class="form-group">
                                                 <label class="control-label">
                                                     Password
@@ -247,7 +291,7 @@
                     </div>
                     <!-- END PANEL FOR BLOCK USER -->
                     <!-- PANEL FOR ADMINS -->
-                    <div id="active_user" class="tab-pane {{$tab=='active_user' ? 'active':''}}">
+                    <div id="admin_user" class="tab-pane {{$tab=='admin_user' ? 'active':''}}">
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="table-responsive">
@@ -308,94 +352,68 @@
                         </div>
                     </div>
 
-                    <!-- PANEL FOR CREATE USER -->
-                    {{--<div id="assign_permission" class="tab-pane {{$tab=='assign_permission' ? 'active':''}}">
+                    <!-- PANEL FOR district_supervisor -->
+                    <div id="district_supervisor" class="tab-pane {{$tab=='district_supervisor' ? 'active':''}}">
                         <div class="row">
                             <div class="col-md-12">
-                                <form id="permissions-form"  action="{{url('/admin/assign/permissions')}}" method="post" class="user-form">
-                                    @csrf
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <h3>Assign permissions to role</h3>
-                                            <hr>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label class="control-label">
-                                                    Select User
-                                                    <span class="symbol" aria-required="true"></span>
-                                                </label>
-                                                <select class="form-control search-select assign_user" name="assign_user">
-                                                    --}}{{--<option value="" selected="selected"> Please select user</option>--}}{{--
-                                                    <option value=""> Please select user</option>
-                                                    @if (!empty($active_users) && count($active_users)>0)
-                                                        @foreach ($active_users as $key => $active_users_list)
-                                                            <option {{isset($_REQUEST['user_id']) && ($_REQUEST['user_id']==$active_users_list->id)? 'selected':''}} value="{{$active_users_list->id}}"> {{ucfirst($active_users_list->name)}} </option>
-                                                        @endforeach
-                                                    @endif
-                                                </select>
-                                            </div>
-
-                                            <input type="hidden" name="assign_user_id" value="{{isset($_REQUEST['user_id'])?$_REQUEST['user_id']:''}}">
-                                            <div class="form-group">
-                                                <label class="control-label">
-                                                    Select role
-                                                    <span class="symbol" aria-required="true"></span>
-                                                </label>
-                                                <select multiple="multiple" class="form-control search-select" name="roles[]">
-                                                    <option value="">Select user role</option>
-                                                    @if (!empty($roles) && count($roles)>0)
-                                                        @foreach($roles as $role)
-                                                            @if($role->name !='customer')
-                                                                <option {{isset($_REQUEST['user_id']) && $ACL->userRolesId($_REQUEST['user_id']) && count($ACL->userRolesId($_REQUEST['user_id']))>0 && in_array($role->id,$ACL->userRolesId($_REQUEST['user_id']))? 'selected':''}} value="{{$role->id}}"> {{ucfirst($role->name)}} </option>
-                                                            @endif
-                                                        @endforeach
-                                                    @endif
-                                                </select>
-                                            </div>
-                                            <div class="form-group">
-                                                <label class="control-label">
-                                                    Select User Level
-                                                    <span class="symbol" aria-required="true"></span>
-                                                </label>
-                                                <select class="form-control search-select" name="user_level">
-                                                    <option value="">Select user Level</option>
-                                                    <option {{(isset($_REQUEST['user_id']) && $ACL->userLevel($_REQUEST['user_id'])==5? 'selected':'')}} value="5"> 5 - Superuser </option>
-                                                    <option {{(isset($_REQUEST['user_id']) && $ACL->userLevel($_REQUEST['user_id'])==4? 'selected':'')}} value="4"> 4 </option>
-                                                    <option {{(isset($_REQUEST['user_id']) && $ACL->userLevel($_REQUEST['user_id'])==3? 'selected':'')}} value="3"> 3 </option>
-                                                    <option {{(isset($_REQUEST['user_id']) && $ACL->userLevel($_REQUEST['user_id'])==2? 'selected':'')}} value="2"> 2 </option>
-                                                    <option {{(isset($_REQUEST['user_id']) && $ACL->userLevel($_REQUEST['user_id'])==1? 'selected':'')}} value="1"> 1 </option>
-
-                                                </select>
-                                            </div>
-                                            <div class="form-group">
-                                                <div class="form-group">
-                                                    <label for="form-field-select-4">
-                                                        Select permissions
-                                                    </label>
-                                                    <select multiple="multiple" id="form-field-select-4" class="form-control search-select" name="permissions[]">
-                                                        <option value="">Select user permission</option>
-                                                        @if (!empty($permissions) && count($permissions)>0)
-                                                            @foreach($permissions as $permis)
-                                                                <option {{isset($_REQUEST['user_id']) && $ACL->getUserPermissionId($_REQUEST['user_id']) && count($ACL->getUserPermissionId($_REQUEST['user_id']))>0 && in_array($permis->id,$ACL->getUserPermissionId($_REQUEST['user_id']))? 'selected':''}} value="{{ $permis->id }}">{{ $permis->name }}</option>
-                                                            @endforeach
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" id="sample-table-1">
+                                        <thead>
+                                        <tr>
+                                            <th>SL</th>
+                                            <th>Name</th>
+                                            <th>Name Slug</th>
+                                            <th>Email</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        @if (!empty($active_users) && count($active_users)>0)
+                                            @foreach ($active_users as $key => $active_users_list)
+                                                <tr>
+                                                    <td>{{ $key+1 }}</td>
+                                                    <td>{{ $active_users_list->name }}</td>
+                                                    <td>{{ $active_users_list->name_slug }}</td>
+                                                    <td>{{ $active_users_list->email }}</td>
+                                                    <td>
+                                                        @if($active_users_list->status == "active")
+                                                            <span class="label label-success btn-squared">{{ $active_users_list->status }}</span>
+                                                        @else
+                                                            <span class="label label-danger btn-squared">{{ $active_users_list->status }}</span>
                                                         @endif
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <br>
-                                            <div class="form-group">
-                                                <button class="btn btn-teal btn-block" type="submit">
-                                                    Update <i class="fa fa-arrow-circle-right"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </form>
+                                                    </td>
+                                                    <td>
+                                                        @if ($active_users_list->status=="active")
+                                                            <button class="btn btn-danger btn-xs user_status btn-squared"
+                                                                    data-user-id="{{$active_users_list->id}}" data-status="deactivate">
+                                                                Deactivate
+                                                            </button>
+                                                        @else
+                                                            <button class="btn btn-success btn-xs user_status btn-squared"
+                                                                    data-user-id="{{$active_users_list->id}}" data-status="active">
+                                                                Activate
+                                                            </button>
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        @else
+                                            <tr>
+                                                <td colspan="9">
+                                                    <div class="alert alert-success" role="alert">
+                                                        <center><h4>No Data Available !</h4></center>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endif
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
-                    </div>--}}
-                    <!-- END PANEL FOR CREATE USER -->
+                    </div>
+                    <!-- END PANEL district_supervisor -->
                 </div>
             </div>
         </div>
@@ -532,6 +550,59 @@
                 window.location.href = current_url +'&user_id='+user_id;
             }else window.location.href = current_url;
         });
+        /*GetUpazila By District*/
+        $('.district_change').on('change', function (e) {
+                e.preventDefault();
+                var optionSelected = $(this).find("option:selected");
+                var district_id = optionSelected.val();
+                var district_code = optionSelected.data('code');
+
+                console.log('Dis ID '+district_id);
+                console.log('Dis CODE'+district_code);
+                if (district_id != "0") {
+                    $.ajax({
+                        type: 'GET',
+                        url: site_url + site_prefix + '/get-upazila/by-district-'+district_id,
+                    }).done(function (response) {
+
+                        let str = district_code.toString();
+                        var digits = str.split("");
+                        $('#digit-3').val(digits[0]);
+                        $('#digit-4').val(digits[1]);
+
+                        $('.upazila_list').html(response)
+                    }).fail(function (response) {
+
+                    })
+                }
+            });
+
+        /*GetUnion by Upazila*/
+        $('.upazila_change').on('change', function (e) {
+                e.preventDefault();
+                var optionSelected = $(this).find("option:selected");
+                var upazila_id = optionSelected.val();
+                var upazila_code = optionSelected.data('code');
+
+                console.log('Upz ID '+upazila_id);
+                console.log('Upz CODE'+upazila_code);
+                if (upazila_id != "0") {
+                    $.ajax({
+                        type: 'GET',
+                        url: site_url + site_prefix + '/get-union/by-upazila-'+upazila_id,
+                    }).done(function (response) {
+
+                        let str = upazila_code.toString();
+                        var digits = str.split("");
+                        $('#digit-5').val(digits[0]);
+                        $('#digit-6').val(digits[1]);
+
+                        $('.union_list').html(response)
+                    }).fail(function (response) {
+
+                    })
+                }
+            });
     });
 </script>
 @endsection

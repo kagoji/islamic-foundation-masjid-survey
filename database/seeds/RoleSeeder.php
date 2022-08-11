@@ -33,6 +33,18 @@ class RoleSeeder extends Seeder
                 'slug'        => 'survey-staff',
                 'description' => 'Survey Staff',
                 'level'       => 4,
+            ],
+            [
+                'name'        => 'district-supervisor',
+                'slug'        => 'district-supervisor',
+                'description' => 'District Supervisor',
+                'level'       => 3,
+            ],
+            [
+                'name'        => 'upazila-supervisor',
+                'slug'        => 'upazila-supervisor',
+                'description' => 'Upazila Supervisor',
+                'level'       => 2
             ]
         ];
 

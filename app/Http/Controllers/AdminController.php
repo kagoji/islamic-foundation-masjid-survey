@@ -3,17 +3,21 @@
 namespace App\Http\Controllers;
 
 
-use App\Model\MasjidProfile;
-use App\Role;
-use App\Traits\HasRoleAndPermission;
-use App\Image;
-use App\User;
-use Illuminate\Http\Request;
-
-use Validator;
 use Session;
+use App\Role;
+use App\User;
+use App\Image;
 use \App\System;
+use App\Permission;
+
+use App\Model\District;
+use App\Model\MasjidProfile;
+use Illuminate\Http\Request;
 use \App\Jobs\AdminMailSendingJob;
+use App\Model\Upazila;
+use App\Traits\HasRoleAndPermission;
+use Illuminate\Support\Facades\Validator;
+
 class AdminController extends Controller
 {
     use HasRoleAndPermission;
@@ -290,15 +294,20 @@ class AdminController extends Controller
         if(\Auth::user()->user_type=='admin'){
 
             $data['block_users'] = \App\User::where('status','deactivate')->get();
-            $data['active_users'] = \App\User::where('status','active')->get();
-            $data['roles'] = \DB::table('roles')->whereNotIn('name',['admin'])->get();
+            $data['admin_user'] = \App\User::where('status','active')->get();
+            //$data['roles'] = \DB::table('roles')->whereNotIn('name',['admin'])->get();
+            $data['roles'] = \DB::table('roles')->get();
         }else{
             $data['block_users'] = \App\User::where('status','deactivate')->whereNotIn('user_type',['admin','admin-staff'])->get();
-            $data['active_users'] = \App\User::where('status','active')->whereNotIn('user_type',['admin','admin-staff'])->get();
             $data['roles'] = \DB::table('roles')->whereNotIn('name',['admin','admin-staff'])->get();
         }
 
+        $data['district_supervisor'] = \App\User::where('status','active')->where('user_type','district-supervisor')->orderBy('id','desc')->get();
+        $data['upazila_supervisor'] = \App\User::where('status','active')->where('user_type','upazila-supervisor')->orderBy('id','desc')->get();
+        $data['survey_staff'] = \App\User::where('status','active')->where('user_type','survey-staff')->orderBy('id','desc')->get();
+
         $data['permissions'] = \DB::table('permissions')->get();
+        $data['all_districts']= District::all();
 
         return view('admin.user-management',$data);
     }
@@ -315,10 +324,10 @@ class AdminController extends Controller
             $v = Validator::make($request->all(), [
                 'name' => 'required',
                 'email' => 'required|email|unique:users',
-                'roles' => 'required|array',
-                'permissions' => 'required|array',
+                'roles' => 'required',
                 'mobile_number' => 'required|digits:11',
                 'user_address' => 'required',
+                'user_nid' => 'required',
                 'password' => 'required',
                 'confirm_password' => 'required|same:password',
             ]);
@@ -326,7 +335,19 @@ class AdminController extends Controller
                 return redirect()->back()->withErrors($v)->withInput();
             }
 
-            if (count($request->input('roles'))>0 && count($request->input('permissions'))>0) {
+            try {
+                \DB::beginTransaction();
+            $roles = $request->input('roles');
+            $roles_slug= Role::find($request->roles)->slug;
+ 
+
+            if ((in_array($roles_slug,['district-supervisor','upazila-supervisor','survey-staff'])) && empty($request->input('user_district_id')))
+                throw new \Exception('District Info required!!');
+
+            if ((in_array($roles_slug,['upazila-supervisor','survey-staff'])) && empty($request->input('user_upazila_id')))
+                throw new \Exception('Upzila Info required!!');
+
+    
                 $now=date('Y-m-d H:i:s');
                 $slug=explode(' ', strtolower($request->input('name')));
                 $name_slug=implode('.', $slug);
@@ -340,7 +361,7 @@ class AdminController extends Controller
                     $user_profile_image='';
                 }
 
-                try {
+                
 
                     #User Create
                     $user_insert_data =\App\User::create([
@@ -353,7 +374,7 @@ class AdminController extends Controller
                         'mobile_number' => $request->input('mobile_number'),
                         'user_address' => $request->input('user_address'),
                         'login_status' => 0,
-                        'user_type' => Role::find($request->roles[0])->slug,
+                        'user_type' => Role::find($request->roles)->slug,
                         'status' => "active",
                         'created_at' => $now,
                         'updated_at' => $now,
@@ -361,20 +382,29 @@ class AdminController extends Controller
                     
                     #eventLog
                     #updatePassword
+                    $update_data['password']= bcrypt($request->input('password'));
+                    if(!empty($request->user_district_id)){
+                        $update_data['user_district']= District::find($request->user_district_id)->district_bn_name;
+                        $update_data['user_district_id']= $request->user_district_id;
+                    }
+
+                    if(!empty($request->user_upazila_id)){
+                        $update_data['user_upazila']= Upazila::find($request->user_upazila_id)->upazila_bn_name;
+                        $update_data['user_upazila_id']= $request->user_upazila_id;
+                    }
+                    
                     \App\User::where('id',$user_insert_data->id)->update(['password' => bcrypt($request->input('password'))]);
                     \App\System::EventLogWrite('create,new-users',json_encode($user_insert_data));
 
 
                     #Role And Permission
                     $roles = $request->input('roles');
-                    $permissions = $request->input('permissions');
-                    foreach ($roles as $key => $role){
-                        $this->attachUserRole($role,4,$user_insert_data->id);
-                    }
+                    $permissions = Permission::all();
+                    $this->attachUserRole($roles,4,$user_insert_data->id);
                     \App\System::EventLogWrite('create,user role of '.$user_insert_data->id,json_encode($roles));
 
                     foreach ($permissions as $key => $permission){
-                        $this->attachUserPermission($permission,$user_insert_data->id);
+                        $this->attachUserPermission($permission->id,$user_insert_data->id);
                     }
 
                     \App\System::EventLogWrite('create,permission role of '.$user_insert_data->id,json_encode($roles));
@@ -384,17 +414,16 @@ class AdminController extends Controller
                     $data['user'] = $user_insert_data;
                     $data['password'] = $request->input('password');
                     dispatch(new AdminMailSendingJob($data));*/
-
+                    \DB::commit();
                     return redirect(Request()->route()->getPrefix().'/user/management')->with('message',"User Account Created Successfully !");
 
                 } catch(\Exception $e) {
+                    \DB::rollback();
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                     \App\System::ErrorLogWrite($message);
-                    return redirect(Request()->route()->getPrefix().'/user/management')->with('errormessage',"User Already Exist !");
+                    return redirect(Request()->route()->getPrefix().'/user/management')->with('errormessage',$e->getMessage());
                 }
-            } else {
-                return redirect(Request()->route()->getPrefix().'/user/management')->with('errormessage',"Role or permission missing");
-            }
+            
         /*} else {
             return redirect(Request()->route()->getPrefix().'/dashboard')->with('errormessage',"You are not authorized user!");
         }*/
