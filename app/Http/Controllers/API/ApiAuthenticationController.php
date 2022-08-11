@@ -60,6 +60,7 @@ class ApiAuthenticationController extends Controller
             if ( Auth::user()->user_type=='survey-staff') {
 
                 \App\User::LogInStatusUpdate("login");
+                \App\System::AuthLogWrite('login');
                 #Profile
                 $secretKey = Config('app.appToken');
                 $profile['id'] = Auth::user()->id;

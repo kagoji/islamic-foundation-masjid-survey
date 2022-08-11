@@ -52,6 +52,7 @@ class AccessToken
                         $profile->mobile_number = $user->mobile_number;
                         $profile->email = $user->email;
                         $profile->user_address = $user->user_address;
+                        $profile->user_nid = $user->user_nid;
                         $profile->user_profile_image = !empty($user->user_profile_image)?url($user->user_profile_image):'';
                         $request->merge(['user' => $profile]);
                         return $next($request);

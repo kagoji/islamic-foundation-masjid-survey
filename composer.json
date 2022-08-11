@@ -11,7 +11,7 @@
         "php": "^7.2",
         "ext-curl": "*",
         "ext-json": "*",
-        "alymosul/laravel-exponent-push-notifications": "^2.0",
+        "alymosul/laravel-exponent-push-notifications": "^2.4",
         "barryvdh/laravel-cors": "^1.0",
         "barryvdh/laravel-dompdf": "^0.8.5",
         "doctrine/dbal": "^2.10",
