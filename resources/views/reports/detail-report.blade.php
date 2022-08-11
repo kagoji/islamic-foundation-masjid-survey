@@ -110,7 +110,7 @@
                                 <div class="singleBox bgGray br20 p20">
                                     <h1 class="singleBoxTitle">{{isset($total_registered_draft)? $total_registered_draft : 0}}</h1>
                                     <!-- <h5 class="singleBoxSubTitle">Response Rate</h5> -->
-                                    <h5 class="singleBoxSubTitle">Total Registered</h5>
+                                    <h5 class="singleBoxSubTitle">Total Draft</h5>
                                     <div class="icon">
                                         <img src="{{asset('assets/images/sustainability.png')}}" alt="icon"
                                              class="img-responsive">

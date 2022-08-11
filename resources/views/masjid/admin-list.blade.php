@@ -153,6 +153,7 @@
                             <th class="hidden-xs">Name</th>
                             <th class="hidden-xs">District</th>
                             <th class="hidden-xs">Upazila</th>
+                            <th class="hidden-xs">Status</th>
                             <th class="hidden-xs">ReporterName</th>
                             <th class="hidden-xs">Action</th>
                         </tr>
@@ -167,6 +168,14 @@
                                     <td>{{ isset($masjid->masjid_name)?$masjid->masjid_name:'' }}</td>
                                     <td>{{ isset($masjid->masjid_district_name)?$masjid->masjid_district_name:'' }}</td>
                                     <td>{{ isset($masjid->masjid_upazila_name)?$masjid->masjid_upazila_name:'' }}</td>
+                                    <td>
+                                        @if(isset($masjid->is_survey_complete) &&($masjid->is_survey_complete==1))
+                                            <span class="badge badge-success">complete</span>
+                                        @else
+                                            <span class="badge badge-info">Draft</span>
+                                        @endif
+                                        
+                                    </td>
                                     <td>{{ isset($masjid->profile_creator_name)?$masjid->profile_creator_name:'' }}</td>
                                     <td>
                                         <div class="btn-group">
