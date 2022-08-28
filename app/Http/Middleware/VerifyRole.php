@@ -2,10 +2,11 @@
 
 namespace App\Http\Middleware;
 
-use App\Exceptions\AccessDeniedException;
-use App\Traits\HasRoleAndPermission;
 use Closure;
 use Illuminate\Support\Facades\Log;
+use App\Traits\HasRoleAndPermission;
+use Illuminate\Support\Facades\Auth;
+use App\Exceptions\AccessDeniedException;
 
 class VerifyRole
 {
@@ -24,7 +25,13 @@ class VerifyRole
         Log::debug('ROLE CHEKK '.json_encode($role));
 
 
-        if(isset($role['channel']) && ($this->hasRole($role['channel'])))
+        // if(isset($role['channel']) && ($this->hasRole($role['channel'])))
+        // {
+        //     Log::debug('ROLE PASS '.json_encode($role['channel']));
+        //     return $next($request);
+
+        // }
+        if(isset($role['channel']) && ($role['channel']==Auth::user()->user_type))
         {
             Log::debug('ROLE PASS '.json_encode($role['channel']));
             return $next($request);

@@ -173,8 +173,13 @@
                                             <td><a href="" class="show-tab"></a></td>
                                         </tr>
                                         <tr>
-                                            <td>Address :</td>
-                                            <td>{{isset($user_info->user_address) ? $user_info->user_address : ''}}</td>
+                                            <td>District :</td>
+                                            <td>{{isset($user_info->user_district) ? $user_info->user_district : ''}}</td>
+                                            <td><a href="" class="show-tab"></a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Upazila :</td>
+                                            <td>{{isset($user_info->user_upazila) ? $user_info->user_upazila : ''}}</td>
                                             <td><a href="" class="show-tab"></a></td>
                                         </tr>
                                         <tr>

@@ -140,10 +140,10 @@
                                             <h3 class="SurveyorTitle text-center">{{isset($total_survey)? $total_survey : 0}}</h3>
                                             <p class="SurveyorType text-center">Total Survey</p>
                                         </div>
-                                        <div class="SurveyorCountBox">
-                                            <h3 class="SurveyorTitle text-center">{{isset($total_upazila)? $total_upazila : 0}}</h3>
+                                        {{-- <div class="SurveyorCountBox">
+                                            <h3 class="SurveyorTitle text-center">{{isset($total_union)? $total_union : 0}}</h3>
                                             <p class="SurveyorType text-center">Total Upazila</p>
-                                        </div>
+                                        </div> --}}
                                         <div class="SurveyorCountBox">
                                             <h3 class="SurveyorTitle text-center">{{isset($today_registered)? $today_registered : 0}}</h3>
                                             <p class="SurveyorType text-center">Today Total Registry</p>

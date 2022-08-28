@@ -124,7 +124,7 @@ class SystemAuthController extends Controller
 
 
             $prefix = str_replace('/','',Request()->route()->getPrefix());
-            $groups = ['admin', 'admin-staff','survey-staff'];
+            $groups = ['admin', 'admin-staff','survey-staff','district-supervisor','upazila-supervisor'];
             //if ((Request()->route()->getPrefix() == '/'.\Auth::user()->user_type)) {
             if ( in_array(\Auth::user()->user_type,$groups)) {
                 \App\User::LogInStatusUpdate("login");

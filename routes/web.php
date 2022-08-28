@@ -262,7 +262,7 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
     ## Survey-staff Middleware
     #############################
 
-    Route::group(['prefix' => 'survey-staff','channel' => 'survey-staff', 'middleware' => ['auth','is_role', 'is_permission']], function () {
+    Route::group(['prefix' => 'survey-staff','channel' => 'survey-staff', 'middleware' => ['auth','is_role']], function () {
 
         Route::get('/dashboard', array('as' => 'Dashboard', 'task' => 'view', 'uses' => 'AdminController@surveyStaffIndex'));
         /*################
@@ -289,6 +289,43 @@ Route::group(['prefix' => 'admin-staff', 'middleware' => ['auth']], function () 
 
         #Masjid Detail
         Route::get('/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\MasjidController@masjidInformationDetails'));
+
+         #AjaxUpazilaList
+         Route::get('/get-district/by-division-{division_id}', array('as' => 'Get District List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getDistrictListByDivison'));
+         Route::get('/get-upazila/by-district-{district_id}', array('as' => 'Get Upazila List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getUpazilaListByDistrict'));
+         Route::get('/get-union/by-upazila-{upazila_id}', array('as' => 'Get Union List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getUnionListByUpazila'));
+
+        #Mosjij Details PDF
+        Route::get('/single/masjid/details/pdf/{encrypt_masjid_id}', array('as' => 'Single Masjid Details PDF', 'task' => 'view', 'uses' => 'Masjid\ReportingController@singleMasjidInformationDetailsPDF'));
+
+    });
+    #############################
+    ## District-supervisor Middleware
+    #############################
+
+    Route::group(['prefix' => 'district-supervisor','channel' => 'district-supervisor', 'middleware' => ['auth','is_role']], function () {
+
+        Route::get('/dashboard', array('as' => 'Dashboard', 'task' => 'view', 'uses' => 'Masjid\SupervisorController@districtSupervisorDashboard'));
+        /*################
+        # Profile
+        ##################*/
+        Route::get('/my/profile', array('as' => 'Profile', 'task' => 'view', 'uses' => 'AdminController@Profile'));
+        Route::post('/profile/update', array('as' => 'Profile Update', 'task' => 'edit', 'uses' => 'AdminController@ProfileUpdate'));
+        Route::post('/profile/image/update', array('as' => 'Profile Image Update', 'task' => 'edit', 'uses' => 'AdminController@ProfileImageUpdate'));
+        Route::post('/profile/change/password', array('as' => 'User Change Password', 'task' => 'edit', 'uses' => 'AdminController@UserChangePassword'));
+
+        #logout
+        Route::get('auth/logout/{email}', array('as' => 'Logout', 'task' => 'view', 'uses' => 'SystemAuthController@authLogout'));
+
+        #DownLoadExcel
+        Route::get('/masjid-reports/list/excel-download', array('as' => 'Excel Masjid Report', 'task' => 'view', 'uses' => 'Masjid\SupervisorController@DistrictSupervisorMasjidRegistrationListExcelExport'));
+
+
+        #MajidList
+        Route::get('/masjid/registration/list', array('as' => 'Masjid Registration List', 'task' => 'view', 'uses' => 'Masjid\SupervisorController@distrcitSupervisorMasjidListList'));
+
+        #Masjid Detail
+        Route::get('/masjid/details/information/{encrypt_masjid_id}', array('as' => 'Masjid Details Information', 'task' => 'view', 'uses' => 'Masjid\SupervisorController@districtSupervisorMasjidInformationDetails'));
 
          #AjaxUpazilaList
          Route::get('/get-district/by-division-{division_id}', array('as' => 'Get District List', 'task' => 'view', 'uses' => 'Masjid\MasjidController@getDistrictListByDivison'));

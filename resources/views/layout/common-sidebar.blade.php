@@ -202,6 +202,33 @@
         </li>
 
     @endif
+    @if(\Auth::user()->user_type=='district-supervisor')
+        <li class="{{isset($page_title) && ($page_title=='Dashboard') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/dashboard')}}"><i class="clip-home-3"></i>
+                <span class="title"> Dashboard </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        {{-- <li class="{{isset($page_title) && ($page_title=='Masjid Registration') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/registration')}}"><i class="clip-data"></i>
+                <span class="title"> Masjid Registration </span>
+                <span class="selected"></span>
+            </a>
+        </li> --}}
+        <li class="{{isset($page_title) && ($page_title=='Masjid Registration List') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/masjid/registration/list')}}"><i class="clip-list-5"></i>
+                <span class="title"> All Masjid List </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
+            <a href="{{url($prefix.'/my/profile')}}"><i class="clip-user-2"></i>
+                <span class="title"> My Profile </span>
+                <span class="selected"></span>
+            </a>
+        </li>
+
+    @endif
 @endif
 
 

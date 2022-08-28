@@ -79,8 +79,8 @@ class AdminController extends Controller
                                     ->where('profile_created_by',\Auth::user()->id)->count();
         $data['total_draft']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->where('is_survey_complete',0)
                                     ->where('profile_created_by',\Auth::user()->id)->count();
-        $data['total_upazila']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->distinct('masjid_upazila_id')
-            ->where('profile_created_by',\Auth::user()->id)->count('masjid_upazila_id');
+        // $data['total_union']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)->distinct('masjid_union_id')
+        //     ->where('profile_created_by',\Auth::user()->id)->count('masjid_union_id');
         $data['today_registered']= MasjidProfile::whereNotNull('profile_created_by')->where('masjid_status',1)
             ->whereDate('created_at','>=', date('Y-m-d',strtotime('-1 days', strtotime($to_date))))
             ->whereDate('created_at','<=', $to_date)

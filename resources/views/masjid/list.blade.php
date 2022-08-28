@@ -67,6 +67,11 @@
                             </div>
         
                         </form>
+                        @if(isset($_REQUEST)&&count($_REQUEST)>0)
+                            <div class="text-right col-md-1" style="margin-top: 25px;">
+                                <button type="button" class="btn btn-danger btn-sm"  onclick="window.location='{{url($prefix.'/masjid/registration/list')}}'"><i class="fa fa-refresh" aria-hidden="true"></i> Clear All </button>
+                            </div>
+                        @endif
                         <div class="col-md-3">
                             <span class="alert alert-info pull-right"
                             style="padding: 5px; margin-top:25px;"><b>Total :{{isset($totalRecord)?$totalRecord:0}}</b></span>
