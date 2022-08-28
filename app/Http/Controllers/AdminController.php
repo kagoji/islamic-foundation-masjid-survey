@@ -393,8 +393,9 @@ class AdminController extends Controller
                         $update_data['user_upazila_id']= $request->user_upazila_id;
                     }
                     
-                    \App\User::where('id',$user_insert_data->id)->update(['password' => bcrypt($request->input('password'))]);
+                    \App\User::where('id',$user_insert_data->id)->update($update_data);
                     \App\System::EventLogWrite('create,new-users',json_encode($user_insert_data));
+                    \App\System::EventLogWrite('create,new-users-update',json_encode($update_data));
 
 
                     #Role And Permission

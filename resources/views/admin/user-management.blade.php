@@ -51,13 +51,13 @@
                             District Supervisor
                         </a>
                     </li>
-                    <li class="{{$tab=='upzila_supervisor' ? 'active':''}}">
-                        <a data-toggle="tab" href="#upzila_supervisor">
+                    <li class="{{$tab=='upazila_supervisor' ? 'active':''}}">
+                        <a data-toggle="tab" href="#upazila_supervisor">
                             Upazila Supervisor
                         </a>
                     </li>
-                    <li class="{{$tab=='surveyor_staff' ? 'active':''}}">
-                        <a data-toggle="tab" href="#surveyor_staff">
+                    <li class="{{$tab=='survey_staff' ? 'active':''}}">
+                        <a data-toggle="tab" href="#survey_staff">
                             Surveyor
                         </a>
                     </li>
@@ -362,51 +362,51 @@
                                         <tr>
                                             <th>SL</th>
                                             <th>Name</th>
-                                            <th>Name Slug</th>
                                             <th>Email</th>
+                                            <th>District</th>
                                             <th>Status</th>
                                             <th>Action</th>
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        @if (!empty($active_users) && count($active_users)>0)
-                                            @foreach ($active_users as $key => $active_users_list)
+                                            @if (!empty($district_supervisor) && count($district_supervisor)>0)
+                                                @foreach ($district_supervisor as $key => $user_list)
+                                                    <tr>
+                                                        <td>{{ $key+1 }}</td>
+                                                        <td>{{ $user_list->name }}</td>
+                                                        <td>{{ $user_list->email }}</td>
+                                                        <td>{{ $user_list->user_district }}</td>
+                                                        <td>
+                                                            @if($user_list->status == "active")
+                                                                <span class="label label-success btn-squared">{{ $user_list->status }}</span>
+                                                            @else
+                                                                <span class="label label-danger btn-squared">{{ $user_list->status }}</span>
+                                                            @endif
+                                                        </td>
+                                                        <td>
+                                                            @if ($user_list->status=="active")
+                                                                <button class="btn btn-danger btn-xs user_status btn-squared"
+                                                                        data-user-id="{{$user_list->id}}" data-status="deactivate">
+                                                                    Deactivate
+                                                                </button>
+                                                            @else
+                                                                <button class="btn btn-success btn-xs user_status btn-squared"
+                                                                        data-user-id="{{$user_list->id}}" data-status="active">
+                                                                    Activate
+                                                                </button>
+                                                            @endif
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            @else
                                                 <tr>
-                                                    <td>{{ $key+1 }}</td>
-                                                    <td>{{ $active_users_list->name }}</td>
-                                                    <td>{{ $active_users_list->name_slug }}</td>
-                                                    <td>{{ $active_users_list->email }}</td>
-                                                    <td>
-                                                        @if($active_users_list->status == "active")
-                                                            <span class="label label-success btn-squared">{{ $active_users_list->status }}</span>
-                                                        @else
-                                                            <span class="label label-danger btn-squared">{{ $active_users_list->status }}</span>
-                                                        @endif
-                                                    </td>
-                                                    <td>
-                                                        @if ($active_users_list->status=="active")
-                                                            <button class="btn btn-danger btn-xs user_status btn-squared"
-                                                                    data-user-id="{{$active_users_list->id}}" data-status="deactivate">
-                                                                Deactivate
-                                                            </button>
-                                                        @else
-                                                            <button class="btn btn-success btn-xs user_status btn-squared"
-                                                                    data-user-id="{{$active_users_list->id}}" data-status="active">
-                                                                Activate
-                                                            </button>
-                                                        @endif
+                                                    <td colspan="6">
+                                                        <div class="alert alert-success" role="alert">
+                                                            <center><h4>No District supervisor Available !</h4></center>
+                                                        </div>
                                                     </td>
                                                 </tr>
-                                            @endforeach
-                                        @else
-                                            <tr>
-                                                <td colspan="9">
-                                                    <div class="alert alert-success" role="alert">
-                                                        <center><h4>No Data Available !</h4></center>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endif
+                                            @endif
                                         </tbody>
                                     </table>
                                 </div>
@@ -414,6 +414,134 @@
                         </div>
                     </div>
                     <!-- END PANEL district_supervisor -->
+                    <!-- PANEL FOR upazila_supervisor -->
+                    <div id="upazila_supervisor" class="tab-pane {{$tab=='upazila_supervisor' ? 'active':''}}">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" id="sample-table-1">
+                                        <thead>
+                                        <tr>
+                                            <th>SL</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>District</th>
+                                            <th>Upazila</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (!empty($upazila_supervisor) && count($upazila_supervisor)>0)
+                                                @foreach ($upazila_supervisor as $key => $user_list)
+                                                    <tr>
+                                                        <td>{{ $key+1 }}</td>
+                                                        <td>{{ $user_list->name }}</td>
+                                                        <td>{{ $user_list->email }}</td>
+                                                        <td>{{ $user_list->user_district }}</td>
+                                                        <td>{{ $user_list->user_upazila }}</td>
+                                                        <td>
+                                                            @if($user_list->status == "active")
+                                                                <span class="label label-success btn-squared">{{ $user_list->status }}</span>
+                                                            @else
+                                                                <span class="label label-danger btn-squared">{{ $user_list->status }}</span>
+                                                            @endif
+                                                        </td>
+                                                        <td>
+                                                            @if ($user_list->status=="active")
+                                                                <button class="btn btn-danger btn-xs user_status btn-squared"
+                                                                        data-user-id="{{$user_list->id}}" data-status="deactivate">
+                                                                    Deactivate
+                                                                </button>
+                                                            @else
+                                                                <button class="btn btn-success btn-xs user_status btn-squared"
+                                                                        data-user-id="{{$user_list->id}}" data-status="active">
+                                                                    Activate
+                                                                </button>
+                                                            @endif
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            @else
+                                                <tr>
+                                                    <td colspan="7">
+                                                        <div class="alert alert-success" role="alert">
+                                                            <center><h4>No Upazila supervisor Available !</h4></center>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endif
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END PANEL upazila_supervisor -->
+                    <!-- PANEL FOR upazila_supervisor -->
+                    <div id="survey_staff" class="tab-pane {{$tab=='survey_staff' ? 'active':''}}">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" id="sample-table-1">
+                                        <thead>
+                                        <tr>
+                                            <th>SL</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>District</th>
+                                            <th>Upazila</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (!empty($survey_staff) && count($survey_staff)>0)
+                                                @foreach ($survey_staff as $key => $user_list)
+                                                    <tr>
+                                                        <td>{{ $key+1 }}</td>
+                                                        <td>{{ $user_list->name }}</td>
+                                                        <td>{{ $user_list->email }}</td>
+                                                        <td>{{ $user_list->user_district }}</td>
+                                                        <td>{{ $user_list->user_upazila }}</td>
+                                                        <td>
+                                                            @if($user_list->status == "active")
+                                                                <span class="label label-success btn-squared">{{ $user_list->status }}</span>
+                                                            @else
+                                                                <span class="label label-danger btn-squared">{{ $user_list->status }}</span>
+                                                            @endif
+                                                        </td>
+                                                        <td>
+                                                            @if ($user_list->status=="active")
+                                                                <button class="btn btn-danger btn-xs user_status btn-squared"
+                                                                        data-user-id="{{$user_list->id}}" data-status="deactivate">
+                                                                    Deactivate
+                                                                </button>
+                                                            @else
+                                                                <button class="btn btn-success btn-xs user_status btn-squared"
+                                                                        data-user-id="{{$user_list->id}}" data-status="active">
+                                                                    Activate
+                                                                </button>
+                                                            @endif
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            @else
+                                                <tr>
+                                                    <td colspan="7">
+                                                        <div class="alert alert-success" role="alert">
+                                                            <center><h4>No Surveyor Available !</h4></center>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endif
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END PANEL upazila_supervisor -->
                 </div>
             </div>
         </div>

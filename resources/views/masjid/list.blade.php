@@ -35,13 +35,51 @@
                     Masjid List
                 </div>
                 <div class="panel-body">
-
+                    <div class="row">
+                        <form method="get" action="{{url($prefix.'/masjid/registration/list')}}">
+                            <div class="col-md-3">
+                                <div class="form-group ">
+                                    <label for="form-field-select-33">
+                                        Status
+                                    </label>
+                                    <select id="form-field-select-33" class="form-control" name="status">
+                                            <option value="">ALL</option>
+                                            <option {{(isset($_REQUEST['status']) && ($_REQUEST['status']=='complete')?'selected':'')}} value="complete">Complete</option>
+                                            <option {{(isset($_REQUEST['status']) && ($_REQUEST['status']=='draft')?'selected':'')}} value="draft">Draft</option>
+                                    </select>
+        
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group ">
+                                    <label for="form-field-select-33">
+                                        Masjid Name
+                                    </label>
+                                    <input type="text" name="masjid_name" class="form-control" />
+        
+                                </div>
+                            </div>
+                            <div class="col-md-1" style="margin-top:22px;">
+                                <div class="form-group">
+                                    <input type="submit" class="btn btn-primary" data-toggle1="tooltip" title="View Report"
+                                           value="Search">
+                                </div>
+                            </div>
+        
+                        </form>
+                        <div class="col-md-3">
+                            <span class="alert alert-info pull-right"
+                            style="padding: 5px; margin-top:25px;"><b>Total :{{isset($totalRecord)?$totalRecord:0}}</b></span>
+                        </div>
+                    </div>
+                    
                     <table class="table table-hover table-bordered" style="font-size: 12px !important;">
                         <thead class="thead-dark">
                         <tr>
                             <th class="hidden-xs">Sl</th>
                             <th class="hidden-xs">Reg No.</th>
                             <th class="hidden-xs">Name</th>
+                            <th class="hidden-xs">Name Bn</th>
                             <th class="hidden-xs">District</th>
                             <th class="hidden-xs">Upazila</th>
                             <th class="hidden-xs">Status</th>
@@ -57,6 +95,7 @@
                                     <td>{{ ($key+1+($perPage*$page)) }}</td>
                                     <td>{{ isset($masjid->masjid_registration_no)?$masjid->masjid_registration_no:'' }}</td>
                                     <td>{{ isset($masjid->masjid_name)?$masjid->masjid_name:'' }}</td>
+                                    <td>{{ isset($masjid->masjid_name_bn)?$masjid->masjid_name_bn:'' }}</td>
                                     <td>{{ isset($masjid->masjid_district_name)?$masjid->masjid_district_name:'' }}</td>
                                     <td>{{ isset($masjid->masjid_upazila_name)?$masjid->masjid_upazila_name:'' }}</td>
                                     <td>

@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use App\Model\MasjidSurveyQuestion;
 use App\Http\Controllers\Controller;
 use App\Traits\HasRoleAndPermission;
+use Illuminate\Support\Facades\Auth;
 use App\Model\MasjidSurveyQuestionAnswer;
 use Illuminate\Support\Facades\Validator;
 
@@ -548,13 +549,53 @@ class MasjidController extends Controller
 
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix) ? $getPrefix : Auth::user()->user_type ;
 
-            $all_masjid_list = MasjidProfile::where('profile_created_by',\Auth::user()->id)->orderBy('updated_at', 'DESC')->paginate(10);
+            if(isset($_REQUEST['status']) && !empty($_REQUEST['status'])) {
 
-            $all_masjid_list->setPath(url($prefix . '/masjid/registration/list'));
-            $pagination = $all_masjid_list->render();
+                $all_masjid_list = MasjidProfile::where(function ($query) {
+
+                    $is_survey_complete =  isset($_REQUEST['status']) && ($_REQUEST['status']=='complete')?1:0;
+                    $query->where(function ($q) use($is_survey_complete) {
+                        $q->where('is_survey_complete', $is_survey_complete);
+                    });
+                    
+                })
+                ->where('profile_created_by',Auth::user()->id)
+                ->orderBy('updated_at', 'DESC')
+                ->paginate(10);
+
+                $status = isset($_REQUEST['status']) ? $_REQUEST['status'] : '';
+                $all_masjid_list->setPath(url($prefix . '/masjid/registration/list'));
+                $pagination = $all_masjid_list->appends(['status' => $status])->render();
+
+            }elseif(isset($_REQUEST['masjid_name']) && !empty($_REQUEST['masjid_name'])) {
+                
+                $all_masjid_list = MasjidProfile::where(function ($query) {
+                    $query->where(function ($q) {
+                        $q->where('masjid_name', 'LIKE', '%'.$_REQUEST['masjid_name'].'%');
+                        $q->orWhere('masjid_name_bn','LIKE', '%'.$_REQUEST['masjid_name'].'%');
+                    });  
+                })
+                ->where('profile_created_by',Auth::user()->id)
+                ->orderBy('updated_at', 'DESC')
+                ->paginate(10);
+
+                $masjid_name = isset($_REQUEST['masjid_name']) ? $_REQUEST['masjid_name'] : '';
+                $all_masjid_list->setPath(url($prefix . '/masjid/registration/list'));
+                $pagination = $all_masjid_list->appends(['masjid_name' => $masjid_name])->render();
+
+            }else{
+
+                $all_masjid_list = MasjidProfile::where('profile_created_by',Auth::user()->id)->orderBy('updated_at', 'DESC')->paginate(10);
+                $all_masjid_list->setPath(url($prefix . '/masjid/registration/list'));
+                $pagination = $all_masjid_list->render();
+            }
+
+
+            
             $data['perPage'] = $all_masjid_list->perPage();
+            $data['totalRecord'] = $all_masjid_list->total();
             $data['pagination'] = $pagination;
             $data['all_masjid_list'] = $all_masjid_list;
             $data['page_title'] = $this->page_title;
@@ -567,7 +608,7 @@ class MasjidController extends Controller
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            return redirect(Request()->route()->getPrefix() . '/dashboard')->with('errormessage', $e->getMessage());
+            return redirect(Request()->route()->getPrefix() . '/masjid/registration/list')->with('errormessage', $e->getMessage());
         }
 
     }

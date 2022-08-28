@@ -151,6 +151,7 @@
                             <th class="hidden-xs">Sl</th>
                             <th class="hidden-xs">Reg No.</th>
                             <th class="hidden-xs">Name</th>
+                            <th class="hidden-xs">Name Bn</th>
                             <th class="hidden-xs">District</th>
                             <th class="hidden-xs">Upazila</th>
                             <th class="hidden-xs">Status</th>
@@ -166,6 +167,7 @@
                                     <td>{{ ($key+1+($perPage*$page)) }}</td>
                                     <td>{{ isset($masjid->masjid_registration_no)?$masjid->masjid_registration_no:'' }}</td>
                                     <td>{{ isset($masjid->masjid_name)?$masjid->masjid_name:'' }}</td>
+                                    <td>{{ isset($masjid->masjid_name_bn)?$masjid->masjid_name_bn:'' }}</td>
                                     <td>{{ isset($masjid->masjid_district_name)?$masjid->masjid_district_name:'' }}</td>
                                     <td>{{ isset($masjid->masjid_upazila_name)?$masjid->masjid_upazila_name:'' }}</td>
                                     <td>
