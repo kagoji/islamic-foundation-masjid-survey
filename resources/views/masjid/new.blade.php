@@ -61,7 +61,8 @@
                                                 $questions_title = isset($question->survey_questions_title)? $question->survey_questions_title : '';
                                                 $questions_option = isset($question->survey_questions_option)?$question->survey_questions_option:'';
 
-                                                if($questions_title == "মসজিদের নাম (ইংরেজি)" || $questions_title == "মসজিদের নাম (বাংলা)"){
+                                                //if($questions_title == "মসজিদের নাম (ইংরেজি)" || $questions_title == "মসজিদের নাম (বাংলা)"){
+                                                if($questions_title == "মসজিদের নাম (বাংলা)"){
                                                     $mosjid_name = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
                                                 }
 
