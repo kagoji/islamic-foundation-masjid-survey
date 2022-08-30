@@ -206,7 +206,7 @@ class ReportingController extends Controller
 
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             $data['prefix'] = $prefix;
             $data['page_title'] = $this->page_title;
@@ -478,7 +478,7 @@ class ReportingController extends Controller
             $masjid_id = base64_decode($encrypt_masjid_id);
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             #Checking
             $masjid_info = MasjidProfile::where('id', $masjid_id)->where('masjid_status', 1)->first();
@@ -556,7 +556,7 @@ class ReportingController extends Controller
             $masjid_id = base64_decode($encrypt_masjid_id);
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             if(isset($masjid_id) && !empty($masjid_id)){
 
@@ -639,7 +639,7 @@ class ReportingController extends Controller
             $masjid_registration_no =isset($_GET['masjid_registration_no']) ? $_GET['masjid_registration_no'] : 0;
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             if(isset($_GET['masjid_registration_no']) && !empty($_GET['masjid_registration_no'])){
 
@@ -722,7 +722,7 @@ class ReportingController extends Controller
             $user_mobile =isset($_GET['user_mobile']) ? $_GET['user_mobile'] : '';
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             if(!empty($staff_type) && ( !empty($user_nid) || !empty($user_mobile) )){
 
@@ -820,7 +820,7 @@ class ReportingController extends Controller
             $user_mobile =isset($_GET['user_mobile']) ? $_GET['user_mobile'] : '';
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             if(( !empty($user_nid) || !empty($user_mobile) )){
 
@@ -897,7 +897,7 @@ class ReportingController extends Controller
             $user_mobile =isset($_GET['user_mobile']) ? $_GET['user_mobile'] : '';
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             if(( !empty($user_nid) || !empty($user_mobile) )){
 
@@ -974,7 +974,7 @@ class ReportingController extends Controller
             $user_mobile =isset($_GET['user_mobile']) ? $_GET['user_mobile'] : '';
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             if(( !empty($user_nid) || !empty($user_mobile) )){
 
@@ -1062,7 +1062,7 @@ class ReportingController extends Controller
             $user_mobile =isset($_GET['user_mobile']) ? $_GET['user_mobile'] : '';
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             if(( !empty($user_nid) || !empty($user_mobile) )){
 
@@ -1142,7 +1142,7 @@ class ReportingController extends Controller
             $user_mobile =isset($_GET['user_mobile']) ? $_GET['user_mobile'] : '';
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             if(( !empty($user_nid) || !empty($user_mobile) )){
 
@@ -1221,7 +1221,7 @@ class ReportingController extends Controller
             $user_mobile =isset($_GET['user_mobile']) ? $_GET['user_mobile'] : '';
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             if(( !empty($user_nid) || !empty($user_mobile) )){
 

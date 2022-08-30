@@ -81,7 +81,7 @@ class MasjidController extends Controller
 
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             $masjid_registration = implode('', $request->digits);
 
@@ -159,7 +159,7 @@ class MasjidController extends Controller
             $masjid_id = base64_decode($encrypt_masjid_id);
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             #Checking
             //$masjid_info = MasjidProfile::where('id', $masjid_id)->first();
@@ -243,7 +243,7 @@ class MasjidController extends Controller
 
             $masjid_id = base64_decode($encrypt_masjid_id);
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
 
             #Checking
@@ -388,7 +388,7 @@ class MasjidController extends Controller
 
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             $data['prefix'] = $prefix;
             $data['page_title'] = $this->page_title;
@@ -467,7 +467,7 @@ class MasjidController extends Controller
 
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             #AllSurveyorList
             $data['all_surveyor']= User::where('user_type','survey-staff')->where('status','active')->get();
@@ -697,7 +697,7 @@ class MasjidController extends Controller
             $masjid_id = base64_decode($encrypt_masjid_id);
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             #Checking
             $masjid_info = MasjidProfile::where('id', $masjid_id)->first();
@@ -874,7 +874,7 @@ class MasjidController extends Controller
 
             $masjid_id = base64_decode($encrypt_masjid_id);
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             $check_registration = MasjidProfile::where('id', $masjid_id)->first();
 
@@ -915,7 +915,7 @@ class MasjidController extends Controller
         try {
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             $survey_question_info = MasjidSurveyQuestion::where('masjid_survey_questions_status', 1)
                 ->where(function($query){
@@ -995,7 +995,7 @@ class MasjidController extends Controller
         try {
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check() ? \Auth::user()->user_type : '';
+            $prefix = !empty($getPrefix)? $getPrefix : \Auth::user()->user_type;
 
             $survey_question_info = MasjidSurveyQuestion::where('masjid_survey_questions_status', 1)
                 ->orderBy('survey_questions_position','ASC')
