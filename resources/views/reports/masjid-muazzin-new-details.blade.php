@@ -211,7 +211,7 @@
 
                                                 @foreach($question_set as $key => $question)
 
-                                                    @if(($question->survey_questions_title == "মসজিদের ঠিকানা") || ($question->survey_questions_title == "মসজিদের নাম"))
+                                                    @if(($question->survey_questions_title == "মসজিদের ঠিকানা") || ($question->survey_questions_title == "মসজিদের নাম (ইংরেজি)" || $question->survey_questions_title == "মসজিদের নাম (বাংলা)"))
 
                                                         @php
 

@@ -117,7 +117,12 @@ class Masjid extends Model
                                 }
 
                                 #Masjid Name
-                                if($answer_data['answer_question_title']=='মসজিদের নাম'){
+                                if($answer_data['answer_question_title']=='মসজিদের নাম (ইংরেজি)'){
+                                    $update_data['masjid_name'] = $answer_data['survey_question_answer'];
+                                    $update_majid_profile = MasjidProfile::where('id', $masjid_info->id)->update($update_data);
+                                    System::EventLogWrite('Update Masjid Profile :', json_encode($update_data));
+                                }
+                                if($answer_data['answer_question_title']=='মসজিদের নাম (বাংলা)'){
                                     $update_data['masjid_name'] = $answer_data['survey_question_answer'];
                                     $update_majid_profile = MasjidProfile::where('id', $masjid_info->id)->update($update_data);
                                     System::EventLogWrite('Update Masjid Profile :', json_encode($update_data));

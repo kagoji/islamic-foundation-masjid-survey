@@ -268,12 +268,16 @@ class SurveyAppMasjidController extends Controller
                 $get_all_data = MasjidSurveyQuestion::getMasjidQuestionAnswer($masjid_profile_collection, $request->all(), $masjid_info);
 
                 if (is_array($get_all_data)) {
-                    $majid_name = System::MultiArraySerach('মসজিদের নাম', 'answer_question_title', $get_all_data);
+
+                    $majid_name = System::MultiArraySerach('মসজিদের নাম (ইংরেজি)', 'answer_question_title', $get_all_data);
                     $masjid_profile_name = isset($get_all_data[$majid_name]['survey_question_answer']) ? $get_all_data[$majid_name]['survey_question_answer'] : '';
+                    $masjid_name_bn = System::MultiArraySerach('মসজিদের নাম (বাংলা)', 'answer_question_title', $get_all_data);
+                    $masjid_profile_name_bn = isset($get_all_data[$masjid_name_bn]['survey_question_answer']) ? $get_all_data[$masjid_name_bn]['survey_question_answer'] : '';
 
                     #MasjidProfileUpdate
                     if (!empty($masjid_profile_name)) {
                         $update_data['masjid_name'] = $masjid_profile_name;
+                        $update_data['masjid_name_bn'] = $masjid_profile_name_bn;
                         $update_majid_profile = MasjidProfile::where('id', $masjid_info->id)->update($update_data);
                         System::EventLogWrite('Update Masjid Profile By:' . \Auth::user()->id . '|Role:' . \Auth::user()->user_type, json_encode($update_data));
                     }

@@ -110,7 +110,7 @@
 
                                                 @if(!empty($question_list) && count($question_list) > 0)
                                                     @foreach($question_list as $key => $list)
-                                                        @if( $list->survey_questions_title!='মসজিদের নাম')
+                                                        @if( $list->survey_questions_title!='মসজিদের নাম (ইংরেজি)' && $list->survey_questions_title!='মসজিদের নাম (বাংলা)')
                                                             <option {{(isset($_GET['search_question_id']) && ($_GET['search_question_id'] == $list->id)) ? 'selected' : ''}} value="{{$list->id}}">{{$list->survey_questions_title}}</option>
                                                         @endif
                                                     @endforeach
