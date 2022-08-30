@@ -71,8 +71,11 @@
                                         $questions_option = isset($question->survey_questions_option)?$question->survey_questions_option:'';
 
                                         //if($questions_title == "মসজিদের নাম (ইংরেজি)" || $questions_title == "মসজিদের নাম (বাংলা)"){
-                                        if( $questions_title == "মসজিদের নাম (বাংলা)"){
+                                        if( $questions_title == "মসজিদের নাম (ইংরেজি)"){
                                             $mosjid_name = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
+                                        }
+                                        if( $questions_title == "মসজিদের নাম (বাংলা)"){
+                                            $mosjid_name_bn = ($answered_option_id!=-1)&&isset($masjid_profile_answer_list[$answered_option_id]['survey_question_answer'])?$masjid_profile_answer_list[$answered_option_id]['survey_question_answer']:'';
                                         }
 
                                         if($questions_title == "মসজিদ প্রতিষ্ঠার সন"){
@@ -109,10 +112,11 @@
 
                         <div class="mosqueInfo col-md-8">
                             <div class="infoInner">
-                                <h3 class="mosqName">{{isset($mosjid_name)? ($mosjid_name) :''}}</h3>
-                                <p><i class="fa fa-map-marker"></i>গ্রামঃ - {{isset($village)? ($village) :''}}, ইউনিয়ন/ওয়ার্ড - {{isset($union)? ($union) :''}},  ডাকঘরঃ- {{isset($post)? ($post) :''}}, উপজেলাঃ - {{isset($upazila)? ($upazila) :''}}, জেলাঃ - {{isset($district)? ($district) :''}} </p>
-                                <p><i class="fa fa-book"></i>মসজিদের রেজিস্ট্রেশন নম্বরঃ - <b>{{isset($masjid_info->masjid_registration_no)? ($masjid_info->masjid_registration_no) :''}}</b></p>
-                                <p><i class="fa fa-address-book"></i> মসজিদ প্রতিষ্ঠার সনঃ - <b>{{isset($foundation_year)? ($foundation_year) :''}}</b></p>
+                                <p class="mosqName"><i class="fa fa-paper-plane"></i>নাম (ইংরেজি): {{isset($mosjid_name)? ($mosjid_name) :''}}</p>
+                                <p class="mosqName"><i class="fa fa-paper-plane-o"></i>নাম (বাংলা): {{isset($mosjid_name_bn)? ($mosjid_name_bn) :''}}</p>
+                                <p><i class="fa fa-map-marker"></i>গ্রামঃ {{isset($village)? ($village) :''}}, ইউনিয়ন/ওয়ার্ড- {{isset($union)? ($union) :''}},  ডাকঘরঃ- {{isset($post)? ($post) :''}}, উপজেলাঃ - {{isset($upazila)? ($upazila) :''}}, জেলাঃ - {{isset($district)? ($district) :''}} </p>
+                                <p><i class="fa fa-book"></i>মসজিদের রেজিস্ট্রেশন নম্বরঃ <b>{{isset($masjid_info->masjid_registration_no)? ($masjid_info->masjid_registration_no) :''}}</b></p>
+                                <p><i class="fa fa-address-book"></i> মসজিদ প্রতিষ্ঠার সনঃ <b>{{isset($foundation_year)? ($foundation_year) :''}}</b></p>
                             </div>
                         </div>
                     </div>
