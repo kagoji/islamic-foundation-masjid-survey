@@ -6,6 +6,7 @@
         <th class="hidden-xs">Name</th>
         <th class="hidden-xs">District</th>
         <th class="hidden-xs">Upazila</th>
+        <th class="hidden-xs">Union</th>
         <th class="hidden-xs">ReporterName</th>
     </tr>
     </thead>
@@ -18,12 +19,13 @@
                 <td>{{ isset($masjid->masjid_name)?$masjid->masjid_name:'' }}</td>
                 <td>{{ isset($masjid->masjid_district_name)?$masjid->masjid_district_name:'' }}</td>
                 <td>{{ isset($masjid->masjid_upazila_name)?$masjid->masjid_upazila_name:'' }}</td>
+                <td>{{ isset($masjid->masjid_union_name)?$masjid->masjid_union_name:'' }}</td>
                 <td>{{ isset($masjid->profile_creator_name)?$masjid->profile_creator_name:'' }}</td>
             </tr>
         @endforeach
     @else
         <tr>
-            <td colspan="7">No data available</td>
+            <td colspan="8">No data available</td>
         </tr>
     @endif
 

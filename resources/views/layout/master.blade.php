@@ -73,6 +73,16 @@
             overflow: visible !important;
             transition: opacity 0.15s linear 0s !important;
         }
+        
+
+        .sideheader {
+            margin-top: 10px;
+            font-size: 20px;
+            line-height: 30px;
+            color: #90ffff;
+            text-align: center;
+            margin-bottom: 10px;
+        }
 
     </style>
     @yield('Css')

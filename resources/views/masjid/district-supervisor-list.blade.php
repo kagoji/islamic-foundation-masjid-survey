@@ -144,6 +144,7 @@
                             <th class="hidden-xs">District</th>
                             <th class="hidden-xs">Upazila</th>
                             <th class="hidden-xs">Status</th>
+                            <th class="hidden-xs">Review</th>
                             <th class="hidden-xs">ReporterName</th>
                             <th class="hidden-xs">Action</th>
                         </tr>
@@ -164,6 +165,14 @@
                                             <span class="badge badge-success">complete</span>
                                         @else
                                             <span class="badge badge-info">Draft</span>
+                                        @endif
+                                        
+                                    </td>
+                                    <td>
+                                        @if(isset($masjid->review_by_district_supervisor) &&($masjid->review_by_district_supervisor==1))
+                                            <span class="badge badge-purple">Yes</span>
+                                        @else
+                                            <span class="badge badge-danger">No</span>
                                         @endif
                                         
                                     </td>
