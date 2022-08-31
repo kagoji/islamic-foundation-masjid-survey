@@ -21,7 +21,7 @@ class MasjidListCollection extends JsonResource
             "masjid_district_name" => $this->masjid_district_name, 
             "masjid_upazila_name" => $this->masjid_upazila_name, 
             "masjid_union_name" => $this->masjid_union_name, 
-            "masjid_name" => $this->masjid_name, 
+            "masjid_name" => isset($this->masjid_name_bn)?$this->masjid_name_bn:$this->masjid_name, 
             "masjid_lat" => $this->masjid_lat, 
             "masjid_lon" => $this->masjid_lon, 
             "masjid_image" => !empty($this->masjid_image)?asset($this->masjid_image):'', 
