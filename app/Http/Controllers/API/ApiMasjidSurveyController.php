@@ -193,11 +193,11 @@ class ApiMasjidSurveyController extends Controller
             $data['masjid_bank']['masjid_info_provider_mobile']= $masjid_info->masjid_info_provider_mobile;
             $data['masjid_bank']['masjid_info_provider_nid']= $masjid_info->masjid_info_provider_nid;
             $data['masjid_bank']['masjid_info_provider_address']= $masjid_info->masjid_info_provider_address;
-            $data['survey_complete_status']['masjid_profile']= count($masjid_profile_answer_list)>=43 ? 1:0;
+            $data['survey_complete_status']['masjid_profile']= count($masjid_profile_answer_list)>=44 ? 1:0;
             $data['survey_complete_status']['masjid_staff']= count($masjid_staff_answer_list)==6 ? 1:0;
-            $data['survey_complete_status']['masjid_khatib']= count($masjid_khatib_answer_list)>=11 ? 1:0;
-            $data['survey_complete_status']['masjid_imam']= count($masjid_imam_answer_list)>=12 ? 1:0;
-            $data['survey_complete_status']['masjid_muazzin']= count($masjid_muazzin_answer_list)>=12 ? 1:0;
+            $data['survey_complete_status']['masjid_khatib']= count($masjid_khatib_answer_list)>=12 ? 1:0;
+            $data['survey_complete_status']['masjid_imam']= count($masjid_imam_answer_list)>=13 ? 1:0;
+            $data['survey_complete_status']['masjid_muazzin']= count($masjid_muazzin_answer_list)>=13 ? 1:0;
             $data['survey_complete_status']['masjid_committee']= count($masjid_committee_answer_list)>=13 ? 1:0;
 
             #BankInfo count
@@ -501,7 +501,7 @@ class ApiMasjidSurveyController extends Controller
             !empty($masjid_info->masjid_info_provider_address)?$bankCount++:'';
         
 
-            if($masjid_profile_answer_list>=43){
+            if($masjid_profile_answer_list>=44){
                 $data['survey_complete_status']['masjid_profile']=1;
                 $survey_complete_status++;
             }else{
@@ -514,19 +514,19 @@ class ApiMasjidSurveyController extends Controller
             }else{
                 $data['survey_complete_status']['masjid_staff']=0;
             }
-            if($masjid_khatib_answer_list>=11){
+            if($masjid_khatib_answer_list>=12){
                 $data['survey_complete_status']['masjid_khatib']=1;
                 $survey_complete_status++;
             }else{
                 $data['survey_complete_status']['masjid_khatib']=0;
             }
-            if($masjid_imam_answer_list>=12){
+            if($masjid_imam_answer_list>=13){
                 $data['survey_complete_status']['masjid_imam']=1;
                 $survey_complete_status++;
             }else{
                 $data['survey_complete_status']['masjid_imam']=0;
             }
-            if($masjid_muazzin_answer_list>=12){
+            if($masjid_muazzin_answer_list>=13){
                 $data['survey_complete_status']['masjid_muazzin']=1;
                 $survey_complete_status++;
             }else{
