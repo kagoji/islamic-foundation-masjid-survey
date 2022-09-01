@@ -122,7 +122,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu" role="menu">
-                                                @if(\Auth::check() && (\Auth::user()->user_type=='admin' || (isset($masjid->profile_created_by)&&($masjid->profile_created_by==\Auth::user()->id))))
+                                                {{-- @if(\Auth::check() && (\Auth::user()->user_type=='admin' || (isset($masjid->profile_created_by)&&($masjid->profile_created_by==\Auth::user()->id)))) --}}
+                                                @if(\Auth::check() && (\Auth::user()->user_type=='admin'))
                                                     <li>
                                                         <a href="{{url($prefix.'/masjid/survey/questions',base64_encode($masjid->id))}}"
                                                            target="_blank"><i class="fa fa-pencil "></i> Edit</a></li>

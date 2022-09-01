@@ -88,7 +88,7 @@
                             <th colspan="2">বিভাগ কোড</th>
                             <th colspan="2">জেলা কোড</th>
                             <th colspan="2">উপজেলা কোড</th>
-                            <th colspan="2">ইউনিয়ন কোড</th>
+                            <th colspan="{{isset($masjid_code)&& count($masjid_code)>12?3:2}}">ইউনিয়ন কোড</th>
                             <th colspan="4">মসজিদের নম্বর</th>
                         </tr>
                         </thead>
@@ -139,6 +139,27 @@
             <!-- END Categoreis -->
         </div>
     </div>
+    @if(isset($masjid_info->id)&& !empty($masjid_info->masjid_lat) && !empty($masjid_info->masjid_lon))
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        মসজিদের অবস্থান 
+                    </div>
+
+                    <div class="panel-body ">
+                        <iframe id="masjidLocation" src="https://maps.google.com/maps?q={{$masjid_info->masjid_lat}},{{$masjid_info->masjid_lon}}&z=17&output=embed" height="300" frameborder="0" style="border:0"></iframe>
+                    </div>
+                    <style>.panel-body iframe {
+                        width: 100%;
+                    }</style>
+                </div>
+                
+            </div>
+
+        </div>
+    @endif
+   
     <div class="row ">
         <div class="col-md-12">
             <div class="panel panel-default">

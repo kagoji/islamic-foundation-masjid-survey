@@ -2146,3 +2146,7 @@ and (max-width : 915px) {
     margin-left: -13px;
     margin-top: -9px;
 }
+
+.panel-body iframe {
+	width: 100%;
+}
