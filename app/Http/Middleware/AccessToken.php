@@ -43,6 +43,8 @@ class AccessToken
                         throw new \Exception('Access Token Invalid');
 
                         #UserAdd
+                        $address = isset($user->user_upazila)?$user->user_upazila.',':'';
+                        $address .= isset($user->user_district)?$user->user_district:'';
                         #Profile
                         $profile = new User();
                         $profile->id = $user->id;
@@ -51,7 +53,7 @@ class AccessToken
                         $profile->user_type_bn =  'সার্ভেয়ার স্টাফ';
                         $profile->mobile_number = $user->mobile_number;
                         $profile->email = $user->email;
-                        $profile->user_address = $user->user_address;
+                        $profile->user_address = $address;
                         $profile->user_nid = $user->user_nid;
                         $profile->user_profile_image = !empty($user->user_profile_image)?url($user->user_profile_image):'';
                         $request->merge(['user' => $profile]);
