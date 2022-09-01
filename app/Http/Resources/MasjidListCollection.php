@@ -24,7 +24,8 @@ class MasjidListCollection extends JsonResource
             "masjid_name" => isset($this->masjid_name_bn)?$this->masjid_name_bn:$this->masjid_name, 
             "masjid_lat" => $this->masjid_lat, 
             "masjid_lon" => $this->masjid_lon, 
-            "masjid_image" => !empty($this->masjid_image)?asset($this->masjid_image):'', 
+            "masjid_image" => !empty($this->masjid_image)?asset($this->masjid_image):'',
+            "is_survey_complete" => isset($this->is_survey_complete)?$this->is_survey_complete:0, 
         ];
     }
 }
