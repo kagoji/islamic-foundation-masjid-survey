@@ -122,7 +122,7 @@
         <div class="col-md-12">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    Masjid List @auth  of {{Auth::user()->user_district}}  @endauth
+                    Masjid List @auth  of {{Auth::user()->user_upazila}}  @endauth
                 </div>
                 <div class="panel-body">
                     <span class="alert alert-info pull-right"

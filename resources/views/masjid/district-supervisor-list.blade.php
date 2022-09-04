@@ -143,8 +143,10 @@
                             <th class="hidden-xs">Name Bn</th>
                             <th class="hidden-xs">District</th>
                             <th class="hidden-xs">Upazila</th>
+                            <th class="hidden-xs">Union</th>
                             <th class="hidden-xs">Status</th>
                             <th class="hidden-xs">Review</th>
+                            <th class="hidden-xs">Upzazila Review</th>
                             <th class="hidden-xs">ReporterName</th>
                             <th class="hidden-xs">Action</th>
                         </tr>
@@ -160,6 +162,7 @@
                                     <td>{{ isset($masjid->masjid_name_bn)?$masjid->masjid_name_bn:'' }}</td>
                                     <td>{{ isset($masjid->masjid_district_name)?$masjid->masjid_district_name:'' }}</td>
                                     <td>{{ isset($masjid->masjid_upazila_name)?$masjid->masjid_upazila_name:'' }}</td>
+                                    <td>{{ isset($masjid->masjid_union_name)?$masjid->masjid_union_name:'' }}</td>
                                     <td>
                                         @if(isset($masjid->is_survey_complete) &&($masjid->is_survey_complete==1))
                                             <span class="badge badge-success">complete</span>
@@ -175,6 +178,13 @@
                                             <span class="badge badge-danger">No</span>
                                         @endif
                                         
+                                    </td>
+                                    <td>
+                                        @if(isset($masjid->review_by_upazila_supervisor) &&($masjid->review_by_upazila_supervisor==1))
+                                            <span class="badge badge-default">Yes</span>
+                                        @else
+                                            <span class="badge badge-warning">No</span>
+                                        @endif
                                     </td>
                                     <td>{{ isset($masjid->profile_creator_name)?$masjid->profile_creator_name:'' }}</td>
                                     <td>
