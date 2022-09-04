@@ -83,14 +83,30 @@
                         <span class="title"> Create User </span>
                     </a>
                 </li>
+                
                 <li>
-                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=blocked_user')}}">
-                        <span class="title"> Blocked User </span>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=admin_user')}}">
+                        <span class="title"> Admin </span>
                     </a>
                 </li>
                 <li>
-                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=active_user')}}">
-                        <span class="title"> Active User </span>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=district_supervisor')}}">
+                        <span class="title"> District Supervisor </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=upazila_supervisor')}}">
+                        <span class="title"> Upazila Supervisor </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=survey_staff')}}">
+                        <span class="title"> Surveyor </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{url(Request()->route()->getPrefix().'/user/management?tab=blocked_user')}}">
+                        <span class="title"> Blocked User </span>
                     </a>
                 </li>
                {{--
