@@ -1,7 +1,8 @@
 @inject('ACL', 'App\Repositories\RolePermissionForBlade')
 @php
     $getPrefix= Request()->route()->getPrefix();
-    $prefix = !empty($getPrefix) ? $getPrefix : \Auth::check()? \Auth::user()->user_type :'';
+    $prefix = !empty($getPrefix) ? $getPrefix : (\Auth::check() ? \Auth::user()->user_type : '');
+
 @endphp
 
 @if(\Auth::check())

@@ -78,7 +78,7 @@ class SupervisorController extends Controller
         try {
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : Auth::user()->user_type ;
+            $prefix = !empty($getPrefix) ? $getPrefix : (\Auth::check() ? \Auth::user()->user_type : '');
 
             #AllSurveyorList
             $data['all_surveyor']= User::where('user_type','survey-staff')->where('user_district_id',Auth::user()->user_district_id)->where('status','active')->get();
@@ -160,7 +160,7 @@ class SupervisorController extends Controller
             $masjid_id = base64_decode($encrypt_masjid_id);
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : Auth::user()->user_type ;
+            $prefix = !empty($getPrefix) ? $getPrefix : (\Auth::check() ? \Auth::user()->user_type : '');
 
             #Checking
             $masjid_info = MasjidProfile::where('id', $masjid_id)->first();
@@ -337,7 +337,7 @@ class SupervisorController extends Controller
         try {
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : Auth::user()->user_type ;
+            $prefix = !empty($getPrefix) ? $getPrefix : (\Auth::check() ? \Auth::user()->user_type : '');
 
             #AllSurveyorList
             $data['all_surveyor']= User::where('user_type','survey-staff')->where('user_upazila_id',Auth::user()->user_upazila_id)->where('status','active')->get();
@@ -476,7 +476,7 @@ class SupervisorController extends Controller
             $masjid_id = base64_decode($encrypt_masjid_id);
 
             $getPrefix = Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix) ? $getPrefix : Auth::user()->user_type ;
+            $prefix = !empty($getPrefix) ? $getPrefix : (\Auth::check() ? \Auth::user()->user_type : '');
 
             #Checking
             $masjid_info = MasjidProfile::where('id', $masjid_id)->first();
